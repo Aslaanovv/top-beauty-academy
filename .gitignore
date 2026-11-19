@@ -1,3 +1,16 @@
+# Dependencies
+node_modules/
+
+# Build tooling
+.eslintcache
+coverage/
+.turbo/
+.npm/
+*.log
+
+# Archives
+*.zip
+
 # OS junk
 .DS_Store
 Thumbs.db
@@ -6,6 +19,3 @@ desktop.ini
 # Editor
 .vscode/
 .idea/
-
-# Logs / temp
-*.log

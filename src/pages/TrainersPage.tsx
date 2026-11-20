@@ -143,7 +143,12 @@ export function TrainersPage({ locale, onOpenBooking }: TrainersPageProps) {
                   </p>
                 </div>
 
-                <blockquote className="rounded-2xl border-s-4 border-[#8B2386] bg-white p-4 sm:p-5 text-xs sm:text-sm italic leading-relaxed text-[#3B2546] shadow-2xs">
+                <blockquote
+                  className={cn(
+                    'rounded-2xl border-s-4 border-[#8B2386] bg-white p-4 sm:p-5 text-xs sm:text-sm leading-relaxed text-[#3B2546] shadow-2xs',
+                    locale === 'en' && 'italic'
+                  )}
+                >
                   <Quote className="h-4 w-4 text-[#8B2386] mb-1.5 opacity-60" />
                   {leadTrainer.personalQuote[locale]}
                 </blockquote>
@@ -276,7 +281,12 @@ export function TrainersPage({ locale, onOpenBooking }: TrainersPageProps) {
                     </div>
 
                     {/* Line in Her Own Style (Copywriter Card Spec!) */}
-                    <blockquote className="rounded-2xl bg-[#FCF9FD] border border-[#EFE6F4] p-3.5 text-xs italic leading-relaxed text-[#463352]">
+                    <blockquote
+                      className={cn(
+                        'rounded-2xl bg-[#FCF9FD] border border-[#EFE6F4] p-3.5 text-xs leading-relaxed text-[#463352]',
+                        locale === 'en' && 'italic'
+                      )}
+                    >
                       {trainer.personalQuote[locale]}
                     </blockquote>
 
@@ -516,7 +526,7 @@ export function TrainersPage({ locale, onOpenBooking }: TrainersPageProps) {
                           </span>
                         </div>
                       )}
-                      <div className="mt-2 text-[11px] font-bold text-[#221229] line-clamp-2 leading-snug">
+                      <div className="mt-2 text-[11px] font-bold text-[#221229] line-clamp-2 leading-relaxed">
                         {cert.title[locale]}
                       </div>
                       {cert.issuer && (

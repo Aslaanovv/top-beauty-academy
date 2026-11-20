@@ -8,12 +8,115 @@
   }
 
   body {
-    font-family: "Tajawal", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    font-family: "IBM Plex Sans Arabic", "Tajawal", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
     overflow-x: clip;
     background-color: #ffffff;
     color: #221229;
     text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
   }
+}
+
+/* ==========================================================================
+   Unified, Level & Airy Bilingual Typography Rhythm
+   Fixes cramped Arabic line-height, uneven baselines, and orphan word breaks
+   ========================================================================== */
+[dir="rtl"] {
+  font-family: "IBM Plex Sans Arabic", "Tajawal", system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+[dir="ltr"] {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+/* Generous Arabic heading line-height & balanced multi-line wrapping */
+[dir="rtl"] h1,
+[dir="rtl"] .editorial-heading-ar {
+  font-family: "IBM Plex Sans Arabic", "Tajawal", sans-serif;
+  line-height: 1.62 !important;
+  letter-spacing: 0 !important;
+  text-wrap: balance;
+}
+
+[dir="rtl"] h2 {
+  font-family: "IBM Plex Sans Arabic", "Tajawal", sans-serif;
+  line-height: 1.56 !important;
+  letter-spacing: 0 !important;
+  text-wrap: balance;
+}
+
+[dir="rtl"] h3,
+[dir="rtl"] h4 {
+  font-family: "IBM Plex Sans Arabic", "Tajawal", sans-serif;
+  line-height: 1.52 !important;
+  letter-spacing: 0 !important;
+  text-wrap: balance;
+}
+
+/* Airy Arabic body copy & orphan prevention */
+[dir="rtl"] p,
+[dir="rtl"] li,
+[dir="rtl"] blockquote {
+  line-height: 1.92;
+  text-wrap: pretty;
+}
+
+/* Prevent synthetic oblique slant on Arabic script (keeps baseline 100% level) */
+[dir="rtl"] blockquote,
+[dir="rtl"] .italic {
+  font-style: normal !important;
+}
+
+/* English Editorial & Body Rhythm */
+[dir="ltr"] h1,
+[dir="ltr"] .editorial-heading-en {
+  line-height: 1.28 !important;
+  text-wrap: balance;
+}
+
+[dir="ltr"] h2,
+[dir="ltr"] h3 {
+  line-height: 1.34 !important;
+  text-wrap: balance;
+}
+
+[dir="ltr"] p,
+[dir="ltr"] li,
+[dir="ltr"] blockquote {
+  line-height: 1.78;
+  text-wrap: pretty;
+}
+
+/* Utility Font Classes */
+.font-ui {
+  font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", "Tajawal", system-ui, sans-serif;
+}
+
+.font-clinical-sans {
+  font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", "Tajawal", system-ui, sans-serif;
+}
+
+.font-headline-ar {
+  font-family: "IBM Plex Sans Arabic", "Tajawal", sans-serif;
+}
+
+.font-accent-ar {
+  font-family: "IBM Plex Sans Arabic", "Tajawal", sans-serif;
+}
+
+.font-headline-en {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.font-mono-num {
+  font-family: "IBM Plex Sans Arabic", "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+[dir="ltr"] .font-mono-num {
+  font-family: "JetBrains Mono", "Plus Jakarta Sans", monospace;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Hide horizontal scrollbar on mobile filter pill strips */
@@ -23,38 +126,6 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
-}
-
-/* Copywriter Editorial Typography Hierarchy (Page 9 Spec) */
-.font-ui {
-  font-family: "Tajawal", "Plus Jakarta Sans", system-ui, sans-serif;
-}
-
-.font-clinical-sans {
-  font-family: "Tajawal", "Plus Jakarta Sans", system-ui, sans-serif;
-}
-
-/* Arabic Primary Headline: Amiri Regular */
-.font-headline-ar {
-  font-family: "Amiri", Georgia, serif;
-  font-weight: 400;
-}
-
-/* Arabic Calligraphic Highlight Word/Phrase: Aref Ruqaa Regular */
-.font-accent-ar {
-  font-family: "Aref Ruqaa", "Amiri", Georgia, serif;
-  font-weight: 400;
-}
-
-/* English Primary & Italic Accent Headline: Playfair Display */
-.font-headline-en {
-  font-family: "Playfair Display", Georgia, serif;
-  font-weight: 400;
-}
-
-.font-mono-num {
-  font-family: "JetBrains Mono", "Tajawal", monospace;
-  font-variant-numeric: tabular-nums;
 }
 
 /* Radix Accordion smooth keyframes */

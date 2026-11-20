@@ -141,9 +141,9 @@ export function AboutPage({ locale, onOpenBooking }: AboutPageProps) {
               <EditorialHeading
                 locale={locale}
                 as="h2"
-                before={locale === 'ar' ? 'رؤية دولية تحوّل المهارة والإبداع إلى ' : 'An international vision turning skill into '}
-                accent={locale === 'ar' ? 'قيمة مستدامة' : 'lasting value'}
-                className="text-2xl sm:text-4xl"
+                before={locale === 'ar' ? 'رؤية دولية تحوّل المهارة والإبداع ' : 'An international vision turning skill '}
+                accent={locale === 'ar' ? 'إلى قيمة مستدامة' : 'into lasting value'}
+                className="text-2xl sm:text-[34px]"
               />
               <p className="text-sm sm:text-base leading-relaxed text-[#5A4A63]">
                 {ABOUT_CONTENT.visionText[locale]}
@@ -159,7 +159,9 @@ export function AboutPage({ locale, onOpenBooking }: AboutPageProps) {
                   <div className="font-mono-num text-xs font-bold text-[#9A784C]">
                     0{idx + 1}
                   </div>
-                  <h3 className="font-accent-ar text-2xl text-[#8B2386]">{goal.verb[locale]}</h3>
+                  <h3 className="text-xl sm:text-2xl font-bold text-[#8B2386]">
+                    {goal.verb[locale]}
+                  </h3>
                   <p className="text-xs sm:text-sm leading-relaxed text-[#5A4A63]">
                     {goal.desc[locale]}
                   </p>

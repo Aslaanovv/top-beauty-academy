@@ -49,15 +49,15 @@ export function HomePage({ locale, onOpenBooking }: HomePageProps) {
         <div className="pointer-events-none absolute -top-28 start-10 h-96 w-96 rounded-full bg-[#8B2386]/[0.05] blur-[120px]" />
         <div className="pointer-events-none absolute bottom-0 end-0 h-96 w-96 rounded-full bg-[#D4B487]/[0.08] blur-[120px]" />
 
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-8 py-12 sm:py-20 lg:py-24">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-8 py-14 sm:py-22 lg:py-26">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-14 items-center">
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45 }}
-              className="lg:col-span-7 space-y-5 sm:space-y-6"
+              className="lg:col-span-7 space-y-6 sm:space-y-8"
             >
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#E5D8EC] bg-white px-3.5 sm:px-4 py-1.5 text-xs font-bold text-[#7B1E7A] shadow-2xs">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#E5D8EC] bg-white px-4 py-1.5 text-xs font-bold text-[#7B1E7A] shadow-2xs">
                 <Award className="h-4 w-4 shrink-0 text-[#9A784C]" />
                 <span>
                   {locale === 'ar'
@@ -72,17 +72,17 @@ export function HomePage({ locale, onOpenBooking }: HomePageProps) {
                 before={HOME_COPY.headline.before[locale]}
                 accent={HOME_COPY.headline.accent[locale]}
                 after={HOME_COPY.headline.after?.[locale]}
-                className="text-3xl sm:text-5xl lg:text-[52px]"
+                className="text-[28px] sm:text-[40px] lg:text-[44px]"
               />
 
-              <p className="max-w-2xl text-sm sm:text-base leading-[1.85] text-[#5A4A63]">
+              <p className="max-w-2xl text-sm sm:text-base leading-[1.95] text-[#5A4A63]">
                 {HOME_COPY.description[locale]}
               </p>
 
-              <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-1">
+              <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5 pt-1">
                 <AppLink
                   to="/courses"
-                  className="group inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#7B1E7A] px-7 py-3.5 text-sm font-bold text-white shadow-[0_10px_28px_rgba(123,30,122,0.2)] hover:bg-[#631662] transition-all"
+                  className="group inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#7B1E7A] px-7 py-4 text-sm font-bold text-white shadow-[0_10px_28px_rgba(123,30,122,0.2)] hover:bg-[#631662] transition-all"
                 >
                   <Sparkles className="h-4 w-4 text-[#F6DDF8]" />
                   <span>{HOME_COPY.primaryBtn[locale]}</span>
@@ -100,35 +100,35 @@ export function HomePage({ locale, onOpenBooking }: HomePageProps) {
                           : 'Book Academic Consultation',
                     })
                   }
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#DFCEE8] bg-white px-7 py-3.5 text-sm font-bold text-[#3B2546] hover:border-[#7B1E7A] hover:bg-[#FAF4FC] transition-all cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#DFCEE8] bg-white px-7 py-4 text-sm font-bold text-[#3B2546] hover:border-[#7B1E7A] hover:bg-[#FAF4FC] transition-all cursor-pointer"
                 >
                   <span>{HOME_COPY.secondaryBtn[locale]}</span>
                 </button>
               </div>
 
               {/* Authentic Academy Metrics (from محتو اضافي.pdf) */}
-              <div className="grid grid-cols-3 gap-3 sm:gap-5 border-t border-[#EAE0EF] pt-6 sm:pt-7">
+              <div className="grid grid-cols-3 gap-4 sm:gap-6 border-t border-[#EAE0EF] pt-7 sm:pt-8">
                 <div>
                   <div className="font-mono-num text-xl sm:text-3xl font-bold text-[#7B1E7A]">
                     {BRAND_CONTACT.certifiedGraduatesCount}+
                   </div>
-                  <div className="mt-1 text-xs text-[#6B5A75]">
+                  <div className="mt-1.5 text-xs leading-relaxed text-[#6B5A75]">
                     {locale === 'ar' ? 'متدربة حاصلة على شهاداتنا' : 'Certified Graduates'}
                   </div>
                 </div>
-                <div className="border-s border-[#EAE0EF] ps-3 sm:ps-5">
+                <div className="border-s border-[#EAE0EF] ps-4 sm:ps-6">
                   <div className="font-mono-num text-xl sm:text-3xl font-bold text-[#221229]">
                     4 + TVTC
                   </div>
-                  <div className="mt-1 text-xs text-[#6B5A75]">
+                  <div className="mt-1.5 text-xs leading-relaxed text-[#6B5A75]">
                     {locale === 'ar' ? '٤ شهادات دولية + اعتماد TVTC' : '4 Global Certs + TVTC'}
                   </div>
                 </div>
-                <div className="border-s border-[#EAE0EF] ps-3 sm:ps-5">
+                <div className="border-s border-[#EAE0EF] ps-4 sm:ps-6">
                   <div className="font-mono-num text-xl sm:text-3xl font-bold text-[#9A784C]">
                     500 {locale === 'ar' ? 'ر.س' : 'SAR'}
                   </div>
-                  <div className="mt-1 text-xs text-[#6B5A75]">
+                  <div className="mt-1.5 text-xs leading-relaxed text-[#6B5A75]">
                     {locale === 'ar' ? '٥ نقاط ترحيبية في «توب نقاطي»' : '5 Top Niqati Welcome Points'}
                   </div>
                 </div>
@@ -253,9 +253,9 @@ export function HomePage({ locale, onOpenBooking }: HomePageProps) {
       {/* 3. YOUR LEARNING PATHS — 5 CARDS (EXACT COPYWRITER SECTION 3) */}
       <section className="bg-[#FAF7FC] py-16 sm:py-22 border-b border-[#EFE8F3]">
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
-            <div className="max-w-2xl">
-              <div className="text-xs font-bold text-[#8B2386] mb-2">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10 sm:mb-12">
+            <div className="max-w-3xl">
+              <div className="text-xs font-bold text-[#8B2386] mb-3">
                 {COURSES_COPY.eyebrow[locale]}
               </div>
               <EditorialHeading
@@ -264,7 +264,7 @@ export function HomePage({ locale, onOpenBooking }: HomePageProps) {
                 before={COURSES_COPY.headline.before[locale]}
                 accent={COURSES_COPY.headline.accent[locale]}
                 after={COURSES_COPY.headline.after?.[locale]}
-                className="text-2xl sm:text-4xl"
+                className="text-2xl sm:text-[34px]"
               />
             </div>
             <AppLink
@@ -509,9 +509,9 @@ export function HomePage({ locale, onOpenBooking }: HomePageProps) {
       {/* 5. TRAINERS SPOTLIGHT — FEATURING MANSOURA BEN SOLTANA (COPYWRITER SECTION 4) */}
       <section className="bg-[#FAF7FC] py-16 sm:py-22 border-b border-[#EFE8F3]">
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
-            <div className="max-w-2xl">
-              <div className="text-xs font-bold text-[#8B2386] mb-2">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10 sm:mb-12">
+            <div className="max-w-3xl">
+              <div className="text-xs font-bold text-[#8B2386] mb-3">
                 {TRAINERS_COPY.eyebrow[locale]}
               </div>
               <EditorialHeading
@@ -519,7 +519,7 @@ export function HomePage({ locale, onOpenBooking }: HomePageProps) {
                 as="h2"
                 before={TRAINERS_COPY.headline.before[locale]}
                 accent={TRAINERS_COPY.headline.accent[locale]}
-                className="text-2xl sm:text-4xl"
+                className="text-2xl sm:text-[34px]"
               />
             </div>
             <AppLink
@@ -569,8 +569,13 @@ export function HomePage({ locale, onOpenBooking }: HomePageProps) {
                   {leadTrainer.teaserBio[locale]}
                 </p>
 
-                <blockquote className="rounded-2xl border-s-4 border-[#8B2386] bg-[#FCF9FD] p-4 text-xs sm:text-sm italic leading-relaxed text-[#3D2748]">
-                  <Quote className="h-4 w-4 text-[#8B2386] mb-1 opacity-60" />
+                <blockquote
+                  className={cn(
+                    'rounded-2xl border-s-4 border-[#8B2386] bg-[#FCF9FD] p-4 sm:p-5 text-xs sm:text-sm leading-relaxed text-[#3D2748]',
+                    locale === 'en' && 'italic'
+                  )}
+                >
+                  <Quote className="h-4 w-4 text-[#8B2386] mb-1.5 opacity-60" />
                   {leadTrainer.personalQuote[locale]}
                 </blockquote>
 
@@ -605,9 +610,9 @@ export function HomePage({ locale, onOpenBooking }: HomePageProps) {
         <div className="mx-auto max-w-7xl px-4 sm:px-8 space-y-16">
           {/* Blog Preview */}
           <div>
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-              <div className="max-w-2xl">
-                <div className="text-xs font-bold text-[#8B2386] mb-2">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10">
+              <div className="max-w-3xl">
+                <div className="text-xs font-bold text-[#8B2386] mb-3">
                   {BLOG_COPY.eyebrow[locale]}
                 </div>
                 <EditorialHeading
@@ -616,7 +621,7 @@ export function HomePage({ locale, onOpenBooking }: HomePageProps) {
                   before={BLOG_COPY.headline.before[locale]}
                   accent={BLOG_COPY.headline.accent[locale]}
                   after={BLOG_COPY.headline.after?.[locale]}
-                  className="text-2xl sm:text-4xl"
+                  className="text-2xl sm:text-[34px]"
                 />
               </div>
               <AppLink
@@ -649,7 +654,7 @@ export function HomePage({ locale, onOpenBooking }: HomePageProps) {
                       <span className="inline-block text-[11px] font-bold text-[#7B1E7A]">
                         {post.categoryLabel[locale]}
                       </span>
-                      <h3 className="text-base font-bold text-[#221229] leading-snug group-hover:text-[#7B1E7A] transition-colors">
+                      <h3 className="text-base font-bold text-[#221229] leading-relaxed group-hover:text-[#7B1E7A] transition-colors">
                         {post.title[locale]}
                       </h3>
                       <p className="text-xs text-[#5E4E68] leading-relaxed line-clamp-2">
@@ -671,7 +676,7 @@ export function HomePage({ locale, onOpenBooking }: HomePageProps) {
           {/* Success Partners Banner (شريكات النجاح — Copywriter Section 6) */}
           <div className="rounded-3xl border border-[#E5D5EC] bg-gradient-to-l from-[#FAF3FC] via-white to-[#FCF9F5] p-7 sm:p-11 shadow-xs">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
-              <div className="lg:col-span-8 space-y-3.5">
+              <div className="lg:col-span-8 space-y-4">
                 <div className="text-xs font-bold text-[#8B2386]">
                   {SUCCESS_PARTNERS_COPY.eyebrow[locale]}
                 </div>
@@ -681,7 +686,7 @@ export function HomePage({ locale, onOpenBooking }: HomePageProps) {
                   before={SUCCESS_PARTNERS_COPY.headline.before[locale]}
                   accent={SUCCESS_PARTNERS_COPY.headline.accent[locale]}
                   after={SUCCESS_PARTNERS_COPY.headline.after?.[locale]}
-                  className="text-2xl sm:text-4xl"
+                  className="text-2xl sm:text-[34px]"
                 />
                 <p className="text-sm sm:text-base leading-relaxed text-[#5A4A63]">
                   {SUCCESS_PARTNERS_COPY.description[locale]}

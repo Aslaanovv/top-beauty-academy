@@ -117,9 +117,9 @@ export function PartnersPage({ locale, onOpenBooking }: PartnersPageProps) {
             <EditorialHeading
               locale={locale}
               as="h2"
-              before={locale === 'ar' ? 'باقات الرعاية للعلامات التجارية و' : 'Brand activation & '}
-              accent={locale === 'ar' ? 'الدورات الخاصة للصالونات' : 'private salon training'}
-              className="text-2xl sm:text-4xl"
+              before={locale === 'ar' ? 'باقات الرعاية للعلامات التجارية ' : 'Brand activation & '}
+              accent={locale === 'ar' ? 'والدورات الخاصة للصالونات' : 'private salon training'}
+              className="text-2xl sm:text-[34px]"
             />
             <p className="mt-3 text-sm text-[#5A4A63]">
               {ABOUT_CONTENT.visionText[locale]}
@@ -149,7 +149,7 @@ export function PartnersPage({ locale, onOpenBooking }: PartnersPageProps) {
                     {tier.badge[locale]}
                   </span>
 
-                  <h3 className="text-lg sm:text-xl font-bold text-[#221229] leading-snug">
+                  <h3 className="text-lg sm:text-xl font-bold text-[#221229] leading-relaxed">
                     {tier.title[locale]}
                   </h3>
 

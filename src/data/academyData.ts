@@ -2,29 +2,29 @@ import type {
   BilingualText,
   BlogPostItem,
   CourseItem,
+  GuestMasterItem,
   PagePath,
   PartnerItem,
   PortfolioProject,
   ServicePillar,
+  SplitHeadline,
+  SubscriptionPackage,
   TrainerItem,
 } from '../types'
 
 export const BRAND_CONTACT = {
-  phoneDisplay: '+966 50 543 8999',
   phoneRaw: '+966505438999',
+  phoneDisplay: '+966 50 543 8999',
   whatsappUrl: 'https://wa.me/966505438999',
   email: 'info@topevents-sa.com',
   companyProfilePdf: '/files/top-beauty-company-profile.pdf',
   tagline: 'BEAUTY • EDUCATION • EXPERTISE',
+  certifiedGraduatesCount: 792,
   headquarters: {
-    ar: 'الرياض، المملكة العربية السعودية',
+    ar: 'المملكة العربية السعودية — الرياض',
     en: 'Riyadh, Kingdom of Saudi Arabia',
   },
-  parentBrand: {
-    ar: 'توب إيفنت | توب بيوتي',
-    en: 'Top Events | Top Beauty',
-  },
-} as const
+}
 
 export const NAV_ITEMS: Array<{
   path: PagePath
@@ -34,169 +34,224 @@ export const NAV_ITEMS: Array<{
   {
     path: '/',
     label: { ar: 'الرئيسية', en: 'Home' },
-    shortDesc: { ar: 'نظرة شاملة على توب بيوتي', en: 'Top Beauty Academy overview' },
+    shortDesc: { ar: 'واجهة الأكاديمية والباقات', en: 'Academy overview & packages' },
   },
   {
     path: '/about',
     label: { ar: 'من نحن', en: 'About Us' },
-    shortDesc: { ar: 'نبذتنا، رؤيتنا، وأهدافنا', en: 'Our story, vision & mission' },
+    shortDesc: { ar: 'قصتنا ورؤيتنا في الرياض', en: 'Our story & vision in Riyadh' },
   },
   {
     path: '/courses',
     label: { ar: 'الدورات', en: 'Courses' },
-    shortDesc: { ar: 'البرامج والدورات المعتمدة', en: 'TVTC-accredited beauty programs' },
+    shortDesc: { ar: 'المسارات وباقات الاشتراك والبطولة', en: 'Learning paths, packages & championship' },
   },
   {
     path: '/trainers',
-    label: { ar: 'المدربين', en: 'Trainers' },
-    shortDesc: { ar: 'نخبة خبراء التجميل حول العالم', en: 'Global beauty experts & educators' },
+    label: { ar: 'المدربات', en: 'Trainers' },
+    shortDesc: { ar: 'نخبة المدربات والخبراء الدوليين', en: 'International mentors & faculty' },
   },
   {
     path: '/portfolio',
-    label: { ar: 'سابقة الأعمال', en: 'Portfolio' },
-    shortDesc: { ar: 'مشاريع مختارة وفعاليات سابقة', en: 'Selected milestones & past events' },
+    label: { ar: 'أعمالنا', en: 'Portfolio' },
+    shortDesc: { ar: 'مشاريعنا ومحطاتنا في الرياض ودبي', en: 'Riyadh & Dubai milestones' },
   },
   {
     path: '/accreditations',
     label: { ar: 'الاعتمادات', en: 'Accreditations' },
-    shortDesc: { ar: 'اعتماد المؤسسة العامة للتدريب التقني والمهني', en: 'Official TVTC accreditation & standards' },
+    shortDesc: { ar: 'اعتماد TVTC و٤ شهادات دولية', en: 'TVTC & 4 international certificates' },
   },
   {
     path: '/partners',
-    label: { ar: 'شركاؤنا', en: 'Partners' },
-    shortDesc: { ar: 'شركاؤنا ورعاتنا وفرص الرعاية', en: 'Partners, sponsors & brand activation' },
+    label: { ar: 'الرعاة والشركاء', en: 'Sponsors' },
+    shortDesc: { ar: 'شركاء المسيرة وفرص الرعاية', en: 'Official sponsors & activation' },
   },
   {
     path: '/affiliate',
-    label: { ar: 'تسويق بالعمولة', en: 'Affiliate' },
-    shortDesc: { ar: 'برنامج سفراء وشركاء التسويق', en: 'Ambassador & affiliate rewards' },
+    label: { ar: 'شريكات النجاح', en: 'Become a Partner' },
+    shortDesc: { ar: 'عمولة تصل إلى ٢٠٪ على كل حجز', en: 'Up to 20% commission per booking' },
   },
   {
     path: '/blog',
     label: { ar: 'المدونة', en: 'Blog' },
-    shortDesc: { ar: 'مقالات وتقنيات عالم الجمال', en: 'Beauty education & industry insights' },
+    shortDesc: { ar: 'مدونتك المهنية ومقالات الجمال', en: 'Your professional beauty blog' },
   },
   {
     path: '/contact',
     label: { ar: 'تواصل معنا', en: 'Contact' },
-    shortDesc: { ar: 'التسجيل، الشراكات، والتواصل المباشر', en: 'Enrollment, partnerships & contact' },
+    shortDesc: { ar: 'احجزي استشارتك وتواصلي معنا', en: 'Book a consultation & reach out' },
   },
 ]
 
+/* ============================================================================
+ * 1. HOME PAGE COPYWRITER CONTENT
+ * ========================================================================== */
+export const HOME_COPY = {
+  headline: {
+    before: { ar: 'أتقني فن الجمال ', en: 'Master the art of beauty ' },
+    accent: { ar: 'بروح المحترفات،', en: 'with a pro’s touch,' },
+    after: {
+      ar: ' وابدئي حكاية نجاحك بكل ثقة وشموخ',
+      en: ' and write your own story of confidence.',
+    },
+  } satisfies SplitHeadline,
+  description: {
+    ar: 'لأن الشغف الحقيقي يستاهل من يرعاه ويصقله، نقدم لك تدريب عملي معتمد على يد خبراء من حول العالم؛ رحلة تاخذ بيدك من أول خطوة في القاعة، لين تستقبلين أولى عميلاتك بقلب مطمئن، ولمسة تترك أثر ما ينتسى.',
+    en: 'Because true passion deserves to be nurtured, we offer accredited, hands-on training with international experts—a journey that walks beside you from your very first day in class until you welcome your first clients with grace, poise, and an unforgettable signature.',
+  },
+  primaryBtn: { ar: 'ابدئي رحلتك الحين', en: 'Start Your Journey' },
+  secondaryBtn: { ar: 'احجزي استشارتك', en: 'Book a Consultation' },
+}
+
+/* ============================================================================
+ * 2. ABOUT US COPYWRITER + COMPANY PROFILE CONTENT
+ * ========================================================================== */
 export const ABOUT_CONTENT = {
-  sectionTag: { ar: 'نبذة | 01', en: 'PROFILE | 01' },
-  headline: { ar: 'من نحن؟', en: 'Who Are We?' },
-  subheadline: { ar: 'نصنع مساحة للتعلّم والتميّز', en: 'Creating a Space for Learning and Excellence' },
-  brandTitle: { ar: 'توب بيوتي', en: 'Top Beauty' },
+  sectionTag: {
+    ar: 'عن Top Beauty',
+    en: 'About Top Beauty',
+  },
+  headline: {
+    before: { ar: 'هنا تبدأ حكايتك، ', en: 'Where your story takes root—' },
+    accent: { ar: 'وهنا يكبر اسمك', en: 'and your name grows' },
+    after: { ar: ' ويبقى أثره', en: ' to leave a lasting mark.' },
+  } satisfies SplitHeadline,
   summary: {
-    ar: 'منصة وأكاديمية تدريبية معتمدة من المؤسسة العامة للتدريب التقني والمهني متخصصة في صناعة الجمال، تجمع بين التدريب الاحترافي والخبرات الدولية والفعاليات النوعية.',
-    en: 'An accredited training platform and academy certified by the Technical and Vocational Training Corporation (TVTC), specializing in the beauty industry—uniting professional training, international expertise, and signature events.',
+    ar: 'أكاديمية معتمدة من المؤسسة العامة للتدريب التقني والمهني في قلب الرياض، انولدت عشان تكون بيت لكل امرأة تؤمن إن الجمال مو مجرد مهنة، بل رسالة وشغف. نجمع لك تحت سقف واحد التدريب العملي المتقن، والخبراء الدوليين، والمحافل المهنية في عوالم المكياج، العناية بالبشرة، تصفيف الشعر، والتجميل غير الجراحي.',
+    en: 'An accredited academy in the heart of Riyadh, recognized by the Technical and Vocational Training Corporation—created to be a home for every woman who knows that beauty is more than a skill; it is a calling. Under one roof, we bring together hands-on mastery, international experts, and industry gatherings across makeup, skincare, hair styling, and non-surgical aesthetics.',
   },
-  visionTitle: { ar: 'رؤيتنا', en: 'Our Vision' },
+  points: [
+    {
+      ar: 'تدريب عملي معتمد يصقل موهبتك خطوة بخطوة، لين تصير ثقتك بيدك ما تهتز',
+      en: 'Accredited, hands-on training that nurtures your talent step by step until mastery feels natural',
+    },
+    {
+      ar: 'خبراء ومدربون يفتحون لك قلوبهم وخبرة سنينهم من قلب المجال بكل أمانة',
+      en: 'Experts and mentors who generously share years of lived industry wisdom',
+    },
+    {
+      ar: 'فعاليات ومؤتمرات ترفع اسمك وتحطك في الواجهة وسط نخبة المحترفات',
+      en: 'Events and conferences that elevate your presence right in the heart of the professional community',
+    },
+  ],
+  visionTitle: {
+    ar: 'رؤيتنا ورسالتنا',
+    en: 'Our Vision & Mission',
+  },
   visionText: {
-    ar: 'تقديم منصة دولية متخصصة في صناعة الجمال تجمع المهارة والإبداع والحضور الجماهيري، وتحول التنافس المهني إلى تجربة قابلة للرعاية والتفعيل التجاري.',
-    en: 'To deliver an international platform specialized in the beauty industry that unites skill, creativity, and live audience engagement—transforming professional competition into a sponsorable and commercially activatable experience.',
-  },
-  expertsStatement: {
-    ar: 'نعمل على استقطاب نخبة من كبار خبراء التجميل حول العالم لتقديم تجارب تعليمية وتطبيقية تسهم في تطوير مهارات الممارسين والارتقاء بالمستوى المهني في قطاع الجمال.',
-    en: 'We attract an elite selection of top beauty experts from around the world to deliver educational and hands-on experiences that elevate practitioners’ skills and raise professional standards across the beauty sector.',
-  },
-  closingStatement: {
-    ar: 'نسعد بالتعاون معكم، ونتطلع إلى شراكات مثمرة وفرص واعدة في عالم الجمال',
-    en: 'We are delighted to collaborate with you, and look forward to fruitful partnerships and promising opportunities in the world of beauty.',
+    ar: 'أن نكون المنصة الرائدة في تقديم برامج تدريب وتطوير مهني بمجال التجميل بمعايير دولية، وبناء منظومة فعاليات وشراكات تحول المهارة والإبداع إلى قيمة حقيقية للجمهور والعلامات التجارية.',
+    en: 'To be the premier platform delivering vocational beauty education to international standards—building an ecosystem of events and partnerships that turns skill and creativity into lasting value.',
   },
   goals: [
     {
       id: 'empower',
       verb: { ar: 'تمكين', en: 'Empower' },
       desc: {
-        ar: 'المتخصصين في مجالات الجمال وتطوير أدواتهم المهنية والتقنية وفق أحدث المعايير العالمية.',
-        en: 'Specialists across beauty disciplines by advancing their professional and technical mastery to global standards.',
+        ar: 'المهتمين والعاملين في القطاع عبر تدريب عملي ومعرفي عالي الجودة يصنع الثقة الحقيقية.',
+        en: 'Empowering aspiring and practicing specialists through rigorous hands-on and scientific training.',
       },
-      shortDesc: { ar: 'المتخصصين في مجالات الجمال', en: 'Specialists in beauty fields' },
     },
     {
       id: 'create',
       verb: { ar: 'خلق', en: 'Create' },
       desc: {
-        ar: 'بيئة احترافية تجمع التدريب بالشراكات التجارية وتفتح آفاق النمو للممارسين ورواد القطاع.',
-        en: 'A professional ecosystem uniting accredited training with strategic commercial partnerships.',
-      },
-      shortDesc: {
-        ar: 'بيئة احترافية تجمع التدريب بالشراكات التجارية',
-        en: 'A professional environment uniting training with commercial partnerships',
+        ar: 'بيئة تجمع المتدربات والخبراء الدوليين والعلامات التجارية في مساحة واحدة نابضة بالإلهام.',
+        en: 'Creating a unified space connecting trainees, international experts, and leading beauty brands.',
       },
     },
     {
       id: 'support',
       verb: { ar: 'دعم', en: 'Support' },
       desc: {
-        ar: 'العلامات التجارية وتعزيز حضورها المباشر أمام جمهور متخصص من الخبراء والممارسين وصناع القرار.',
-        en: 'Beauty brands and strengthen their presence directly in front of practitioners, salon leaders, and audiences.',
-      },
-      shortDesc: {
-        ar: 'العلامات التجارية وتعزيز حضورها',
-        en: 'Brands and strengthening their market presence',
+        ar: 'تطور صناعة الجمال في المملكة والخليج عبر محتوى احترافي وبطولات ومؤتمرات نوعية.',
+        en: 'Supporting the growth of the Saudi and GCC beauty sector through championships and signature events.',
       },
     },
   ],
-} as const
+  expertsStatement: {
+    ar: 'نستقطب نخبة من المدربات وكبار خبراء التجميل حول العالم لنقل عصارة الخبرة الدولية مباشرة إلى يديكِ.',
+    en: 'We bring together elite women mentors and world-renowned beauty experts to pass lived global mastery directly to your hands.',
+  },
+  closingStatement: {
+    ar: 'نسعد بالتواصل معكم لتنسيق استشارتكم الأكاديمية، التسجيل في الباقات، أو بناء شراكات مثمرة.',
+    en: 'We are delighted to connect with you for academic consultations, package enrollment, or strategic brand partnerships.',
+  },
+}
+
+/* ============================================================================
+ * 3. COURSES & LEARNING PATHS (COPYWRITER + EXTRA SUBSCRIPTION PDF)
+ * ========================================================================== */
+export const COURSES_COPY = {
+  eyebrow: { ar: 'مساراتك التدريبية', en: 'Your learning paths' },
+  headline: {
+    before: { ar: 'اختاري المكان اللي ', en: 'Choose where your ' },
+    accent: { ar: 'ينبض فيه شغفك،', en: 'passion comes alive—' },
+    after: { ar: ' وابدئي من حيث ما كنتي', en: 'and begin right where you are.' },
+  } satisfies SplitHeadline,
+  fifthCardLearnFromExperts: {
+    title: { ar: 'تعلّمي من الخبراء', en: 'Learn from the Experts' },
+    desc: {
+      ar: 'مدربون من حول العالم ينقلون لك عصارة تجربتهم مباشرة، بكل حب واهتمام.',
+      en: 'International trainers sharing the heart of their experience with you directly.',
+    },
+  },
+}
 
 export const SERVICE_PILLARS: ServicePillar[] = [
   {
     id: 'makeup',
     number: '01',
-    title: { ar: 'التجميل والمكياج', en: 'Makeup & Beauty Artistry' },
+    title: { ar: 'المكياج', en: 'Makeup' },
     shortDesc: {
-      ar: 'تقنيات المكياج الاحترافي وتطبيقاته.',
-      en: 'Professional makeup techniques and practical applications.',
+      ar: 'من أبجديات الجمال لين توصلين لقمة الاحتراف، بتدريب عملي معتمد يطلّع روحك ولمستك الخاصة في كل إطلالة.',
+      en: 'From the fundamentals of beauty to true pro-level artistry, through accredited hands-on training that lets your signature shine.',
     },
     longDesc: {
-      ar: 'برامج تدريبية وتطبيقية متكاملة تغطي أسس وتقنيات المكياج الاحترافي، مكياج العرائس والسهرات، مكياج التصوير والإضاءة المسرحية، ودراسة ملامح الوجه ودرجات البشرة المتنوعة.',
-      en: 'Comprehensive hands-on programs covering foundational and advanced makeup artistry, bridal and luxury evening looks, studio/stage lighting mastery, and facial morphology.',
+      ar: 'من أبجديات الجمال لين توصلين لقمة الاحتراف، بتدريب عملي معتمد يطلّع روحك ولمستك الخاصة في كل إطلالة.',
+      en: 'From the fundamentals of beauty to true pro-level artistry, through accredited hands-on training that lets your signature shine.',
     },
     outcomes: [
-      { ar: 'إتقان دمج الأساس والكونتور الاحترافي لمختلف أشكال الوجوه', en: 'Master complexion blending & structural contouring' },
-      { ar: 'تنفيذ إطلالات العرائس والمناسبات بثبات عالٍ أمام الكاميرا', en: 'Execute long-wear bridal & camera-ready editorial looks' },
-      { ar: 'الالتزام بمعايير التعقيم وتجهيز حقيبة خبير التجميل المحترف', en: 'Professional hygiene protocols & pro kit curation' },
+      { ar: 'تأسيس البشرة والدمج الاحترافي لمختلف ألوان البشرة', en: 'Flawless complexion prep & undertones mastery' },
+      { ar: 'مكياج العرائس والسهرات والتصوير الاحترافي', en: 'Bridal, evening & editorial beauty looks' },
+      { ar: 'بناء هويتك الخاصة واستقبال أولى عميلاتك بثقة', en: 'Building your personal signature & client readiness' },
     ],
     image: '/images/academy-makeup.jpg',
   },
   {
     id: 'hair',
     number: '02',
-    title: { ar: 'تصفيف الشعر', en: 'Hair Styling & Couture' },
+    title: { ar: 'تصفيف الشعر', en: 'Hair Styling' },
     shortDesc: {
-      ar: 'أساليب التصفيف والتقنيات الحديثة.',
-      en: 'Modern hairstyling methods and advanced techniques.',
+      ar: 'تعلّمي فنون التصفيف وأحدث التقنيات العصرية، وطبّقيها بيدك لين تحسين إن كل خصلة تحكي إبداعك.',
+      en: 'Learn modern techniques and timeless styles, practicing with your own hands until every detail reflects your craft.',
     },
     longDesc: {
-      ar: 'دورات وماستركلاس متخصصة بإشراف خبراء دوليين لتعلم أحدث أساليب تصفيف الشعر، التسريحات المرفوعة والويفي العصري، تقنيات القص والصبغات الاحترافية، ومعالجات الشعر المتقدمة.',
-      en: 'Specialized courses and international masterclasses teaching modern hairstyling, bridal updos, contemporary waves, precision cutting, professional colorimetry, and hair treatments.',
+      ar: 'تعلّمي فنون التصفيف وأحدث التقنيات العصرية، وطبّقيها بيدك لين تحسين إن كل خصلة تحكي إبداعك.',
+      en: 'Learn modern techniques and timeless styles, practicing with your own hands until every detail reflects your craft.',
     },
     outcomes: [
-      { ar: 'تطبيق أحدث تقنيات التسريحات العالمية والمرفوعة بدقة فنية', en: 'Execute modern international updos & couture styling' },
-      { ar: 'التعامل الاحترافي مع مختلف أنواع وملمس الشعر والأدوات الحرارية', en: 'Master hair texture prep & thermal tool architecture' },
-      { ar: 'فهم علوم الصبغات والدمج اللوني وحماية ألياف الشعر', en: 'Understand color theory, toning & fiber protection' },
+      { ar: 'تسريحات العرائس والمناسبات الراقية خطوة بخطوة', en: 'Bridal updos & modern occasion hairstyling' },
+      { ar: 'تقنيات الصبغات والدمج اللوني الآمن وعلاج الشعر', en: 'Color artistry, balayage & hair fiber care' },
+      { ar: 'التطبيق العملي المباشر تحت إشراف خبراء دوليين', en: 'Hands-on studio practice with global masters' },
     ],
     image: '/images/academy-hair-masterclass.jpg',
   },
   {
     id: 'skincare',
     number: '03',
-    title: { ar: 'العناية بالبشرة', en: 'Professional Skincare' },
+    title: { ar: 'العناية بالبشرة', en: 'Skincare' },
     shortDesc: {
-      ar: 'ممارسات العناية بالبشرة وتقنياتها.',
-      en: 'Skincare practices and professional techniques.',
+      ar: 'افهمي لغة البشرة وأسرار نضارتها، وابني خبرتك خطوة ورا خطوة بعلم وإتقان.',
+      en: 'Understand the language of skin and the art of caring for it, building deep expertise step by step.',
     },
     longDesc: {
-      ar: 'تأهيل عملي وعلمي في ممارسات العناية بالبشرة، تشخيص أنواع البشرة ومشكلاتها، بروتوكولات التنظيف العميق والترطيب المهني، واختيار المكونات الفعالة داخل مراكز التجميل.',
-      en: 'Scientific and hands-on qualification in skin analysis, deep cleansing protocols, barrier hydration rituals, and active ingredient selection for beauty centers.',
+      ar: 'افهمي لغة البشرة وأسرار نضارتها، وابني خبرتك خطوة ورا خطوة بعلم وإتقان.',
+      en: 'Understand the language of skin and the art of caring for it, building deep expertise step by step.',
     },
     outcomes: [
-      { ar: 'تحليل أنواع البشرة وبناء جدول جلسات عناية مخصص', en: 'Accurate skin type analysis & customized facial plans' },
-      { ar: 'إتقان جلسات التنظيف المهني والتقشير السطحي الآمن والترطيب', en: 'Perform professional deep-cleansing & hydration protocols' },
-      { ar: 'قراءة تراكيب المستحضرات وتوجيه العميلة للروتين المنزلي الصحيح', en: 'Ingredient literacy & client home-care consultation' },
+      { ar: 'تحليل أنواع البشرة وبروتوكولات النضارة وعلاج التصبغات', en: 'Skin analysis, radiance & pigmentation protocols' },
+      { ar: 'تطبيقات الهيدرافيشل والميزوثيرابي والمايكرونيدلينج', en: 'Hydrafacial, Mesotherapy & Microneedling mastery' },
+      { ar: 'معايير التعقيم والسلامة المهنية المعتمدة', en: 'Approved clinical hygiene & safety standards' },
     ],
     image: '/images/academy-skincare.jpg',
   },
@@ -205,856 +260,1186 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     number: '04',
     title: { ar: 'التجميل غير الجراحي', en: 'Non-Surgical Aesthetics' },
     shortDesc: {
-      ar: 'التعرف على مجالات وتقنيات التجميل غير الجراحي.',
-      en: 'Exploring non-surgical cosmetic fields and modern technologies.',
+      ar: 'اكتشفي عالم التجميل غير الجراحي وتقنياته الدقيقة مع مختصات يجمعن بين الأمان والجمال الطبيعي.',
+      en: 'Explore the precision and safety of non-surgical aesthetic techniques alongside seasoned specialists.',
     },
     longDesc: {
-      ar: 'برامج معرفية وتقنية متخصصة للتعرف على أحدث مجالات وتقنيات التجميل غير الجراحي، آليات عمل الأجهزة التجميلية الحديثة، استشارات التجميل، ومعايير السلامة المهنية في القطاع.',
-      en: 'Specialized educational programs exploring modern non-surgical aesthetic fields, contemporary cosmetic device principles, aesthetic consultation skills, and safety standards.',
+      ar: 'اكتشفي عالم التجميل غير الجراحي وتقنياته الدقيقة مع مختصات يجمعن بين الأمان والجمال الطبيعي.',
+      en: 'Explore the precision and safety of non-surgical aesthetic techniques alongside seasoned specialists.',
     },
     outcomes: [
-      { ar: 'فهم شامل لمجالات وتقنيات التجميل غير الجراحي الحديثة وتطبيقاتها', en: 'Comprehensive grasp of modern non-surgical aesthetic modalities' },
-      { ar: 'التعرف على آليات عمل تقنيات تجديد البشرة والأجهزة غير الجراحية', en: 'Understand non-invasive skin rejuvenation device technologies' },
-      { ar: 'تطوير مهارات الاستشارة التجميلية المهنية ومعايير الجودة والسلامة', en: 'Build professional aesthetic consultation & safety excellence' },
+      { ar: 'تقنيات شد البشرة ومكافحة علامات التقدم في السن (RF & Threads)', en: 'Skin tightening & anti-aging protocols (RF & Collagen/Gold Threads)' },
+      { ar: 'فنون المكياج الدائم وتحديد الملامح بأحدث المعايير العالمية', en: 'Precision permanent makeup & contour standards' },
+      { ar: 'بروتوكولات الاستشارة الآمنة والعناية قبل وبعد الجلسات', en: 'Safe client consultation & pre/post-procedure care' },
     ],
     image: '/images/clinical-brand-tech.jpg',
   },
 ]
+
+/* ============================================================================
+ * SUBSCRIPTION PACKAGES, TOP NIQATI & CHAMPIONSHIP 2026 (محتو اضافي.pdf)
+ * ========================================================================== */
+export const SUBSCRIPTION_PACKAGES: SubscriptionPackage[] = [
+  {
+    id: 'tamayuz',
+    badge: { ar: 'الأكثر اختياراً · باقة متكاملة', en: 'Most Popular · Premier Tier' },
+    name: { ar: 'باقة تميّز', en: 'Tamayuz (Excellence) Package' },
+    priceBefore: 3500,
+    priceAfter: 2499,
+    featured: true,
+    summary: {
+      ar: 'تجربة تدريبية متكاملة بمقاعد أولوية وإشراف تطبيقي مكثف مع كامل مزايا الشهادات الدولية وبرنامج «توب نقاطي».',
+      en: 'Comprehensive priority training experience with intensive practical mentorship, full international certifications, and Top Niqati rewards.',
+    },
+    perks: [
+      {
+        ar: 'حصول المشتركة على ٤ شهادات دولية + شهادة معتمدة من المؤسسة العامة للتدريب التقني والمهني (TVTC)',
+        en: '4 International Certificates + 1 Official TVTC Accredited Certificate',
+      },
+      {
+        ar: '٥ نقاط ترحيبية في برنامج «توب نقاطي» (قيمة كل نقطة ١٠٠ ريال = ٥٠٠ ريال رصيد للدورات الأخرى)',
+        en: '5 Welcome Points in "Top Niqati" loyalty program (100 SAR per point = 500 SAR credit towards future courses)',
+      },
+      {
+        ar: 'فرصة التأهل لبطولة توب بيوتي ٢٠٢٦ مع خصم ٣٥٪ للمؤهلات من رسوم اشتراك البطولة',
+        en: 'Qualification pathway to Top Beauty Championship 2026 with a 35% fee discount for qualifiers',
+      },
+      {
+        ar: 'أولوية المقاعد الأمامية والتطبيق العملي المباشر مع المدربات الدوليات',
+        en: 'Front-row seating priority & direct hands-on studio mentorship with international faculty',
+      },
+    ],
+  },
+  {
+    id: 'economy',
+    badge: { ar: 'بداية ذكية ومعتمدة', en: 'Smart Accredited Entry' },
+    name: { ar: 'الباقة الاقتصادية', en: 'Economy Package' },
+    priceBefore: 3000,
+    priceAfter: 1999,
+    featured: false,
+    summary: {
+      ar: 'مدخل مثالي ومعتمد لبدء رحلتك المهنية في صناعة الجمال مع الحصول على الشهادات المعتمدة ونقاط «توب نقاطي» الترحيبية.',
+      en: 'An accessible, accredited launchpad into the beauty profession including full certifications and Top Niqati welcome rewards.',
+    },
+    perks: [
+      {
+        ar: 'حصول المشتركة على ٤ شهادات دولية + شهادة معتمدة من المؤسسة العامة للتدريب التقني والمهني (TVTC)',
+        en: '4 International Certificates + 1 Official TVTC Accredited Certificate',
+      },
+      {
+        ar: '٥ نقاط ترحيبية في برنامج «توب نقاطي» (قيمة كل نقطة ١٠٠ ريال = ٥٠٠ ريال رصيد للدورات الأخرى)',
+        en: '5 Welcome Points in "Top Niqati" loyalty program (100 SAR per point = 500 SAR credit)',
+      },
+      {
+        ar: 'فرصة التأهل لبطولة توب بيوتي ٢٠٢٦ (خصم ٣٥٪ للمؤهلات، أو خصم ١٥٪ لغير المؤهلات)',
+        en: 'Eligibility for Top Beauty Championship 2026 (35% off if qualified, or 15% off for non-qualifying trainees)',
+      },
+      {
+        ar: 'حضور البرنامج التدريبي والتطبيق العملي المعتمد في القاعة',
+        en: 'Full access to accredited classroom & practical studio training sessions',
+      },
+    ],
+  },
+]
+
+export const CHAMPIONSHIP_2026 = {
+  eyebrow: { ar: 'بطولة توب بيوتي ٢٠٢٦ وبرنامج توب نقاطي', en: 'Top Beauty Championship 2026 & Top Niqati' },
+  title: {
+    before: { ar: 'من قاعة التدريب إلى ', en: 'From the training studio to ' },
+    accent: { ar: 'منصات التتويج العالمية', en: 'international championship stages' },
+    after: { ar: ' في أوروبا وآسيا', en: ' across Europe & Asia.' },
+  } satisfies SplitHeadline,
+  baseSubscriberFee: 5000,
+  qualifiedDiscountPercent: 35,
+  qualifiedSubscriberFee: 3250,
+  nonQualifiedDiscountPercent: 15,
+  nonQualifiedSubscriberFee: 4250,
+  externalNonSubscriberFee: 7500,
+  niqatiPointsCount: 5,
+  niqatiPointValueSAR: 100,
+  rulesSummary: [
+    {
+      label: { ar: 'رسوم البطولة للمشتركات بالبرنامج (قبل الخصم)', en: 'Base Championship Fee (Program Subscribers)' },
+      value: { ar: '5,000 ر.س', en: '5,000 SAR' },
+      note: { ar: 'خاص بمشتركات برامج ودورات توب بيوتي', en: 'Exclusive base rate for enrolled trainees' },
+    },
+    {
+      label: { ar: 'للمشتركات المؤهلات للبطولة (خصم ٣٥٪)', en: 'Qualified Program Trainees (35% Off)' },
+      value: { ar: '3,250 ر.س', en: '3,250 SAR' },
+      note: { ar: 'خصم ٣٥٪ فوري من رسوم الاشتراك في البطولة', en: '35% scholarship off the 5,000 SAR championship fee' },
+    },
+    {
+      label: { ar: 'للمشتركات غير المؤهلات الراغبات بالمنافسة (خصم ١٥٪)', en: 'Non-Qualifying Trainees (15% Off)' },
+      value: { ar: '4,250 ر.س', en: '4,250 SAR' },
+      note: { ar: 'إمكانية دخول منافسة البطولة بخصم ١٥٪', en: 'Open entry to compete with a 15% trainee discount' },
+    },
+    {
+      label: { ar: 'لغير المشتركات في الدورات التدريبية', en: 'External Non-Subscribers Entry' },
+      value: { ar: '7,500 ر.س', en: '7,500 SAR' },
+      note: { ar: 'متاح للممارسات من خارج الدورات للمنافسة مباشرة في البطولة', en: 'Direct championship entry for external practitioners' },
+    },
+  ],
+  prizes: [
+    {
+      rank: '01',
+      title: { ar: 'المركز الأول', en: 'First Place Champion' },
+      reward: { ar: 'درع البطولة + سيارة فاخرة', en: 'Championship Shield + Brand New Car' },
+      extra: {
+        ar: 'رحلة شاملة جميع التكاليف للمشاركة في أحد برامج شركاء توب بيوتي في أوروبا وآسيا لتمثيل الأكاديمية',
+        en: 'All-expenses-paid trip to join a Top Beauty partner program in Europe or Asia representing the Academy',
+      },
+    },
+    {
+      rank: '02',
+      title: { ar: 'المركز الثاني', en: 'Second Place Winner' },
+      reward: { ar: 'درع المركز الثاني + جائزة مالية قيّمة', en: '2nd Place Shield + Cash Prize' },
+      extra: {
+        ar: 'رحلة شاملة جميع التكاليف للمشاركة في أحد برامج شركاء توب بيوتي في أوروبا وآسيا لتمثيل الأكاديمية',
+        en: 'All-expenses-paid trip to join a Top Beauty partner program in Europe or Asia representing the Academy',
+      },
+    },
+    {
+      rank: '03',
+      title: { ar: 'المركز الثالث', en: 'Third Place Winner' },
+      reward: { ar: 'درع المركز الثالث + جائزة مالية قيّمة', en: '3rd Place Shield + Cash Prize' },
+      extra: {
+        ar: 'رحلة شاملة جميع التكاليف للمشاركة في أحد برامج شركاء توب بيوتي في أوروبا وآسيا لتمثيل الأكاديمية',
+        en: 'All-expenses-paid trip to join a Top Beauty partner program in Europe or Asia representing the Academy',
+      },
+    },
+    {
+      rank: 'ALL',
+      title: { ar: 'باقي المنافسات في البطولة', en: 'All Championship Finalists' },
+      reward: { ar: 'ميداليات ذهبية + جهاز جوال', en: 'Gold Medals + Smartphone' },
+      extra: {
+        ar: 'تكريم رسمي على مسرح البطولة وتوثيق إعلامي لمشاركتهن المهنية',
+        en: 'Official stage recognition & media spotlight among beauty leaders',
+      },
+    },
+  ],
+}
+
+export const PROGRAM_2027_ROADMAP = {
+  eyebrow: { ar: 'رؤية التوسع الأكاديمي · برنامج ٢٠٢٧', en: 'Academic Expansion · 2027 Program' },
+  title: {
+    ar: 'مسارات الدبلوم والدورات المكثفة لعام ٢٠٢٧',
+    en: '2027 Intensive Courses & Accredited Diploma Tracks',
+  },
+  accreditationNote: {
+    ar: 'شهادات معتمدة بالتعاون مع برامج وزارة الثقافة والمؤسسة العامة للتدريب التقني والمهني (TVTC) + شهادات دولية.',
+    en: 'Accredited certificates in collaboration with Ministry of Culture programs, TVTC, and international awarding bodies.',
+  },
+  tracks: [
+    {
+      duration: { ar: '٣ أيام', en: '3 Days' },
+      title: { ar: 'دورات قصيرة مكثفة', en: 'Short Intensive Courses' },
+      detail: { ar: 'بواقع ١٢ دورة تخصصية شهرياً طوال العام', en: '12 specialized courses held every month' },
+    },
+    {
+      duration: { ar: '٣ شهور', en: '3 Months' },
+      title: { ar: 'دبلوم تأسيسي تطبيقي', en: 'Foundation Practical Diploma' },
+      detail: { ar: 'تأهيل مهني متكامل للانطلاق في سوق العمل', en: 'Structured hands-on career preparation' },
+    },
+    {
+      duration: { ar: '٦ شهور', en: '6 Months' },
+      title: { ar: 'دبلوم احترافي متقدم', en: 'Advanced Professional Diploma' },
+      detail: { ar: 'تعمق علمي وتطبيقي مع مشاريع تخرج عملية', en: 'In-depth clinical & artistic mastery' },
+    },
+    {
+      duration: { ar: '١٢ شهراً', en: '12 Months' },
+      title: { ar: 'دبلوم الزمالة الشامل', en: 'Comprehensive 1-Year Diploma' },
+      detail: { ar: 'أعلى درجات التأهيل المهني والدولي الشامل', en: 'Complete flagship vocational & international mastery' },
+    },
+  ],
+}
+
+export const PRIVATE_SALON_COURSES = {
+  title: { ar: 'برنامج الدورات الخاصة للصالونات والمشاغل', en: 'Private On-Site Courses for Leading Salons' },
+  description: {
+    ar: 'لدينا برنامج الدورات الخاصة الذي يتم التنسيق فيه مع كبار الصالونات والمشاغل والمهتمين بالبرنامج، وإرسال فريق مدربين وخبراء دوليين لتقديم الدورات بشكل خاص وحصري لدى مقر العميل.',
+    en: 'We coordinate bespoke private training programs with premier salons, beauty centers, and private clients—dispatching an elite team of international trainers and experts directly to your venue.',
+  },
+}
 
 export const ACADEMY_COURSES: CourseItem[] = [
   {
-    id: 'hair-masterclass-pro',
-    trackId: 'hair',
-    badgeNumber: '02',
-    title: {
-      ar: 'ماستركلاس تصفيف الشعر الاحترافي والتسريحات الحديثة',
-      en: 'Professional Hair Styling & Modern Updos Masterclass',
-    },
-    subtitle: {
-      ar: 'تدريب تطبيقي مكثف على أحدث أساليب التصفيف العالمية وتسريحات العرائس والمناسبات بإشراف خبراء دوليين.',
-      en: 'Intensive hands-on masterclass in modern couture styling, bridal updos, and stage techniques led by international experts.',
-    },
-    duration: { ar: '٥ أيام مكثفة', en: '5 Intensive Days' },
-    hours: 30,
-    mode: { ar: 'حضوري تطبيقي + عرض مسرحي مباشر', en: 'Hands-on Studio + Live Stage Demo' },
-    location: { ar: 'الرياض', en: 'Riyadh' },
-    level: { ar: 'جميع المستويات (ممارسون ومبتدئون)', en: 'All Levels (Practitioners & Rising Stylists)' },
-    price: 3200,
-    accredited: true,
-    featured: true,
-    image: '/images/event-riyadh-2.jpg',
-    whoIsItFor: {
-      ar: 'مصففات ومصففو الشعر، خبيرات العرائس، وأصحاب الصالونات الراغبين في مواكبة أحدث تقنيات التصفيف العالمية.',
-      en: 'Hairstylists, bridal specialists, and salon owners seeking cutting-edge international styling techniques.',
-    },
-    modules: [
-      { ar: 'تأسيس وتحضير الشعر بمختلف أنواعه لضمان ثبات التسريحة لساعات طويلة', en: 'Structural hair prep & foundation for long-lasting hold' },
-      { ar: 'تقنيات الويفي العصري والريترو والتسريحات المرفوعة الفاخرة', en: 'Contemporary waves, Hollywood glam & haute bridal updos' },
-      { ar: 'أسرار التقسيم الهندسي وبناء الحجم (Volume) بانسيابية طبيعية', en: 'Geometric sectioning & weightless architectural volume' },
-      { ar: 'تطبيق عملي كامل لكل متدربة مع تقييم مباشر وشهادة معتمدة', en: 'Supervised hands-on mannequin/model workshop & certification' },
-    ],
-  },
-  {
-    id: 'makeup-diploma',
+    id: 'pro-makeup-diploma',
     trackId: 'makeup',
     badgeNumber: '01',
     title: {
-      ar: 'دورة تقنيات المكياج الاحترافي ومكياج العرائس',
-      en: 'Professional & Bridal Makeup Artistry Program',
+      ar: 'برنامج احتراف المكياج السينمائي والعرائسي المعتمد',
+      en: 'Accredited Bridal & Pro Makeup Artistry Program',
     },
     subtitle: {
-      ar: 'إتقان فنون الدمج، تصحيح الملامح، وتطبيق مكياج السهرات والعرائس وفق أعلى المعايير المهنية.',
-      en: 'Master complexion perfection, facial sculpting, and signature bridal & evening artistry.',
+      ar: 'من أبجديات الجمال وتأسيس البشرة حتى إتقان إطلالات العرائس والسهرات بلمستك الخاصة.',
+      en: 'From complexion fundamentals to signature bridal and editorial glamour.',
     },
-    duration: { ar: '٢ أسبوع (٤٠ ساعة تدريبية)', en: '2 Weeks (40 Training Hours)' },
-    hours: 40,
-    mode: { ar: 'حضوري · تدريب عملي متكامل', en: 'In-Person · Hands-on Atelier' },
+    duration: { ar: 'باقة تدريبية متكاملة', en: 'Comprehensive Intensive' },
+    hours: 45,
+    mode: { ar: 'حضوري وعملي ١٠٠٪', en: 'In-Person Hands-On' },
     location: { ar: 'الرياض', en: 'Riyadh' },
-    level: { ar: 'تأسيسي إلى متقدم', en: 'Foundational to Advanced' },
-    price: 3800,
+    level: { ar: 'مبتدئ إلى محترف', en: 'Beginner to Pro' },
+    price: 2499,
+    originalPrice: 3500,
     accredited: true,
     featured: true,
     image: '/images/academy-makeup.jpg',
-    whoIsItFor: {
-      ar: 'الراغبات في احتراف مهنة الميكب آرتست أو تطوير مستواهن المهني للحصول على شهادة معتمدة.',
-      en: 'Aspiring and practicing makeup artists looking for accredited professional mastery.',
-    },
     modules: [
-      { ar: 'تحليل أندرتون البشرة وتهيئتها قبل المكياج لمظهر مخملي متجانس', en: 'Undertone diagnostics & luxury skin preparation' },
-      { ar: 'تقنيات الكونتور الكريمي والباودر وإبراز الملامح بدون تكتل', en: 'Seamless cream & powder sculpting techniques' },
-      { ar: 'رسمات العيون الكلاسيكية، السموكي الناعم، ومكياج العروس الملكي', en: 'Classic, soft-smoky & royal bridal eye artistry' },
-      { ar: 'أخلاقيات المهنة، التعقيم، وتصوير الأعمال لبناء ملف أعمال احترافي', en: 'Hygiene standards, lighting & portfolio photography' },
+      { ar: 'تحليل البشرة ودمج الفاونديشن والكونتور الاحترافي دون تكتل', en: 'Undertones, seamless foundation & sculpting' },
+      { ar: 'رسم العيون العصرية والكلاسيكية وتطبيق الرموش بدقة', en: 'Modern & classic eye artistry and lash customization' },
+      { ar: 'بناء الثقة المهنية واستقبال العميلات + ٤ شهادات دولية وشهادة TVTC', en: 'Client readiness + 4 international certificates & TVTC cert' },
     ],
+    whoIsItFor: {
+      ar: 'لكل طموحة تود احتراف المكياج من الصفر أو صقل موهبتها بشهادات معتمدة.',
+      en: 'Aspiring makeup artists and practitioners seeking accredited mastery.',
+    },
   },
   {
-    id: 'skincare-specialist',
+    id: 'skincare-mansoura-masterclass',
     trackId: 'skincare',
     badgeNumber: '03',
     title: {
-      ar: 'برنامج ممارسات العناية بالبشرة وتقنياتها الحديثة',
-      en: 'Professional Skincare Practices & Modern Techniques',
+      ar: 'البروتوكولات المتقدمة للعناية بالبشرة وعلاج التصبغات والنضارة',
+      en: 'Advanced Clinical Skincare, Pigmentation & Radiance Protocols',
     },
     subtitle: {
-      ar: 'تأهيل شامل لأخصائيات البشرة في الفحص الظاهري، جلسات التنظيف العميق، وتطبيق بروتوكولات النضارة المهنية.',
-      en: 'Complete qualification in skin analysis, deep facial purification, and professional glow protocols.',
+      ar: 'بإشراف الخبيرة الدولية أ. منصورة بن سلطانة — علم البشرة الدقيق وتطبيقات Hydrafacial وMesotherapy وMicroneedling.',
+      en: 'Led by International Expert Mansoura Ben Soltana—mastering Hydrafacial, Mesotherapy, and Microneedling.',
     },
-    duration: { ar: '٦ أيام (٣٠ ساعة تدريبية)', en: '6 Days (30 Training Hours)' },
-    hours: 30,
-    mode: { ar: 'حضوري · نظري وتطبيقي', en: 'In-Person · Theory & Practical' },
+    duration: { ar: 'مكثف تطبيقي معتمد', en: 'Accredited Clinical Intensive' },
+    hours: 40,
+    mode: { ar: 'تدريب عملي مباشر', en: 'Supervised Studio Practice' },
     location: { ar: 'الرياض', en: 'Riyadh' },
-    level: { ar: 'تأسيسي ومهني', en: 'Professional Track' },
-    price: 2950,
+    level: { ar: 'جميع المستويات', en: 'All Levels' },
+    price: 2499,
+    originalPrice: 3500,
     accredited: true,
     featured: true,
     image: '/images/academy-skincare.jpg',
-    whoIsItFor: {
-      ar: 'أخصائيات البشرة، العاملات في مراكز التجميل والسبا، والراغبات في دخول قطاع العناية بالبشرة باحترافية.',
-      en: 'Estheticians, spa/salon practitioners, and newcomers entering professional skincare.',
-    },
     modules: [
-      { ar: 'تشريح طبقات البشرة وتصنيف أنواعها ومشكلات الجفاف والتصبغ والمسام', en: 'Skin anatomy, classification & common condition assessment' },
-      { ar: 'خطوات جلسة التنظيف العميق المهني واستخدام البخار والأقنعة العلاجية', en: 'Step-by-step professional facial extraction & mask therapy' },
-      { ar: 'تقنيات المساج اللمفاوي للوجه لتحفيز الدورة الدموية والنضارة', en: 'Facial lymphatic massage & lifting touch techniques' },
-      { ar: 'اختيار السيرومات والمواد الفعالة وبناء خطة عناية متكاملة للعميلة', en: 'Active serums selection & personalized home-care plans' },
+      { ar: 'التشخيص العميق لأنواع البشرة وبروتوكولات علاج التصبغات والنضارة', en: 'In-depth skin diagnostics, pigmentation & glow protocols' },
+      { ar: 'التطبيق العملي لتقنيات Hydrafacial وMesotherapy وMicroneedling', en: 'Hands-on Hydrafacial, Mesotherapy & Microneedling sessions' },
+      { ar: '٤ شهادات دولية + شهادة TVTC + ٥ نقاط ترحيبية في «توب نقاطي»', en: '4 International certs + TVTC cert + 5 Top Niqati welcome points' },
     ],
+    whoIsItFor: {
+      ar: 'لأخصائيات البشرة والراغبات في دخول عالم العناية السريرية بالبشرة بثقة وعلم.',
+      en: 'Skincare specialists and newcomers seeking rigorous clinical aesthetics training.',
+    },
   },
   {
-    id: 'non-surgical-intro',
-    trackId: 'non-surgical',
-    badgeNumber: '04',
-    title: {
-      ar: 'البرنامج التخصصي في مجالات وتقنيات التجميل غير الجراحي',
-      en: 'Non-Surgical Aesthetics Fields & Technologies Program',
-    },
-    subtitle: {
-      ar: 'التعرف العلمي والمهني على أحدث مجالات التجميل غير الجراحي، تقنيات الأجهزة الحديثة، وإدارة استشارات التجميل.',
-      en: 'In-depth educational program covering modern non-surgical aesthetic modalities, device technologies, and client consultation.',
-    },
-    duration: { ar: '٤ أيام (٢٠ ساعة تدريبية)', en: '4 Days (20 Training Hours)' },
-    hours: 20,
-    mode: { ar: 'حضوري وتفاعلي مع خبراء الاختصاص', en: 'In-Person Interactive Seminar' },
-    location: { ar: 'الرياض', en: 'Riyadh' },
-    level: { ar: 'مهني وتطويري', en: 'Professional Development' },
-    price: 2650,
-    accredited: true,
-    featured: false,
-    image: '/images/clinical-brand-tech.jpg',
-    whoIsItFor: {
-      ar: 'المنسقون والمستشارون في مراكز التجميل، أخصائيات العناية، والمهتمون بفهم منظومة التجميل غير الجراحي الحديث.',
-      en: 'Aesthetic coordinators, beauty center specialists, and practitioners expanding into non-surgical aesthetics.',
-    },
-    modules: [
-      { ar: 'خريطة مجالات التجميل غير الجراحي الحديثة والفرق بين التقنيات المختلفة', en: 'Landscape of modern non-surgical aesthetic procedures' },
-      { ar: 'مبادئ عمل أجهزة نضارة وشد البشرة غير الجراحية وتطبيقاتها الآمنة', en: 'Principles of non-invasive skin tightening & rejuvenation systems' },
-      { ar: 'مهارات تقييم احتياج العميل وتقديم الاستشارة المهنية الموثوقة', en: 'Client assessment, expectation management & ethical consultation' },
-      { ar: 'بروتوكولات العناية قبل وبعد الإجراءات التجميلية غير الجراحية', en: 'Pre- and post-procedure skincare support protocols' },
-    ],
-  },
-  {
-    id: 'hair-color-science',
+    id: 'hair-international-masterclass',
     trackId: 'hair',
     badgeNumber: '02',
     title: {
-      ar: 'دورة تقنيات الصبغات والبالياج ومعالجات الشعر الاحترافية',
-      en: 'Advanced Colorimetry, Balayage & Hair Recovery Course',
+      ar: 'ماستركلاس تصفيف الشعر والتسريحات الإبداعية الحديثة',
+      en: 'Modern Hair Styling & Bridal Updos Masterclass',
     },
     subtitle: {
-      ar: 'إتقان الدمج اللوني، سحب اللون الآمن، البالياج الأوروبي، وبروتوكولات ترميم الشعر بالتعاون مع علامات عالمية.',
-      en: 'Master color formulation, safe lightening, dimensional balayage, and molecular hair repair.',
+      ar: 'تعلّمي أحدث تقنيات التصفيف والتسريحات العالمية وطبّقيها بيدك مع نخبة مدربي الشعر الدوليين.',
+      en: 'Master contemporary styling and bridal architecture hands-on with international hair educators.',
     },
-    duration: { ar: '٥ أيام (٢٨ ساعة تدريبية)', en: '5 Days (28 Training Hours)' },
-    hours: 28,
-    mode: { ar: 'حضوري · ورش تطبيقية عملية', en: 'Hands-on Color Studio' },
+    duration: { ar: 'ماستركلاس تطبيقي', en: 'Practical Masterclass' },
+    hours: 35,
+    mode: { ar: 'عرض حي + تطبيق عملي', en: 'Live Stage + Studio Lab' },
     location: { ar: 'الرياض', en: 'Riyadh' },
-    level: { ar: 'متوسط إلى متقدم', en: 'Intermediate to Advanced' },
-    price: 3450,
+    level: { ar: 'متوسط / متقدم', en: 'Intermediate / Pro' },
+    price: 1999,
+    originalPrice: 3000,
     accredited: true,
-    featured: false,
+    featured: true,
     image: '/images/academy-hair-masterclass.jpg',
-    whoIsItFor: {
-      ar: 'أخصائيات الشعر والصبغات الراغبات في احتراف التصحيح اللوني وتقنيات التفتيح الآمن.',
-      en: 'Colorists and hairstylists seeking mastery in color correction and safe blonding.',
-    },
     modules: [
-      { ar: 'دائرة الألوان الاحترافية ومعادلات التونر وتصحيح الألوان غير المرغوبة', en: 'Color wheel mathematics, toning formulas & color correction' },
-      { ar: 'تقنيات البالياج الحر والـ AirTouch والدمج الجذري الناعم', en: 'Freehand balayage, AirTouch & seamless root-melt transitions' },
-      { ar: 'حماية الروابط الداخلية للشعر أثناء التفتيح والمعالجات المغذية', en: 'Bond-building protection & post-color recovery treatments' },
-      { ar: 'تطبيق ميداني باستخدام منتجات احترافية عالمية معتمدة', en: 'Practical salon execution using global professional haircare lines' },
+      { ar: 'هندسة الحجم والتموجات الانسيابية وتسريحات المناسبات الفاخرة', en: 'Volume architecture, effortless waves & haute bridal updos' },
+      { ar: 'أسرار ثبات التسريحات في الأجواء الخليجية دون إثقال الشعر', en: 'Long-lasting hold techniques suited for GCC climates' },
+      { ar: 'شهادة معتمدة TVTC + ٤ شهادات دولية + أهلية بطولة ٢٠٢٦', en: 'TVTC cert + 4 international certs + 2026 Championship pathway' },
     ],
+    whoIsItFor: {
+      ar: 'لمصففات الشعر وفرق الصالونات الطامحات للوصول إلى المستوى العالمي.',
+      en: 'Hairstylists and salon professionals elevating their creative craft.',
+    },
   },
   {
-    id: 'editorial-glam-workshop',
-    trackId: 'makeup',
-    badgeNumber: '01',
+    id: 'non-surgical-rejuvenation',
+    trackId: 'non-surgical',
+    badgeNumber: '04',
     title: {
-      ar: 'ورشة المكياج الإبداعي والـ Master Stage للمحترفين',
-      en: 'Creative Stage & Editorial Makeup Master Workshop',
+      ar: 'تقنيات التجميل غير الجراحي وشد البشرة والمكياج الدائم',
+      en: 'Non-Surgical Facial Rejuvenation & Precision PMU Techniques',
     },
     subtitle: {
-      ar: 'ورشة متقدمة للممارسين لصقل اللمسة الإبداعية، سرعة الإنجاز في المواسم، والتعامل مع إضاءة المسرح والتصوير.',
-      en: 'Advanced workshop refining creative signature looks, high-season speed, and HD stage/camera perfection.',
+      ar: 'تقنيات Monopolar RF وخيوط الكولاجين والذهب وفنون تحديد الملامح بأعلى معايير الأمان.',
+      en: 'Monopolar RF, Collagen & Gold Threads, and precision permanent makeup standards.',
     },
-    duration: { ar: '٣ أيام مكثفة', en: '3 Intensive Days' },
-    hours: 18,
-    mode: { ar: 'ماستركلاس تفاعلي مع خبير دولي', en: 'Interactive International Masterclass' },
-    location: { ar: 'الرياض · دبي', en: 'Riyadh · Dubai' },
-    level: { ar: 'متقدم (للممارسين)', en: 'Advanced Practitioners' },
-    price: 2400,
+    duration: { ar: 'برنامج تخصصي دقيق', en: 'Specialized Precision Track' },
+    hours: 36,
+    mode: { ar: 'حضوري وتطبيقي معتمد', en: 'Accredited Practical Track' },
+    location: { ar: 'الرياض', en: 'Riyadh' },
+    level: { ar: 'تخصصي / ممارسات', en: 'Practitioners & Specialists' },
+    price: 2499,
+    originalPrice: 3500,
     accredited: true,
-    featured: false,
-    image: '/images/noir-brand-portrait.jpg',
-    whoIsItFor: {
-      ar: 'خبيرات المكياج المحترفات الباحثات عن تطوير البصمة الفنية الخاصة والمنافسة في الفعاليات الكبرى.',
-      en: 'Experienced makeup artists building an editorial signature and competing at industry events.',
-    },
+    image: '/images/clinical-brand-tech.jpg',
     modules: [
-      { ar: 'ابتكار إطلالات البشرة الزجاجية (Glass Skin) والمكياج المخملي الفاخر', en: 'Glass-skin luminosity & velvet haute-couture finishes' },
-      { ar: 'تقنيات دمج الألوان الجريئة والكلاسيكية بتوازن احترافي', en: 'Editorial pigment blending & modern eye architecture' },
-      { ar: 'إدارة الوقت في مواسم الأعراس والمناسبات والفعاليات الحية', en: 'High-efficiency workflow for bridal seasons & live shows' },
-      { ar: 'تصوير اللوك النهائي وبناء الهوية الرقمية لخبير التجميل', en: 'Capturing HD beauty reels & personal brand positioning' },
+      { ar: 'تقنيات شد البشرة غير الجراحي ومكافحة علامات التقدم في السن (Monopolar RF & Threads)', en: 'Non-surgical skin tightening & anti-aging (Monopolar RF, Collagen & Gold Threads)' },
+      { ar: 'معايير الدقة والأمان في Microblading وMicroshading وتوريد وتحديد الشفاه', en: 'Precision safety protocols in Microblading, Microshading & Lip Contouring' },
+      { ar: 'بروتوكولات الاستشارة المهنية ومتابعة العميلة قبل وبعد الجلسة', en: 'Client assessment, safety screening & post-care excellence' },
     ],
+    whoIsItFor: {
+      ar: 'للمختصات والممارسات الباحثات عن أحدث التقنيات غير الجراحية الآمنة.',
+      en: 'Beauty practitioners advancing into safe non-surgical aesthetic technologies.',
+    },
   },
 ]
 
+/* ============================================================================
+ * 4. INSTRUCTORS & MANSOURA BEN SOLTANA FULL DOSSIER (COPYWRITER + CERTS)
+ * ========================================================================== */
+export const TRAINERS_COPY = {
+  eyebrow: { ar: 'مدرباتك', en: 'Your trainers' },
+  headline: {
+    before: { ar: 'تعلّمي من نساء مشوا الدرب قبلك، ', en: 'Learn from women who walked the road before you—' },
+    accent: { ar: 'ونوّروا لك الطريق', en: 'and lit the way forward.' },
+    after: { ar: '', en: '' },
+  } satisfies SplitHeadline,
+}
+
 export const ACADEMY_TRAINERS: TrainerItem[] = [
   {
-    id: 'tr-1',
-    name: { ar: 'الماستر أليكسي مارتن', en: 'Master Alexei Martin' },
-    role: { ar: 'خبير دولي زائر في تصفيف الشعر المسرحي والحديث', en: 'International Guest Master Hairstylist' },
-    trackId: 'hair',
-    trackLabel: { ar: 'تصفيف الشعر', en: 'Hair Styling' },
-    origin: { ar: 'ماستركلاس دبي والرياض', en: 'Dubai & Riyadh Masterclasses' },
-    experience: { ar: '+١٦ عاماً من الخبرة الدولية', en: '16+ Years Global Stage Experience' },
-    bio: {
-      ar: 'قاد عروضاً حية وورش عمل تطبيقية ضمن سلسلة دورات تصفيف الشعر في دبي والرياض، متخصص في القص الهندسي والتسريحات العصرية السريعة.',
-      en: 'Headlined live stage demonstrations and hands-on hairstyling masterclasses across Dubai and Riyadh, specializing in modern architectural styling.',
+    id: 'mansoura-ben-soltana',
+    featuredLead: true,
+    name: { ar: 'أ. منصورة بن سلطانة', en: 'Mansoura Ben Soltana' },
+    role: {
+      ar: 'خبيرة ومدربة دولية في العناية بالبشرة والتجميل غير الجراحي (خبرة تتجاوز 25 عاماً)',
+      en: 'International Expert & Trainer in Skincare and Non-Surgical Aesthetics (25+ Years of Experience)',
     },
-    highlights: [
-      { ar: 'مدرب رئيسي في دورة تصفيف الشعر — دبي', en: 'Lead educator at Top Beauty Dubai Hairstyling Course' },
-      { ar: 'متخصص في تقنيات التصفيف المسرحي المباشر', en: 'Live stage hairstyling & modern silhouette specialist' },
-    ],
-    image: '/images/event-dubai.jpg',
-  },
-  {
-    id: 'tr-2',
-    name: { ar: 'الماستر إيلينا كوفال', en: 'Master Elena Koval' },
-    role: { ar: 'خبيرة دولية في تسريحات العرائس والهوت كوتور', en: 'International Bridal & Haute-Coiffure Educator' },
-    trackId: 'hair',
-    trackLabel: { ar: 'تصفيف الشعر', en: 'Hair Styling' },
-    origin: { ar: 'ماستركلاس الرياض — النسخة الثانية', en: 'Riyadh 2nd Edition Masterclass' },
-    experience: { ar: '+١٢ عاماً في تدريب المحترفات', en: '12+ Years Pro Academy Training' },
-    bio: {
-      ar: 'قدمت تدريباً تطبيقياً مكثفاً للممارسات في الرياض على أحدث تسريحات العرائس المرفوعة وتقنيات بناء الحجم الانسيابي وثبات الخصل.',
-      en: 'Delivered intensive hands-on training in Riyadh covering contemporary bridal updos, airy texture control, and long-wear styling.',
-    },
-    highlights: [
-      { ar: 'قدمت دورة تصفيف الشعر — الرياض النسخة الثانية', en: 'Featured trainer — Riyadh Hairstyling 2nd Edition' },
-      { ar: 'تطوير مهارات أكثر من ٥٠٠ مصففة شعر في الخليج وأوروبا', en: 'Trained 500+ bridal stylists across GCC & Europe' },
-    ],
-    image: '/images/event-riyadh-2.jpg',
-  },
-  {
-    id: 'tr-3',
-    name: { ar: 'أ. نوف الحربي', en: 'Nouf Al-Harbi' },
-    role: { ar: 'مدربة معتمدة في فنون المكياج الاحترافي والسينمائي', en: 'Certified Master Makeup Educator' },
-    trackId: 'makeup',
-    trackLabel: { ar: 'التجميل والمكياج', en: 'Makeup Artistry' },
-    origin: { ar: 'المملكة العربية السعودية · الرياض', en: 'Riyadh, Saudi Arabia' },
-    experience: { ar: '+١٠ أعوام خبرة مهنية وتدريبية', en: '10+ Years Pro Artistry & Training' },
-    bio: {
-      ar: 'مدربة معتمدة متخصصة في تأسيس خبيرات التجميل على تقنيات الدمج الاحترافي، مكياج العرائس الملكي، ومواءمة المكياج مع مختلف درجات البشرة الخليجية.',
-      en: 'Certified makeup educator specializing in bridal artistry, flawless complexion engineering, and camera-ready Gulf luxury aesthetics.',
-    },
-    highlights: [
-      { ar: 'مدربة معتمدة في برامج المؤسسة العامة للتدريب التقني والمهني', en: 'Certified trainer for TVTC-accredited beauty programs' },
-      { ar: 'إشراف تطبيقي مباشر على مشاريع تخرج المتدربات', en: 'Direct studio mentorship & bridal portfolio coaching' },
-    ],
-    image: '/images/academy-makeup.jpg',
-  },
-  {
-    id: 'tr-4',
-    name: { ar: 'أ. لمى السبيعي', en: 'Lama Al-Subaie' },
-    role: { ar: 'أخصائية ومدربة معتمدة في العناية المهنية بالبشرة', en: 'Certified Skincare & Esthetics Educator' },
     trackId: 'skincare',
-    trackLabel: { ar: 'العناية بالبشرة', en: 'Skincare' },
-    origin: { ar: 'المملكة العربية السعودية · الرياض', en: 'Riyadh, Saudi Arabia' },
-    experience: { ar: '+١١ عاماً في علوم البشرة التطبيقية', en: '11+ Years Applied Skincare Education' },
+    trackLabel: { ar: 'العناية بالبشرة — التجميل غير الجراحي', en: 'Skincare — Non-Surgical Aesthetics' },
+    specialtiesLine: {
+      ar: 'العناية بالبشرة — التجميل غير الجراحي',
+      en: 'Skincare — Non-Surgical Aesthetics',
+    },
+    origin: {
+      ar: 'تونس · مصر · فرنسا · بريطانيا · اليابان · الخليج',
+      en: 'Tunisia · Egypt · France · UK · Japan · GCC',
+    },
+    experience: { ar: '+25 عاماً من الخبرة الدولية', en: '25+ Years International Mastery' },
+    personalQuote: {
+      ar: '«أول وصية أوصي فيها كل متدربة جديدة: صدّقي شغفك، ولا تستعجلين حصاد تعبك.. الجودة والاحترافية خط أحمر ما فيه تهاون، وكل خطوة صادقة بتوصلك.»',
+      en: '“The first piece of advice I give every new trainee: trust your passion, and never rush the harvest of your hard work—quality and professionalism are non-negotiable, and every honest step will take you forward.”',
+    },
+    teaserBio: {
+      ar: 'أكثر من 25 عاماً صنعت فيها الأستاذة منصورة بن سلطانة بصمة استثنائية في عالم البشرة والتجميل غير الجراحي؛ رحلة انطلقت من تونس وعبرت باريس، لندن، اليابان، والشرق الأوسط. بصفتها مدربة دولية معتمدة من جامعة ليدز البريطانية ورئيسة لجان تحكيم دولية، تنقل لك خلاصة خبرة النخبة وأسرار الاحتراف الحقيقي.',
+      en: 'With over 25 years of shaping excellence in skincare and non-surgical aesthetics, Mansoura Ben Soltana’s journey spans Tunisia, Paris, London, Japan, and the Middle East. Certified by the University of Leeds (UK) and trusted as an international jury president, she brings elite global mastery straight to your hands.',
+    },
     bio: {
-      ar: 'تجمع بين المعرفة العلمية والتطبيق العملي لتدريب أخصائيات البشرة على تحليل البشرة، بروتوكولات التنظيف العميق، ورفع جودة الجلسات في المراكز المتخصصة.',
-      en: 'Combines dermal science with studio practice to train estheticians in skin diagnostics, deep cleansing rituals, and treatment excellence.',
+      ar: 'تُعد الأستاذة منصورة بن سلطانة واحدة من أبرز القامات العربية في عالم العناية بالبشرة والتجميل غير الجراحي، بمسيرة مهنية وعلمية تمتد لأكثر من 25 عاماً انطلقت من تونس لتعبر إلى مصر، فرنسا، بريطانيا، سويسرا، بلجيكا، اليابان، تركيا، الأردن، ليبيا، والمملكة العربية السعودية. طوال رحلتها، آمنت بأن الجمال علمٌ وأمانة قبل أن يكون مهارة، ما جعلها مقصداً للنخبة والشخصيات الدبلوماسية والفنية، ومرجعاً تدريبياً تخرّجت على يده مئات المتدربات في العالم العربي.',
+      en: 'Mansoura Ben Soltana is a distinguished Arab pioneer in skincare and non-surgical aesthetics, bringing over 25 years of international expertise spanning Tunisia, Egypt, France, the UK, Switzerland, Belgium, Japan, Turkey, Jordan, Libya, and Saudi Arabia. Guided by the belief that beauty is rooted in science, integrity, and uncompromising quality, she has served an elite clientele including diplomats, public figures, and celebrities, while mentoring hundreds of aspiring beauty professionals across the Arab world.',
+    },
+    credentialsSummary: {
+      ar: 'مدربة دولية معتمدة من جامعة ليدز (بريطانيا)، والجامعة الأمريكية للدراسات الاحترافية (A.U.P.S)، واللجنة النقابية للخدمات التجميلية والصحية في مصر.',
+      en: 'International Trainer certified by the University of Leeds (UK), American University of Professional Studies (A.U.P.S), and the Syndicate Committee for Beauty and Health Services in Egypt.',
     },
     highlights: [
-      { ar: 'تصميم حقائب تدريبية عملية في ممارسات العناية بالبشرة', en: 'Curriculum author for hands-on skincare training' },
-      { ar: 'تدريب فرق العمل في كبرى مراكز التجميل والسبا', en: 'Corporate trainer for premier Saudi beauty lounges' },
+      {
+        ar: 'مدربة دولية معتمدة من جامعة ليدز في بريطانيا (University of Leeds).',
+        en: 'International Trainer certified by the University of Leeds, United Kingdom.',
+      },
+      {
+        ar: 'حاصلة على اعتماد الجامعة الأمريكية للدراسات الاحترافية (A.U.P.S) والجامعة الأمريكية الحديثة في تقنيات العناية المتقدمة.',
+        en: 'Certified by the American University of Professional Studies (A.U.P.S) & Modern American University in advanced aesthetics.',
+      },
+      {
+        ar: 'مدربة معتمدة وعضو اللجنة النقابية المهنية للعاملين بالمهن التجميلية والخدمات الصحية في مصر.',
+        en: 'Certified Trainer & Committee Member of the Professional Syndicate for Cosmetic Professions and Health Services in Egypt.',
+      },
+      {
+        ar: 'عضو منتدى خبراء بلا حدود (Experts Without Borders).',
+        en: 'Member of the Experts Without Borders Forum.',
+      },
+      {
+        ar: 'رئيسة لجان تحكيم في كبرى البطولات والمسابقات الدولية للتجميل، ومشاركة في معارض عالمية في باريس واليابان وتركيا.',
+        en: 'President of the Jury at major international beauty championships, with active participation across Paris, Japan, and Turkey.',
+      },
+      {
+        ar: 'خبرة قيادية في إدارة كبرى مراكز السبا والنوادي الصحية (رئاسة Green Spa في Gold’s Gym Elite بالإسكندرية) والتدريب تحت رعاية مؤسسة الملكة رانيا في الأردن.',
+        en: 'Executive leadership heading Green Spa at Gold’s Gym Elite (Alexandria) and training under the patronage of the Queen Rania Foundation in Jordan.',
+      },
     ],
-    image: '/images/academy-skincare.jpg',
+    clinicalSpecialties: [
+      {
+        ar: 'بروتوكولات العناية المتقدمة بالبشرة وعلاج التصبغات والنضارة (Hydrafacial, Mesotherapy, Microneedling).',
+        en: 'Advanced clinical skincare, pigmentation correction, and radiance protocols (Hydrafacial, Mesotherapy, Microneedling).',
+      },
+      {
+        ar: 'تقنيات التجميل غير الجراحي وشد البشرة ومكافحة علامات التقدم في السن (Monopolar RF, Collagen & Gold Threads).',
+        en: 'Non-surgical facial rejuvenation and anti-aging technologies (Monopolar RF, Collagen & Gold Threads).',
+      },
+      {
+        ar: 'فنون المكياج الدائم وتحديد الملامح بأحدث المعايير العالمية (Microblading, Microshading, Lip Contouring).',
+        en: 'Precision permanent makeup artistry (Microblading, Microshading, Lip Contouring).',
+      },
+    ],
+    socials: {
+      tiktok: 'https://www.tiktok.com/@mansourabensoltan?_r=1&_t=ZS-9AOOrfdLORl',
+      facebook: 'https://www.facebook.com/share/1XotcQZ7JL/',
+      instagram: 'https://www.instagram.com/s/aGlnaGxpZ2h0OjE3OTAwNzA4OTc4ODc5OTcy?story_media_id=3364155100836895367_45530018536&cplk=MTFjdGZ0Mjhkb2Zlcw==',
+    },
+    certificates: [
+      {
+        title: { ar: 'شهادة مؤتمر زهرة الدولي بالتعاون مع الجامعة الأمريكية الحديثة', en: 'ZAHRA Conference Certificate — Modern American University' },
+        issuer: { ar: 'Modern American University · Virginia, USA', en: 'Modern American University · Virginia, USA' },
+        year: '2025',
+        image: '/images/trainers/mansoura/cert-mau-zahra.jpg',
+      },
+      {
+        title: { ar: 'دبلوم الجلدية التجميلية والعناية الاحترافية بالبشرة', en: 'Professional Cosmetic Dermatology Diploma — SkinCare' },
+        issuer: { ar: 'ZmedCoach Training', en: 'ZmedCoach Training' },
+        year: '2025',
+        image: '/images/trainers/mansoura/cert-dermatology-diploma.jpg',
+      },
+      {
+        title: { ar: 'شهادة مؤتمر ICON الدولي (النسخة الخامسة)', en: 'ICON 5th Edition International Conference Certificate' },
+        issuer: { ar: 'اللجنة النقابية المهنية للمهن التجميلية والخدمات الصحية', en: 'Professional Syndicate Committee for Cosmetic Professions' },
+        year: '2026',
+        image: '/images/trainers/mansoura/cert-icon5-syndicate.jpg',
+      },
+      {
+        title: { ar: 'شهادة مركز قياس المهارات المعتمد Bella Venus — مؤتمر ICON 5', en: 'Bella Venus Main Skills Measurement Center Certificate' },
+        issuer: { ar: 'Bella Venus Academy & Professional Syndicate', en: 'Bella Venus Academy & Professional Syndicate' },
+        year: '2026',
+        image: '/images/trainers/mansoura/cert-bella-venus.jpg',
+      },
+      {
+        title: { ar: 'شهادة اعتماد اللجنة النقابية المهنية — مؤتمر زهرة الأول', en: 'Professional Syndicate Accreditation — Zahra 1st Edition' },
+        issuer: { ar: 'جمهورية مصر العربية · اللجنة النقابية المهنية', en: 'Egypt · Professional Syndicate Committee' },
+        year: '2025',
+        image: '/images/trainers/mansoura/cert-zahra-syndicate.jpg',
+      },
+      {
+        title: { ar: 'شهادة تقدير الأداء المتميز — إدارة Green Spa', en: 'Appreciation Certificate — Green Spa Leadership' },
+        issuer: { ar: 'Gold’s Gym · Green Spa Department', en: 'Gold’s Gym · Green Spa Department' },
+        year: '2018',
+        image: '/images/trainers/mansoura/cert-golds-gym-appreciation.jpg',
+      },
+      {
+        title: { ar: 'شهادة خبرة استشارية لإدارة قسم السبا والنادي الصحي', en: 'Executive Spa Consultant Reference Certificate' },
+        issuer: { ar: 'Gold’s Gym Elite · San Stefano Alexandria', en: 'Gold’s Gym Elite · San Stefano Alexandria' },
+        year: '2019',
+        image: '/images/trainers/mansoura/cert-golds-gym-consultant.jpg',
+      },
+      {
+        title: { ar: 'الأرشيف الدولي للشهادات والبطولات (أوروبا، أمريكا، العالم العربي)', en: 'International Diplomas & Championships Archive (1993–2018)' },
+        issuer: { ar: 'ألمانيا · سويسرا · بلجيكا · أمريكا · بريطانيا · Wella · Kryolan', en: 'Germany · Switzerland · Belgium · USA · UK · Wella · Kryolan' },
+        year: '1993–2018',
+        image: '/images/trainers/mansoura/cert-international-archive.jpg',
+      },
+      {
+        title: { ar: 'تصديق وزارة الشؤون الخارجية التونسية والسفارة المصرية', en: 'Ministry of Foreign Affairs & Embassy Official Attestation' },
+        issuer: { ar: 'توثيق رسمي للسجل المهني والشهادات الدولية', en: 'Official Consular & Ministry Legalization' },
+        year: '2019',
+        image: '/images/trainers/mansoura/cert-ministry-attestation.jpg',
+      },
+    ],
+    image: '/images/trainers/mansoura-portrait.jpg',
   },
   {
-    id: 'tr-5',
-    name: { ar: 'د. ريم العبدالله', en: 'Dr. Reem Al-Abdullah' },
-    role: { ar: 'محاضرة متخصصة في تقنيات ومجالات التجميل غير الجراحي', en: 'Non-Surgical Aesthetics & Device Technology Lecturer' },
+    id: 'dr-reem-alabdullah',
+    name: { ar: 'د. ريم العبد الله', en: 'Dr. Reem Al-Abdullah' },
+    role: {
+      ar: 'استشارية الأمراض الجلدية والليزر',
+      en: 'Consultant in Dermatology and Laser',
+    },
     trackId: 'non-surgical',
-    trackLabel: { ar: 'التجميل غير الجراحي', en: 'Non-Surgical Aesthetics' },
-    origin: { ar: 'الرياض · مؤتمرات التجميل الدولية', en: 'Riyadh · International Aesthetic Forums' },
-    experience: { ar: '+١٤ عاماً في القطاع التجميلي', en: '14+ Years Aesthetic Sector Expertise' },
+    trackLabel: { ar: 'الأمراض الجلدية والليزر', en: 'Dermatology & Laser' },
+    specialtiesLine: {
+      ar: 'العناية بالبشرة — التجميل غير الجراحي والليزر',
+      en: 'Clinical Skincare — Non-Surgical Aesthetics & Laser',
+    },
+    origin: { ar: 'المملكة العربية السعودية · الرياض', en: 'Riyadh, Saudi Arabia' },
+    experience: { ar: '+14 عاماً في الطب التجميلي', en: '14+ Years Clinical Dermatology' },
+    personalQuote: {
+      ar: '«أجمل لحظة تمرّ علي في القاعة هي اللحظة اللي أشوف فيها المتدربة تكتشف قوتها وتؤمن بنفسها قدام عيني.»',
+      en: '“The moment I cherish most in teaching is watching a student discover her own strength and believe in herself right before my eyes.”',
+    },
+    teaserBio: {
+      ar: 'استشارية متخصصة في علوم الجلدية وتطبيقات الليزر الآمنة، تجمع بين الدقة الطبية والتوجيه العملي القريب من المتدربات.',
+      en: 'Consultant dermatologist bridging evidence-based laser science with warm, empowering practical mentorship.',
+    },
     bio: {
-      ar: 'تقدم البرامج المعرفية والتقنية المخصصة لتعريف الممارسين والمنسقين بمجالات التجميل غير الجراحي الحديثة، تقنيات الأجهزة، ومعايير السلامة والجودة.',
-      en: 'Leads specialized technical modules introducing practitioners to modern non-surgical aesthetic technologies, safety standards, and client consultation.',
+      ar: 'تشرف د. ريم العبد الله على المسارات العلمية للتجميل غير الجراحي وسلامة الليزر، مع التركيز على تمكين المتدربات من فهم تشريح البشرة وأخلاقيات الممارسة الآمنة.',
+      en: 'Dr. Reem Al-Abdullah leads medical safety and laser modules, empowering trainees with deep anatomical insight and ethical aesthetic standards.',
     },
     highlights: [
-      { ar: 'متحدثة رئيسية في مؤتمرات وملتقيات صناعة الجمال', en: 'Keynote speaker at regional beauty & innovation conferences' },
-      { ar: 'تبسيط أحدث تقنيات التجميل غير الجراحي للممارسين', en: 'Translates complex aesthetic device science into clear practice' },
+      { ar: 'بروتوكولات السلامة الطبية في تقنيات الليزر والتجميل غير الجراحي', en: 'Medical safety protocols in laser & non-surgical procedures' },
+      { ar: 'تشخيص التصبغات وحالات البشرة الخليجية بدقة علمية', en: 'Evidence-based pigmentation diagnostics for Gulf skin types' },
     ],
     image: '/images/clinical-doctor.jpg',
   },
   {
-    id: 'tr-6',
-    name: { ar: 'أ. دانة القحطاني', en: 'Dana Al-Qahtani' },
-    role: { ar: 'خبيرة الصبغات الاحترافية ومعالجات الشعر المتقدمة', en: 'Master Colorist & Hair Recovery Educator' },
-    trackId: 'hair',
-    trackLabel: { ar: 'تصفيف الشعر', en: 'Hair Styling' },
-    origin: { ar: 'الرياض · شراكات العلامات العالمية', en: 'Riyadh · Global Brand Technical Educator' },
-    experience: { ar: '+٩ أعوام في التدريب التقني للشعر', en: '9+ Years Technical Color Education' },
+    id: 'amani-khaled-qamar',
+    name: { ar: 'أ. أماني خالد (قمر)', en: 'Amani Khaled (Qamar)' },
+    role: {
+      ar: 'خبيرة ومدربة معتمدة في فنون المكياج الاحترافي وإطلالات العرائس',
+      en: 'Certified Pro Makeup Artist & Bridal Beauty Educator',
+    },
+    trackId: 'makeup',
+    trackLabel: { ar: 'المكياج الاحترافي', en: 'Pro Makeup Artistry' },
+    specialtiesLine: { ar: 'المكياج السينمائي — مكياج العرائس والسهرات', en: 'Bridal Glamour — Editorial Makeup' },
+    origin: { ar: 'الرياض · الخليج العربي', en: 'Riyadh · GCC' },
+    experience: { ar: 'مدربة معتمدة في برنامج توب بيوتي', en: 'Featured Top Beauty Program Trainer' },
+    personalQuote: {
+      ar: '«المكياج الحقيقي ما يغيّر ملامحك، بل يبرز حضورك ويخلّي كل عميلة تشوف أجمل نسخة من نفسها.»',
+      en: '“True makeup artistry never masks who you are—it illuminates presence so every client sees her most radiant self.”',
+    },
+    teaserBio: {
+      ar: 'من نجمات التدريب في برنامج توب بيوتي، متخصصة في صقل مهارات المتدربات في الدمج الاحترافي وإطلالات العرائس الفاخرة.',
+      en: 'A featured educator in Top Beauty’s active program, specializing in seamless blending and luxury bridal looks.',
+    },
     bio: {
-      ar: 'متخصصة في علوم دمج الألوان، البالياج الحديث، وتطبيق بروتوكولات العناية الاحترافية بالتعاون مع أبرز العلامات العالمية الشريكة.',
-      en: 'Specializes in color formulation, modern balayage techniques, and salon hair recovery protocols alongside global haircosmetic brands.',
+      ar: 'تقدم أ. أماني خالد (قمر) تدريباً عملياً مكثفاً يأخذ بيد المتدربة من أساسيات تهيئة البشرة وتصحيح الملامح إلى تنفيذ إطلالات العرائس والسهرات بثبات وأناقة.',
+      en: 'Amani Khaled (Qamar) delivers hands-on makeup studio mentorship covering skin prep, sculpting, and high-longevity bridal artistry.',
     },
     highlights: [
-      { ar: 'ورش عمل تطبيقية بالتعاون مع علامات الشعر العالمية', en: 'Technical workshops featuring Wella & Keune methodologies' },
-      { ar: 'تأهيل الممارسات في التصحيح اللوني الآمن', en: 'Specialist in safe blonding & color correction' },
+      { ar: 'إطلالات العرائس الخليجية والعصرية بلمسة متفرّدة', en: 'Signature Khaleeji & modern bridal makeup execution' },
+      { ar: 'تدريب عملي فردي لكل متدربة داخل القاعة', en: 'One-on-one practical brush & blending coaching' },
     ],
-    image: '/images/academy-hair-masterclass.jpg',
-  },
-]
-
-export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
-  {
-    id: 'riyadh-ed1',
-    number: '01',
-    title: {
-      ar: 'دورة تصفيف الشعر — الرياض النسخة الأولى',
-      en: 'Hair Styling Course — Riyadh 1st Edition',
-    },
-    city: { ar: 'الرياض، المملكة العربية السعودية', en: 'Riyadh, Saudi Arabia' },
-    edition: { ar: 'النسخة الأولى', en: '1st Edition' },
-    category: { ar: 'ماستركلاس تدريبي وتكريم خريجات', en: 'Accredited Masterclass & Graduation' },
-    summary: {
-      ar: 'الانطلاقة الكبرى لسلسلة دورات تصفيف الشعر الاحترافي في الرياض، جمعت نخبة من المتدربات والممارسات مع خبرات دولية، واختُتمت بحفل تكريم وتوزيع شهادات معتمدة على مسرح توب بيوتي.',
-      en: 'The inaugural flagship hairstyling masterclass in Riyadh uniting beauty practitioners with international expertise, culminating in an official certification ceremony on the Top Beauty stage.',
-    },
-    details: {
-      ar: 'مثّلت النسخة الأولى في الرياض محطة تأسيسية بارزة عززت ثقة مجتمع التجميل في المملكة بمنهجية توب بيوتي، حيث تضمنت عروضاً تطبيقية حية، تدريباً عملياً مكثفاً على أحدث تقنيات التصفيف، وتكريماً رسمياً للمتدربات بحضور شركاء النجاح.',
-      en: 'Edition 1 set a new benchmark for beauty education in Riyadh—combining live stage artistry, supervised practical workshops, and formal stage recognition for graduating practitioners.',
-    },
-    metrics: [
-      { label: { ar: 'الموقع', en: 'Location' }, value: 'Riyadh' },
-      { label: { ar: 'نسبة رضا المتدربات', en: 'Satisfaction' }, value: '99%' },
-      { label: { ar: 'مخرجات التدريب', en: 'Outcome' }, value: 'TVTC Cert' },
-    ],
-    highlights: [
-      { ar: 'عروض مسرحية تطبيقية مباشرة لأحدث تقنيات التصفيف', en: 'Live stage demonstrations of modern styling techniques' },
-      { ar: 'ورش عمل تفاعلية بإشراف خبراء دوليين', en: 'Interactive hands-on studio sessions with global experts' },
-      { ar: 'حفل تكريم وتسليم الشهادات الرسمية للخريجات', en: 'Official stage graduation & certification ceremony' },
-    ],
-    image: '/images/event-riyadh-1.jpg',
+    image: '/images/noir-brand-portrait.jpg',
   },
   {
-    id: 'dubai-course',
-    number: '02',
-    title: {
-      ar: 'دورة تصفيف الشعر — دبي',
-      en: 'Hair Styling Course — Dubai',
+    id: 'tokhir-hatamov',
+    name: { ar: 'توكسير هاتاموف', en: 'Tokhir Hatamov' },
+    role: {
+      ar: 'خبير ومدرب دولي في تصفيف الشعر والتسريحات الإبداعية',
+      en: 'International Master Hairstylist & Creative Educator',
     },
-    city: { ar: 'دبي، الإمارات العربية المتحدة', en: 'Dubai, UAE' },
-    edition: { ar: 'نسخة دولية إقليمية', en: 'Regional International Edition' },
-    category: { ar: 'ماستركلاس دولي مباشر', en: 'International Live Masterclass' },
-    summary: {
-      ar: 'محطة إقليمية متميزة في دبي استقطبت ممارسين وخبراء تجميل من مختلف دول الخليج للتدرب المباشر على أحدث أساليب القص والتصفيف العصري مع نخبة خبراء العالم.',
-      en: 'A premier regional milestone in Dubai bringing together GCC beauty practitioners and international master hairstylists for live stage education.',
+    trackId: 'hair',
+    trackLabel: { ar: 'تصفيف الشعر الدولي', en: 'International Hair Styling' },
+    specialtiesLine: { ar: 'تصفيف الشعر — هندسة التسريحات الفاخرة', en: 'Hair Styling — Haute Updo Architecture' },
+    origin: { ar: 'دبي · الرياض · آسيا الوسطى', en: 'Dubai · Riyadh · International' },
+    experience: { ar: 'نجم الماستركلاس الدولي في توب بيوتي', en: 'International Masterclass Headliner' },
+    personalQuote: {
+      ar: '«عندما تفهمين توازن الشعر وحركته الطبيعية، تتحول كل تسريحة بين يديك إلى قطعة فنية متقنة.»',
+      en: '“When you understand balance and natural movement, every hairstyle in your hands becomes effortless sculpture.”',
     },
-    details: {
-      ar: 'جسّدت دورة دبي رؤية توب بيوتي في تقديم منصة دولية عابرة للحدود في صناعة الجمال، مع عروض تقنية عالية الدقة على الشاشات العملاقة وتفاعل مباشر بين المدرب الدولي والحضور.',
-      en: 'The Dubai course embodied Top Beauty’s international vision—delivering high-definition stage breakdowns, contemporary styling mastery, and cross-GCC professional networking.',
+    teaserBio: {
+      ar: 'خبير دولي قاد محطات تدريبية بارزة مع توب بيوتي في دبي والرياض، ينقل للمتدربات أحدث تقنيات التسريحات العالمية.',
+      en: 'International master stylist behind acclaimed Top Beauty masterclasses in Dubai and Riyadh.',
     },
-    metrics: [
-      { label: { ar: 'النطاق', en: 'Scope' }, value: 'GCC & Intl' },
-      { label: { ar: 'التدريب', en: 'Format' }, value: 'Live Stage' },
-      { label: { ar: 'الخبراء', en: 'Faculty' }, value: 'Global Pro' },
-    ],
+    bio: {
+      ar: 'يشتهر الخبير الدولي توكسير هاتاموف بأسلوبه الهندسي الحديث في بناء التسريحات الفاخرة وتدريب مصففات الشعر على السرعة والدقة والثبات العالي.',
+      en: 'Renowned for modern architectural hairstyling, Tokhir Hatamov trains stylists in precision structure, speed, and lasting elegance.',
+    },
     highlights: [
-      { ar: 'حضور خليجي ودولي واسع من مصففي وخبراء الشعر', en: 'Strong attendance from salon professionals across the GCC' },
-      { ar: 'شرح تفصيلي مباشر عبر شاشات عرض احترافية', en: 'Multi-angle live screen demonstrations of intricate styling' },
-      { ar: 'تبادل خبرات وشبكة علاقات مهنية إقليمية', en: 'High-value networking among regional beauty leaders' },
+      { ar: 'تقديم ماستركلاس دبي والرياض ضمن محطات توب بيوتي الدولية', en: 'Headlined Top Beauty international masterclasses in Dubai & Riyadh' },
+      { ar: 'أحدث تقنيات تسريحات العرائس والمسرح العالمي', en: 'Contemporary bridal & stage hairstyling mastery' },
     ],
     image: '/images/event-dubai.jpg',
   },
   {
-    id: 'riyadh-ed2',
-    number: '03',
-    title: {
-      ar: 'دورة تصفيف الشعر — الرياض النسخة الثانية',
-      en: 'Hair Styling Course — Riyadh 2nd Edition',
+    id: 'rera-beauty',
+    name: { ar: 'أ. ريرا', en: 'Rera' },
+    role: {
+      ar: 'خبيرة ومدربة معتمدة في فنون التجميل والعناية المتكاملة',
+      en: 'Certified Beauty & Aesthetic Artistry Trainer',
     },
-    city: { ar: 'الرياض، المملكة العربية السعودية', en: 'Riyadh, Saudi Arabia' },
-    edition: { ar: 'النسخة الثانية', en: '2nd Edition' },
-    category: { ar: 'تدريب متقدم وتقنيات العرائس', en: 'Advanced Bridal & Couture Styling' },
+    trackId: 'makeup',
+    trackLabel: { ar: 'التجميل والعناية', en: 'Beauty & Artistry' },
+    specialtiesLine: { ar: 'فنون التجميل — الإطلالات العصرية', en: 'Modern Beauty — Signature Looks' },
+    origin: { ar: 'الرياض · العالم العربي', en: 'Riyadh · Arab World' },
+    experience: { ar: 'مدربة في البرنامج الحالي لتوب بيوتي', en: 'Current Top Beauty Program Faculty' },
+    personalQuote: {
+      ar: '«كل لمسة تتعلمينها بشغف وتطبيق صحيح تختصر عليك سنين من التجربة وتمنحك بصمتك الخاصة.»',
+      en: '“Every technique learned with passion and proper guidance saves years of trial and shapes your unmistakable touch.”',
+    },
+    teaserBio: {
+      ar: 'ضمن نخبة المدربات في برنامج توب بيوتي الحالي، تركز على التطبيق العملي المتقن وبناء جاهزية المتدربة لسوق العمل.',
+      en: 'Part of Top Beauty’s active training faculty, dedicated to hands-on refinement and real-world salon readiness.',
+    },
+    bio: {
+      ar: 'ترافق أ. ريرا المتدربات في ورش العمل التطبيقية لصقل التفاصيل الدقيقة ومواكبة أحدث صيحات الجمال الاحترافي.',
+      en: 'Rera mentors trainees through intensive studio workshops focused on modern beauty trends and clean execution.',
+    },
+    highlights: [
+      { ar: 'إشراف تطبيقي مباشر ومواكبة أحدث صيحات الجمال', en: 'Hands-on workshop coaching & contemporary trend mastery' },
+      { ar: 'تهيئة المتدربات للمشاركة في المنافسات والبطولات المهنية', en: 'Preparing trainees for professional beauty competitions' },
+    ],
+    image: '/images/orchid-hero.jpg',
+  },
+]
+
+export const PREVIOUS_GUEST_TRAINERS: GuestMasterItem[] = [
+  {
+    id: 'farrukh-shamuratov',
+    name: { ar: 'فاروق شاموراتوف', en: 'Farrukh Shamuratov' },
+    specialty: { ar: 'خبير ومصفف شعر عالمي', en: 'World-Renowned Master Hairstylist' },
+    country: { ar: 'محطات دولية سابقة', en: 'Previous Global Masterclass' },
+  },
+  {
+    id: 'georgiy-kot',
+    name: { ar: 'جورج كوت', en: 'Georgiy Kot' },
+    specialty: { ar: 'بطل العالم ومؤسس أكاديمية Georgiy Kot لتصفيف الشعر', en: 'World Champion & International Hair Academy Founder' },
+    country: { ar: 'محطات دولية سابقة', en: 'Previous Global Masterclass' },
+  },
+  {
+    id: 'nadia-haidara',
+    name: { ar: 'نادية حيدرة', en: 'Nadia Haidara' },
+    specialty: { ar: 'خبيرة ومدربة دولية في التجميل وتصفيف الشعر', en: 'International Beauty & Bridal Styling Educator' },
+    country: { ar: 'محطات دولية سابقة', en: 'Previous Global Masterclass' },
+  },
+  {
+    id: 'jem-malivanov',
+    name: { ar: 'جيم ماليفانوف', en: 'Jem Malivanov' },
+    specialty: { ar: 'خبير دولي في تقنيات الشعر المتقدمة', en: 'International Hair Techniques Educator' },
+    country: { ar: 'محطات دولية سابقة', en: 'Previous Global Masterclass' },
+  },
+]
+
+/* ============================================================================
+ * 5. BLOG POSTS — EXACT COPYWRITER SECTION 5 (TRAINEES + CLIENTS TAB)
+ * ========================================================================== */
+export const BLOG_COPY = {
+  eyebrow: { ar: 'مدونتك المهنية', en: 'Your professional blog' },
+  headline: {
+    before: { ar: 'كل اللي يشدّ من أزرك في البداية، ', en: 'Everything to steady your first step—' },
+    accent: { ar: 'ويكبّر خطوتك', en: 'and help you grow tall' },
+    after: { ar: ' في هالمجال', en: ' in your craft.' },
+  } satisfies SplitHeadline,
+  viewAllLabel: { ar: 'تصفّحي كل المقالات', en: 'View all articles' },
+}
+
+export const BLOG_POSTS: BlogPostItem[] = [
+  {
+    id: '5-beginner-mistakes-first-year',
+    slug: '5-mistakes-beginners-make',
+    audience: 'trainees',
+    category: 'career',
+    categoryLabel: { ar: 'للمتدربات · نصائح مدربة', en: 'For Trainees · Mentor Advice' },
+    title: {
+      ar: '5 أخطاء تطيح فيها المبتدئات في أول سنة — وكيف تتجاوزينها بذكاء وثقة',
+      en: '5 Mistakes Beginners Make in Their First Year—and How to Outsmart Them',
+    },
+    excerpt: {
+      ar: 'بقلم مدربة: خلاصة صريحة لأكثر الهفوات اللي تواجه كل متدربة في بدايتها، وكيف تحولين كل تحدي إلى ثقة راسخة ترفع اسمك.',
+      en: 'Written by a trainer: an honest guide to common early-career missteps and how to turn each one into calm professional confidence.',
+    },
+    readTime: { ar: '٥ دقائق قراءة', en: '5 min read' },
+    date: { ar: '٢٠٢٦', en: '2026' },
+    author: { ar: 'بقلم مدربة في Top Beauty', en: 'By a Top Beauty Trainer' },
+    image: '/images/academy-makeup.jpg',
+    paragraphs: [
+      {
+        ar: 'السنة الأولى في عالم التجميل هي السنة اللي تتشكل فيها هويتك المهنية. كثير من المبتدئات يظنون إن كثرة الأدوات والمنتجات هي سر التميز، بينما السر الحقيقي يبدأ من فهم البشرة أو الشعر وإتقان الأساسيات بيد ثابتة.',
+        en: 'Your first year in beauty shapes your professional identity. Many beginners assume owning endless products guarantees excellence, when real mastery starts with understanding fundamentals and steady hands-on technique.',
+      },
+      {
+        ar: 'من أبرز الأخطاء أيضاً استعجال النتائج أو مقارنة بدايتك بمسيرة خبيرة لها عشرات السنين. تذكري دائماً وصية مدرباتنا: الجودة والاحترافية خط أحمر، وكل تدريب عملي صادق يبني لك سمعة تدوم لسنوات.',
+        en: 'Another common trap is rushing the journey or comparing your chapter one to someone else’s twentieth year. Stay patient, honor hygiene and quality standards, and let deliberate practice build a trusted name.',
+      },
+    ],
+    keyTakeaways: [
+      { ar: 'استثمري في التدريب العملي المعتمد قبل تكديس المنتجات غير الضرورية', en: 'Invest in accredited hands-on training before buying excess kit items' },
+      { ar: 'استمعي لعميلتك بعناية ووثّقي أعمالك بإضاءة طبيعية صادقة', en: 'Listen attentively to every client and photograph your work in honest lighting' },
+      { ar: 'لا تتوقفي عن التعلم وحضور الماستركلاس لمواكبة أحدث المعايير', en: 'Keep sharpening your craft through workshops and international masterclasses' },
+    ],
+  },
+  {
+    id: 'first-course-to-first-client',
+    slug: 'first-course-to-first-client',
+    audience: 'trainees',
+    category: 'career',
+    categoryLabel: { ar: 'للمتدربات · انطلاقتك المهنية', en: 'For Trainees · Career Launch' },
+    title: {
+      ar: 'من أول كورس لأول عميلة: كيف تبدئين مشوارك بقلب قوي؟',
+      en: 'From Your First Course to Your First Client: How to Begin with a Brave Heart',
+    },
+    excerpt: {
+      ar: 'الخطوات العملية والنفسية اللي تنقلك من مقاعد التدريب في القاعة إلى استقبال أولى عميلاتك بكل هدوء واحترافية.',
+      en: 'Practical and emotional steps that bridge your last day in studio class with welcoming your very first paying client.',
+    },
+    readTime: { ar: '٤ دقائق قراءة', en: '4 min read' },
+    date: { ar: '٢٠٢٦', en: '2026' },
+    author: { ar: 'فريق الإرشاد الأكاديمي · Top Beauty', en: 'Top Beauty Academic Mentors' },
+    image: '/images/academy-hero-stage.jpg',
+    paragraphs: [
+      {
+        ar: 'الرهبة قبل استقبال أول عميلة شعور طبيعي جداً، بل هو دليل على حرصك وأمانتك المهنية. الفرق الحقيقي يصنعه التحضير المسبق: ترتيب أدواتك، تعقيمها أمام العميلة، وبدء الجلسة باستشارة لطيفة تفهمين فيها تطلعاتها.',
+        en: 'Feeling butterflies before your first client is completely natural—it shows how deeply you care. Preparation turns nerves into poise: organize and sanitize your station visibly, and begin with a warm consultation.',
+      },
+      {
+        ar: 'ابدئي ببناء معرض أعمال متقن على نماذج حقيقية خلال فترة الدورة وبعدها مباشرة، واجعلي شهاداتك المعتمدة من TVTC والشهادات الدولية عنواناً لموثوقيتك.',
+        en: 'Build a clean portfolio during your supervised studio sessions, and showcase your TVTC and international certifications proudly.',
+      },
+    ],
+    keyTakeaways: [
+      { ar: 'جهّزي قائمة تحضير الجلسة والتعقيم قبل الموعد بوقت كافٍ', en: 'Prepare a pre-appointment hygiene and setup checklist' },
+      { ar: 'ابدئي بباقة خدمات محددة تتقنينها ١٠٠٪ ثم توسعي تدريجياً', en: 'Launch with a focused menu of services you have mastered 100%' },
+    ],
+  },
+  {
+    id: 'day-in-the-life-international-trainer',
+    slug: 'day-in-the-life-international-trainer',
+    audience: 'trainees',
+    category: 'skincare',
+    categoryLabel: { ar: 'للمتدربات · وراء الكواليس', en: 'For Trainees · Behind the Scenes' },
+    title: {
+      ar: 'يوم في حياة مدربة دولية: حكايات وتفاصيل من ورا الكواليس',
+      en: 'A Day in the Life of an International Trainer: Stories Behind the Scenes',
+    },
+    excerpt: {
+      ar: 'جولة قريبة خلف كواليس القاعات والمؤتمرات الدولية، من لحظة تجهيز الأدوات صباحاً حتى لحظة فخر التخرج.',
+      en: 'Step backstage into international workshops and beauty championships—from early studio prep to graduation pride.',
+    },
+    readTime: { ar: '٥ دقائق قراءة', en: '5 min read' },
+    date: { ar: '٢٠٢٦', en: '2026' },
+    author: { ar: 'أ. منصورة بن سلطانة · مدربة دولية', en: 'Mansoura Ben Soltana · International Trainer' },
+    image: '/images/academy-skincare.jpg',
+    paragraphs: [
+      {
+        ar: 'يبدأ يوم المدربة قبل دخول أول متدربة للقاعة بساعات؛ نراجع أدق تفاصيل البروتوكولات العلمية، ونتأكد إن كل جهاز وكل أداة جاهزة لتمنح المتدربة تجربة تحاكي أرقى العيادات والمراكز العالمية.',
+        en: 'A trainer’s day begins hours before the first student walks in—reviewing protocols and ensuring every station mirrors world-class clinical centers.',
+      },
+      {
+        ar: 'أجمل ما في هذه الرسالة هو رؤية التحول في عيون المتدربات بين اليوم الأول ويوم التقييم النهائي؛ حين تتحول الحيرة إلى مهارة واثقة تفتح لها أبواب الرزق والتميز.',
+        en: 'The greatest reward is witnessing the transformation between day one and final assessment—watching hesitation turn into assured, career-ready artistry.',
+      },
+    ],
+    keyTakeaways: [
+      { ar: 'الانضباط والالتزام بالتفاصيل الصغيرة هما سر القامات الدولية', en: 'Discipline and respect for small details define global pioneers' },
+      { ar: 'الجمال علم وأمانة قبل أن يكون مجرد مهارة يدوية', en: 'Beauty is a science and a trust before it is a manual skill' },
+    ],
+  },
+  {
+    id: 'trainee-success-story-from-zero',
+    slug: 'trainee-story-started-from-zero',
+    audience: 'trainees',
+    category: 'hair',
+    categoryLabel: { ar: 'للمتدربات · قصص نجاح', en: 'For Trainees · Success Stories' },
+    title: {
+      ar: 'قصة متدربة: كيف بدأت من الصفر وصارت اسم الكل يثق فيه؟',
+      en: 'A Trainee’s Story: How She Started From Zero and Built a Name People Trust',
+    },
+    excerpt: {
+      ar: 'من متدربة تحمل شغفاً كبيراً بلا خبرة سابقة، إلى واحدة من بين 792 خريجة معتمدة بنين أسماءهن بثقة في السوق السعودي.',
+      en: 'How an aspiring beginner joined 792+ certified Top Beauty graduates to build a sought-after reputation in Saudi Arabia.',
+    },
+    readTime: { ar: '٤ دقائق قراءة', en: '4 min read' },
+    date: { ar: '٢٠٢٦', en: '2026' },
+    author: { ar: 'مجتمع خريجات Top Beauty', en: 'Top Beauty Alumni Community' },
+    image: '/images/academy-hair-masterclass.jpg',
+    paragraphs: [
+      {
+        ar: 'دخلت القاعة وفي داخلها سؤال واحد: «هل أقدر فعلاً أبني اسمي من الصفر؟». مع التدريب التطبيقي المتدرج وتوجيه المدربات خطوة بخطوة، بدأت تتقن التقنيات وتفهم سر اللمسة النظيفة المتقنة.',
+        en: 'She walked into her first workshop asking one question: “Can I truly start from zero?” Through step-by-step hands-on coaching, uncertainty gave way to clean, repeatable mastery.',
+      },
+      {
+        ar: 'وبفضل حصولها على شهادة TVTC المعتمدة والأربع شهادات الدولية، انطلقت بثقة لاستقبال عميلاتها وبناء شراكات راقية مع صالونات معروفة في الرياض.',
+        en: 'Backed by her official TVTC accreditation and four international certificates, she began welcoming loyal clients and collaborating with premier Riyadh salons.',
+      },
+    ],
+    keyTakeaways: [
+      { ar: 'البداية الصحيحة تحت إشراف معتمد تختصر سنوات من المحاولة الفردية', en: 'Starting under accredited mentorship saves years of solo trial and error' },
+      { ar: 'الالتزام بالمواعيد ونظافة الشغل هما أقوى تسويق يبني سمعتك', en: 'Punctuality, warmth, and immaculate work are your strongest marketing' },
+    ],
+  },
+  {
+    id: 'wheatish-skin-saudi-summer',
+    slug: 'wheatish-skin-saudi-summer',
+    audience: 'clients',
+    category: 'skincare',
+    categoryLabel: { ar: 'محتوى العميلات · عناية محلية', en: 'For Clients · Local Beauty Care' },
+    title: {
+      ar: 'البشرة الحنطية في الصيف السعودي: أسرار النضارة والثبات بدون بهتان',
+      en: 'Wheatish Skin in the Saudi Summer: Secrets to Lasting Radiance Without Dullness',
+    },
+    excerpt: {
+      ar: 'دليل مخصص للعميلات للعناية بالبشرة الحنطية الخليجية في أجواء الصيف الحارة، واختيار الدرجات والترطيب الذي يبرز دفء وجمال بشرتك.',
+      en: 'A dedicated client guide to caring for warm wheatish complexions in Saudi summer heat—preserving glow, hydration, andundertone harmony.',
+    },
+    readTime: { ar: '٤ دقائق قراءة', en: '4 min read' },
+    date: { ar: '٢٠٢٦', en: '2026' },
+    author: { ar: 'قسم العناية بالبشرة والمكياج · Top Beauty', en: 'Top Beauty Skincare & Artistry Desk' },
+    image: '/images/orchid-spa.jpg',
+    paragraphs: [
+      {
+        ar: 'تتميز البشرة الحنطية في المملكة بجمال دافئ وجاذبية طبيعية، لكن التعرض لحرارة الصيف والتكييف المستمر قد يسبب جفافاً خفياً يجعل البشرة تبدو باهتة أو يجعل المكياج يميل للون الرمادي إذا لم تُختَر الدرجة التحتية (Undertone) بدقة.',
+        en: 'Wheatish skin possesses a naturally warm, luminous beauty—yet intense summer heat paired with indoor air conditioning can trigger dehydration and ashy makeup cast if undertones aren’t matched thoughtfully.',
+      },
+      {
+        ar: 'القاعدة الذهبية تبدأ بالترطيب المائي الخفيف، واقي الشمس غير الدهني، واختيار درجات دافئة أو زيتونية متوازنة تندمج مع البشرة الحنطية وتمنحها إشراقة صحية طوال اليوم.',
+        en: 'Focus on lightweight water-gel hydration, invisible broad-spectrum SPF, and golden-olive undertones that melt seamlessly into the skin.',
+      },
+    ],
+    keyTakeaways: [
+      { ar: 'اعتمدي السيرومات المرطبة الخفيفة قبل واقي الشمس والمكياج الصيفي', en: 'Layer lightweight hydrating serums beneath breathable SPF' },
+      { ar: 'تجنبي الدرجات الوردية الباردة جداً واختاري الدرجات الدافئة والزيتونية المتناغمة', en: 'Favor warm golden or olive undertones over overly cool pink shades' },
+    ],
+  },
+]
+
+/* ============================================================================
+ * 6. BECOME A PARTNER / شريكات النجاح (EXACT COPYWRITER SECTION 6)
+ * ========================================================================== */
+export const SUCCESS_PARTNERS_COPY = {
+  navLabel: { ar: 'شريكات النجاح', en: 'Become a Partner' },
+  eyebrow: { ar: 'شريكات النجاح — Top Beauty', en: 'Top Beauty Partners' },
+  headline: {
+    before: { ar: 'كوني سبب في بداية حلم، ', en: 'Be the spark behind someone’s dream—' },
+    accent: { ar: 'واكسبي مع كل رحلة نجاح', en: 'and earn with every journey' },
+    after: { ar: ' تنطلق من طرفك', en: ' that begins through you.' },
+  } satisfies SplitHeadline,
+  description: {
+    ar: 'انضمي لبرنامج شريكات النجاح، وشاركي رابطك الخاص مع كل بنت تدور على بداية صادقة ترفع راسها في عالم الجمال. لك عمولة تقديرية على كل دورة أو خدمة تنحجز عن طريق رابطك، مع تحويل شهري منتظم يبارك جهدك.',
+    en: 'Join our partner program and share your personal link with women searching for an honest, empowering start in beauty. Earn a commission on every course or service booked through your link, with steady monthly payouts that honor your support.',
+  },
+  cardSummary: {
+    ar: 'عمولة توصل لين 20% على كل حجز عن طريق رابطك | متابعة فورية للحجوزات | لوحة تحكم خاصة فيك | تحويل بنكي شهري منتظم.',
+    en: 'Up to 20% commission on every booking through your link | Real-time booking tracking | Your own partner dashboard | Regular monthly bank transfer payout.',
+  },
+  features: [
+    {
+      ar: 'عمولة توصل لين 20% على كل حجز عن طريق رابطك',
+      en: 'Up to 20% commission on every booking through your link',
+    },
+    {
+      ar: 'متابعة فورية للحجوزات',
+      en: 'Real-time booking tracking',
+    },
+    {
+      ar: 'لوحة تحكم خاصة فيك',
+      en: 'Your own partner dashboard',
+    },
+    {
+      ar: 'تحويل بنكي شهري منتظم',
+      en: 'Regular monthly bank transfer payout',
+    },
+  ],
+  ctaButton: { ar: 'كوني شريكة نجاح الحين', en: 'Become a Partner' },
+}
+
+/* ============================================================================
+ * PORTFOLIO PROJECTS (FROM OFFICIAL COMPANY PROFILE)
+ * ========================================================================== */
+export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
+  {
+    id: 'dubai-tokhir-masterclass',
+    number: '01',
+    title: {
+      ar: 'دورة تدريبية احترافية في دبي — مع الخبير الدولي توكسير هاتاموف',
+      en: 'Dubai International Masterclass — Featuring Tokhir Hatamov',
+    },
+    city: { ar: 'دبي — الإمارات العربية المتحدة', en: 'Dubai — UAE' },
+    edition: { ar: 'نسخة دولية متميزة', en: 'International Edition' },
+    category: { ar: 'تصفيف الشعر والعروض الحية', en: 'Hair Styling & Live Stage' },
     summary: {
-      ar: 'استكمالاً للنجاح الكبير للنسخة الأولى، جاءت النسخة الثانية في الرياض بمحتوى متقدم ركّز على تسريحات العرائس الفاخرة والأساليب الأوروبية الحديثة في التصفيف.',
-      en: 'Building on the acclaim of Edition 1, Riyadh’s 2nd Edition delivered advanced bridal updos and modern European couture styling techniques.',
+      ar: 'محطة تدريبية دولية جمعت نخبة الممارسات ومتخصصات الشعر في دبي مع عروض تطبيقية حية للخبير الدولي توكسير هاتاموف.',
+      en: 'An international masterclass uniting regional hair specialists in Dubai with live stage artistry by Tokhir Hatamov.',
     },
     details: {
-      ar: 'شهدت النسخة الثانية إقبالاً مضاعفاً من خبيرات الشعر في المملكة، وقدمت تطبيقات تفصيلية خطوة بخطوة على التسريحات المرفوعة المعقدة وبناء القوام الانسيابي للشعر مع رعاية فاعلة من العلامات الشريكة.',
-      en: 'Featuring international bridal hairstyling specialists, Edition 2 walked participants step-by-step through intricate silhouettes, volume engineering, and commercial salon execution.',
+      ar: 'ضمن استراتيجية توب بيوتي في استقطاب كبار خبراء التجميل حول العالم، قدمت هذه الفعالية في دبي تجربة تعليمية متكاملة جمعت بين العرض المسرحي المباشر والتطبيق المهني وتسليم الشهادات.',
+      en: 'Part of Top Beauty’s mission to host world-class educators, this Dubai showcase blended live stage mastery with hands-on learning and certification.',
     },
     metrics: [
-      { label: { ar: 'المستوى', en: 'Level' }, value: 'Advanced' },
-      { label: { ar: 'التطبيق', en: 'Format' }, value: 'Hands-On' },
-      { label: { ar: 'المدينة', en: 'City' }, value: 'Riyadh' },
+      { label: { ar: 'المدينة', en: 'Location' }, value: 'Dubai' },
+      { label: { ar: 'التخصص', en: 'Track' }, value: 'Hair Art' },
+      { label: { ar: 'المستوى', en: 'Standard' }, value: 'Global' },
     ],
     highlights: [
-      { ar: 'استضافة خبيرة دولية متخصصة في تسريحات العرائس الفاخرة', en: 'Headlined by an international bridal coiffure specialist' },
-      { ar: 'تطبيق عملي مكثف لأحدث اتجاهات الموسم', en: 'Hands-on mastery of seasonal luxury hair trends' },
-      { ar: 'تفعيل مميز لشركاء النجاح من علامات التجميل العالمية', en: 'Integrated brand activations with global haircare sponsors' },
+      { ar: 'استقطاب الخبير العالمي توكسير هاتاموف في عروض تطبيقية حية', en: 'Live stage artistry led by international stylist Tokhir Hatamov' },
+      { ar: 'حضور واسع من خبيرات الصالونات والممارسات في الخليج', en: 'Attended by salon leaders and practitioners from across the GCC' },
+    ],
+    image: '/images/event-dubai.jpg',
+  },
+  {
+    id: 'riyadh-training-editions-1',
+    number: '02',
+    title: {
+      ar: 'دورات تدريبية تخصصية في الرياض — نسخ متعددة',
+      en: 'Riyadh Specialized Training Courses — Multiple Editions',
+    },
+    city: { ar: 'الرياض — المملكة العربية السعودية', en: 'Riyadh — Saudi Arabia' },
+    edition: { ar: 'نسخ متعددة معتمدة', en: 'Multi-Edition Series' },
+    category: { ar: 'برامج تدريبية وتأهيل مهني', en: 'Vocational Beauty Training' },
+    summary: {
+      ar: 'سلسلة دورات تدريبية معتمدة في الرياض جمعت مئات المتدربات مع خبراء دوليين وتطبيق عملي مباشر.',
+      en: 'A flagship series of accredited Riyadh training cohorts uniting hundreds of trainees with global specialists.',
+    },
+    details: {
+      ar: 'تُعد دورات الرياض القلب النابض لأكاديمية توب بيوتي، حيث ساهمت في تخريج أكثر من 792 متدربة حاصلة على شهادات الأكاديمية المعتمدة.',
+      en: 'Riyadh cohorts form the beating heart of Top Beauty Academy, contributing to over 792 certified graduates.',
+    },
+    metrics: [
+      { label: { ar: 'المقر', en: 'Hub' }, value: 'Riyadh' },
+      { label: { ar: 'الاعتماد', en: 'Accredited' }, value: 'TVTC' },
+      { label: { ar: 'الخريجات', en: 'Graduates' }, value: '792+' },
+    ],
+    highlights: [
+      { ar: 'تطبيق عملي مباشر بإشراف نخبة المدربات والخبراء الدوليين', en: 'Supervised studio practice led by international mentors' },
+      { ar: 'توزيع الشهادات المعتمدة وتوثيق قصص نجاح الخريجات', en: 'Official certification ceremonies celebrating graduate excellence' },
+    ],
+    image: '/images/event-riyadh-1.jpg',
+  },
+  {
+    id: 'riyadh-training-editions-2',
+    number: '03',
+    title: {
+      ar: 'ملتقيات وورش توب بيوتي التطبيقية في الرياض',
+      en: 'Riyadh Hands-On Beauty Workshops & Gatherings',
+    },
+    city: { ar: 'الرياض — المملكة العربية السعودية', en: 'Riyadh — Saudi Arabia' },
+    edition: { ar: 'ورش تطبيقية متقدمة', en: 'Advanced Studio Series' },
+    category: { ar: 'المكياج · الشعر · البشرة', en: 'Makeup · Hair · Skincare' },
+    summary: {
+      ar: 'ورش عمل تفاعلية ربطت بين التدريب المهني الدقيق وبناء العلاقات المهنية مع كبرى علامات الجمال.',
+      en: 'Interactive workshops uniting practical skill refinement with leading beauty brands and industry networking.',
+    },
+    details: {
+      ar: 'صُممت هذه النسخ لتمكين المتدربات من تجربة أحدث المستحضرات الاحترافية والتفاعل المباشر مع المدربين الدوليين.',
+      en: 'Designed to give trainees hands-on access to professional-grade products alongside international educators.',
+    },
+    metrics: [
+      { label: { ar: 'المدينة', en: 'City' }, value: 'Riyadh' },
+      { label: { ar: 'النمط', en: 'Format' }, value: 'Workshop' },
+      { label: { ar: 'التقييم', en: 'Satisfaction' }, value: '99%' },
+    ],
+    highlights: [
+      { ar: 'بيئة تعليمية محفزة تجمع المهارة بالإبداع التطبيقي', en: 'Inspiring studio atmosphere uniting technique and artistry' },
+      { ar: 'تكريم المتدربات وتأهيل المتميزات للمنافسات المهنية', en: 'Recognizing top performers and preparing championship contenders' },
     ],
     image: '/images/event-riyadh-2.jpg',
   },
   {
-    id: 'sbc-conference',
+    id: 'sbc-riyadh-conference',
     number: '04',
     title: {
-      ar: 'مؤتمر SBC للجمال — الرياض',
-      en: 'SBC Beauty Conference — Riyadh',
+      ar: 'مؤتمر SBC في الرياض — التنافس المهني والتفعيل التجاري',
+      en: 'SBC Conference in Riyadh — Professional Competition & Brand Activation',
     },
-    city: { ar: 'الرياض، المملكة العربية السعودية', en: 'Riyadh, Saudi Arabia' },
-    edition: { ar: 'فعالية ومؤتمر جماهيري', en: 'Flagship Conference & Live Show' },
-    category: { ar: 'مؤتمر وفعالية نوعية وتنافس مهني', en: 'Industry Conference & Pro Showcase' },
+    city: { ar: 'الرياض — المملكة العربية السعودية', en: 'Riyadh — Saudi Arabia' },
+    edition: { ar: 'مؤتمر وبطولة كبرى', en: 'Flagship Conference' },
+    category: { ar: 'صناعة الفعاليات والبطولات', en: 'Conferences & Championships' },
     summary: {
-      ar: 'حدث نوعي جمع المهارة والإبداع والحضور الجماهيري في الرياض، وحوّل التنافس المهني والعروض المسرحية في قطاع الجمال إلى تجربة استثنائية للرعاية والتفعيل التجاري.',
-      en: 'A landmark beauty conference in Riyadh uniting live stage artistry, professional competition, audience energy, and high-impact commercial sponsorship.',
+      ar: 'فعالية جمعت بين التنافس المهني والحضور الجماهيري في تجربة قابلة للرعاية والتفعيل التجاري على مسرح احترافي.',
+      en: 'A landmark Riyadh conference uniting professional beauty competition, live audiences, and premier brand sponsorships.',
     },
     details: {
-      ar: 'يجسد مؤتمر SBC للجمال في الرياض جوهر رؤية توب بيوتي وتوب إيفنت في صناعة الفعاليات النوعية، حيث التقى كبار الخبراء الدوليين والممارسين والعلامات التجارية على منصة واحدة نابضة بالإبداع.',
-      en: 'The SBC Beauty Conference showcases Top Beauty & Top Events’ unmatched capability to stage large-scale beauty conventions connecting global masters, practitioners, and sponsors.',
+      ar: 'يمثل مؤتمر SBC نموذجاً حياً لقدرة توب بيوتي وتوب إيفنت على جمع المنافسات المهنية والعروض المسرحية والرعايات التجارية الكبرى تحت سقف واحد.',
+      en: 'SBC exemplifies Top Beauty & Top Events’ ability to unite live beauty competitions, international jury panels, and brand activations.',
     },
     metrics: [
-      { label: { ar: 'الفعالية', en: 'Format' }, value: 'Conference' },
-      { label: { ar: 'الحضور', en: 'Audience' }, value: 'Live Arena' },
-      { label: { ar: 'الرعاية', en: 'Commercial' }, value: 'Full Brand' },
+      { label: { ar: 'الحدث', en: 'Event' }, value: 'SBC KSA' },
+      { label: { ar: 'الطابع', en: 'Format' }, value: 'Conference' },
+      { label: { ar: 'الرعايات', en: 'Sponsors' }, value: 'Tier-1' },
     ],
     highlights: [
-      { ar: 'عروض مسرحية كبرى وتنافس مهني حي أمام الجمهور', en: 'Main-stage live beauty showcases & professional competitions' },
-      { ar: 'منصة تفعيل تجاري ورعاية متكاملة للعلامات الداعمة', en: 'Full-scale commercial activation & sponsor exhibition zones' },
-      { ar: 'ملتقى يجمع صناع القرار وخبراء التجميل في المملكة والخليج', en: 'Premier gathering of Saudi & regional beauty industry leaders' },
+      { ar: 'لجان تحكيم دولية وتكريم الفائزات على المسرح الرئيسي', en: 'International jury panels and main-stage championship awards' },
+      { ar: 'مساحات تفعيل تجاري مباشرة لكبرى العلامات الراعية', en: 'High-impact exhibition & activation zones for partner brands' },
     ],
     image: '/images/event-sbc-riyadh.jpg',
   },
 ]
 
+/* ============================================================================
+ * OFFICIAL PARTNERS & SPONSORS (WITH LIGHT-SURFACE LOGOS)
+ * ========================================================================== */
 export const OFFICIAL_PARTNERS: PartnerItem[] = [
   {
     id: 'dar-alamirat',
     nameAr: 'دار الأميرات',
     nameEn: 'DAR ALAMIRAT',
-    role: { ar: 'شريك استراتيجي في قطاع التجميل', en: 'Strategic Beauty Sector Partner' },
+    role: { ar: 'شريك استراتيجي وراعٍ رسمي', en: 'Strategic Partner & Official Sponsor' },
     description: {
-      ar: 'من أبرز الجهات الرائدة والداعمة لمسيرة قطاع الجمال ومستحضرات التجميل الاحترافية في المملكة العربية السعودية.',
-      en: 'One of Saudi Arabia’s foremost beauty groups supporting professional salons, practitioners, and beauty education.',
+      ar: 'شراكة رائدة في دعم محافل ودورات توب بيوتي وتمكين الممارسات بأحدث مستحضرات التجميل والعناية الأصيلة في المملكة.',
+      en: 'A flagship partnership supporting Top Beauty events and empowering practitioners with authentic beauty products across KSA.',
     },
     collaborationAreas: [
-      { ar: 'دعم الفعاليات والدورات التدريبية المتخصصة', en: 'Supporting specialized beauty courses & live events' },
-      { ar: 'تمكين الممارسين بأحدث مستلزمات التجميل الاحترافية', en: 'Equipping practitioners with premier professional beauty lines' },
+      { ar: 'رعاية المؤتمرات والدورات التدريبية الكبرى بالرياض', en: 'Sponsoring major conferences & Riyadh training cohorts' },
+      { ar: 'توفير منتجات احترافية لتجارب الأداء والتطبيق العملي', en: 'Supplying professional products for live studio practice' },
     ],
     logo: '/images/partner-dar-alamirat.png',
+    logoLight: '/images/partner-dar-alamirat-light.png',
   },
   {
-    id: 'wella',
+    id: 'wella-professionals',
     nameAr: 'ويلا بروفيشنالز',
     nameEn: 'WELLA PROFESSIONALS',
-    role: { ar: 'شريك عالمي في تقنيات الشعر الاحترافية', en: 'Global Professional Haircare Partner' },
+    role: { ar: 'شريك تقنيات الشعر الاحترافية', en: 'Professional Hair Artistry Partner' },
     description: {
-      ar: 'علامة عالمية عريقة رائدة في ابتكارات صبغات وتصفيف والعناية بالشعر الاحترافية في أرقى الصالونات والأكاديميات حول العالم.',
-      en: 'Iconic global leader in professional hair color, styling innovation, and salon artistry worldwide.',
+      ar: 'علامة عالمية عريقة رافقت مسيرة توب بيوتي في ورش تصفيف الشعر والماستركلاس التخصصية.',
+      en: 'Global hair authority collaborating across Top Beauty hairstyling masterclasses and technical workshops.',
     },
     collaborationAreas: [
-      { ar: 'رعاية وتجهيز ورش عمل ودورات تصفيف الشعر', en: 'Sponsoring & equipping professional hairstyling masterclasses' },
-      { ar: 'استعراض أحدث تقنيات الألوان والتصفيف العالمية', en: 'Showcasing cutting-edge color & styling innovations on stage' },
+      { ar: 'دعم ورش تصفيف الشعر وتقنيات الألوان الحديثة', en: 'Supporting advanced hairstyling & color workshops' },
+      { ar: 'تمكين المتدربات من العمل بمعايير الصالونات العالمية', en: 'Equipping trainees with international salon standards' },
     ],
     logo: '/images/partner-wella.png',
+    logoLight: '/images/partner-wella.png',
   },
   {
-    id: 'keune',
+    id: 'keune-haircosmetics',
     nameAr: 'كيون هير كوزمتكس',
     nameEn: 'KEUNE HAIRCOSMETICS',
-    role: { ar: 'شريك عالمي لمستحضرات الشعر الاحترافية', en: 'Global Salon Haircosmetics Partner' },
+    role: { ar: 'شريك العناية وتصفيف الشعر الأوروبي', en: 'European Haircare & Styling Partner' },
     description: {
-      ar: 'علامة هولندية عالمية متخصصة في مستحضرات العناية والتصفيف واللون المصممة خصيصاً لخبراء ومحترفي الشعر.',
-      en: 'Heritage Dutch professional haircosmetics house dedicated exclusively to salon stylists and color masters.',
+      ar: 'شراكة مهنية تدعم جودة التطبيق العملي في مسارات الشعر وتثري تجربة المتدربات في الفعاليات.',
+      en: 'Professional haircare collaboration enriching hands-on studio sessions and live stage demonstrations.',
     },
     collaborationAreas: [
-      { ar: 'تطبيقات عملية بمنتجات احترافية داخل الدورات', en: 'Hands-on product integration inside academy workshops' },
-      { ar: 'دعم التنافس المهني والارتقاء بجودة مخرجات الصالونات', en: 'Supporting stylist excellence & professional competitions' },
+      { ar: 'تجهيز محطات التطبيق العملي بمستحضرات عالية الأداء', en: 'Outfitting studio stations with salon-grade formulas' },
+      { ar: 'التواجد والتفعيل التجاري في ملتقيات القطاع', en: 'Brand activation at beauty industry gatherings' },
     ],
     logo: '/images/partner-keune.png',
+    logoLight: '/images/partner-keune-light.png',
   },
   {
     id: 'house-of-beauty',
     nameAr: 'هاوس أوف بيوتي',
     nameEn: 'HOUSE OF BEAUTY',
-    role: { ar: 'شريك متميز في عالم الجمال والعناية', en: 'Distinguished Beauty & Wellness Partner' },
+    role: { ar: 'شريك الجمال والفعاليات النوعية', en: 'Beauty & Signature Events Partner' },
     description: {
-      ar: 'شريك داعم لمسيرة التميز والارتقاء بتجارب التجميل الاحترافية وتمكين الكفاءات المتخصصة في قطاع الجمال.',
-      en: 'Valued partner supporting elevated beauty experiences, talent empowerment, and industry events.',
+      ar: 'تعاون مثمر يعزز حضور العلامات الراقية وسط مجتمع خبيرات التجميل والمتدربات في المملكة.',
+      en: 'Collaborative partner connecting curated beauty brands with Saudi Arabia’s community of beauty professionals.',
     },
     collaborationAreas: [
-      { ar: 'شراكات الرعاية والحضور في الفعاليات النوعية', en: 'Event sponsorship & brand showcase presence' },
-      { ar: 'ربط مخرجات التدريب باحتياجات سوق الجمال الفاخر', en: 'Connecting trained talent with luxury beauty market needs' },
+      { ar: 'رعاية المساحات التفاعلية وتجربة المنتجات في الفعاليات', en: 'Sponsoring interactive product discovery lounges' },
+      { ar: 'دعم الخريجات والمواهب الصاعدة في البطولات', en: 'Supporting rising talent across Top Beauty competitions' },
     ],
     logo: '/images/partner-house-of-beauty.png',
+    logoLight: '/images/partner-house-of-beauty-light.png',
   },
 ]
 
 export const SPONSORSHIP_TIERS = [
   {
     id: 'strategic',
-    badge: { ar: 'الرعاية الاستراتيجية', en: 'Strategic Title Partner' },
-    title: { ar: 'شريك رئيسي للفعاليات والمؤتمرات', en: 'Main Stage & Conference Title Sponsor' },
+    badge: { ar: 'الرعاية الاستراتيجية', en: 'Strategic Title Tier' },
+    title: { ar: 'شريك استراتيجي للبطولة والمؤتمرات', en: 'Championship & Conference Title Sponsor' },
     desc: {
-      ar: 'حضور استثنائي للعلامة التجارية على المسرح الرئيسي، وفي جميع المواد الإعلامية، مع مساحة عرض VIP وتجربة منتجات حية أمام الممارسين والجمهور.',
-      en: 'Headline brand integration across the main stage, media campaigns, VIP exhibition space, and live on-stage product demonstrations.',
+      ar: 'أعلى درجات الظهور العلامي والتفعيل التجاري المباشر على المسرح الرئيسي وفي كافة الحملات والشهادات.',
+      en: 'Premier brand prominence across the main stage, championship awards, campaigns, and official media.',
     },
-    perks: [
-      { ar: 'تصدّر الشعار على المسرح الرئيسي وجميع المطبوعات والشهادات', en: 'Headline logo placement on main stage, media & certificates' },
-      { ar: 'فقرة عرض حي لتجربة منتجات العلامة أمام الحضور المتخصص', en: 'Dedicated live stage slot showcasing your brand products' },
-      { ar: 'جناح تفعيل تجاري مميز للتواصل المباشر مع أصحاب الصالونات', en: 'Prime commercial activation booth with salon decision-makers' },
-      { ar: 'تغطية إعلامية ورقمية شاملة قبل وأثناء وبعد الفعالية', en: 'Full pre-, live-, and post-event digital media coverage' },
-    ],
     featured: true,
+    perks: [
+      { ar: 'تواجد الشعار الرئيسي على المسرح وخلفيات التكريم وكافة المطبوعات', en: 'Headline logo placement on main stage, backdrops & collateral' },
+      { ar: 'جناح تفعيل تجاري متميز لتجربة المنتجات مباشرة مع الممارسات', en: 'Prime commercial activation booth for live practitioner engagement' },
+      { ar: 'فقرة عرض حي مخصصة للعلامة ضمن برنامج الفعالية', en: 'Dedicated brand showcase slot on the official event program' },
+    ],
   },
   {
-    id: 'educational',
-    badge: { ar: 'الشراكة التعليمية', en: 'Educational Track Sponsor' },
-    title: { ar: 'راعي الدورات والماستركلاس التطبيقي', en: 'Hands-On Masterclass Product Partner' },
+    id: 'academic',
+    badge: { ar: 'رعاية المسارات التدريبية', en: 'Training Track Partner' },
+    title: { ar: 'راعٍ تقني لمسار تدريبي متخصص', en: 'Official Track Product Partner' },
     desc: {
-      ar: 'اعتماد مستحضرات وأدوات علامتكم التجارية داخل التدريب العملي المباشر ليختبرها المتدربون والخبراء بأنفسهم.',
-      en: 'Put your professional products directly into the hands of international educators and trainees during practical studio sessions.',
+      ar: 'ربط منتجات علامتك التجارية بالتطبيق العملي داخل قاعات التدريب والماستركلاس.',
+      en: 'Place your professional products directly in the hands of trainers and trainees during studio sessions.',
     },
-    perks: [
-      { ar: 'استخدام منتجات العلامة عملياً خلال ورش التدريب التطبيقي', en: 'Hands-on product usage across studio training stations' },
-      { ar: 'توزيع حقائب تعريفية وعروض خاصة للمتدربين والممارسين', en: 'Curated trainee kits & exclusive practitioner offers' },
-      { ar: 'إبراز العلامة كشريك تقني في محتوى الدورة', en: 'Official Technical Partner recognition across course collateral' },
-    ],
     featured: false,
+    perks: [
+      { ar: 'اعتماد منتجات العلامة في حقائب التطبيق العملي للمتدربات', en: 'Product integration inside hands-on trainee studio kits' },
+      { ar: 'تغطية محتوى احترافية أثناء استخدام الخبراء الدوليين للمنتج', en: 'Authentic content capture with international educators' },
+      { ar: 'مزايا حصرية لخريجات الأكاديمية ومجتمع الصالونات', en: 'Exclusive alumni & salon network privileges' },
+    ],
   },
   {
     id: 'corporate',
-    badge: { ar: 'قطاع الأعمال والصالونات', en: 'B2B Salon Training' },
-    title: { ar: 'تأهيل وتدريب فرق عمل الصالونات والمراكز', en: 'Custom Salon & Beauty Center Staff Qualification' },
+    badge: { ar: 'للصالونات والمشاغل', en: 'Private Salon B2B' },
+    title: { ar: 'الدورات الخاصة لدى مقر الصالون', en: 'Private On-Site Salon Training' },
     desc: {
-      ar: 'برامج تدريبية مصممة خصيصاً لرفع كفاءة طواقم الصالونات ومراكز التجميل في المكياج، تصفيف الشعر، العناية بالبشرة، وخدمة العميلات.',
-      en: 'Tailored training programs designed to upskill salon and beauty center teams in hairstyling, makeup, skincare, and client care.',
+      ar: 'إرسال فريق مدربين وخبراء لتقديم دورات خاصة ومفصلة لكبار الصالونات والمشاغل في مقرهم.',
+      en: 'Dispatching elite trainers directly to premier salons and beauty centers for private team upskilling.',
     },
-    perks: [
-      { ar: 'تقييم مستوى الفريق وتصميم حقيبة تدريبية مخصصة', en: 'Team skill audit & customized practical training syllabus' },
-      { ar: 'شهادات معتمدة تعزز موثوقية المركز أمام العميلات', en: 'Accredited certification strengthening salon credibility' },
-      { ar: 'إمكانية التنفيذ في مقر الأكاديمية أو مقر الجهة', en: 'Flexible delivery at our academy or on-site at your salon' },
-    ],
     featured: false,
+    perks: [
+      { ar: 'تنسيق مرن للمحاور والمواعيد بما يناسب فريق الصالون', en: 'Tailored curriculum & scheduling around your salon operations' },
+      { ar: 'إشراف خبراء دوليين في المكياج أو الشعر أو البشرة', en: 'Led by international specialists in makeup, hair, or skincare' },
+      { ar: 'شهادات معتمدة ترفع موثوقية الصالون أمام العميلات', en: 'Accredited certificates elevating your salon’s prestige' },
+    ],
   },
-] as const
+]
 
+/* ============================================================================
+ * ACCREDITATIONS DATA (TVTC + 4 INTERNATIONAL CERTIFICATES + 2027 MINISTRY OF CULTURE)
+ * ========================================================================== */
 export const ACCREDITATION_PILLARS = [
   {
     id: 'tvtc',
     code: 'TVTC · KSA',
     title: {
       ar: 'اعتماد المؤسسة العامة للتدريب التقني والمهني',
-      en: 'Technical & Vocational Training Corporation (TVTC) Accreditation',
+      en: 'TVTC Official Saudi Accreditation',
     },
-    subtitle: { ar: 'اعتماد رسمي في المملكة العربية السعودية', en: 'Official National Vocational Accreditation — Saudi Arabia' },
+    subtitle: { ar: 'شهادة وطنية موثقة في المملكة', en: 'Recognized National Vocational Credential' },
     desc: {
-      ar: 'تعمل أكاديمية توب بيوتي كمنصة وأكاديمية تدريبية معتمدة رسمياً من المؤسسة العامة للتدريب التقني والمهني في المملكة العربية السعودية، مما يضمن مطابقة البرامج التدريبية والمدربين وبيئة التدريب لأعلى المعايير الوطنية المعتمدة.',
-      en: 'Top Beauty operates as an officially accredited training academy under Saudi Arabia’s Technical and Vocational Training Corporation (TVTC), ensuring verified curricula, qualified instructors, and recognized certifications.',
+      ar: 'تحصل كل مشتركة على شهادة معتمدة من المؤسسة العامة للتدريب التقني والمهني تعزز موثوقيتها المهنية في سوق العمل السعودي.',
+      en: 'Every enrolled trainee earns an official TVTC-accredited certificate recognized across the Saudi beauty sector.',
     },
   },
   {
-    id: 'intl-experts',
-    code: 'GLOBAL FACULTY',
+    id: 'four-international',
+    code: '04 GLOBAL CERTS',
     title: {
-      ar: 'شهادات خبرة وماستركلاس بإشراف خبراء دوليين',
-      en: 'International Masterclass Standards & Global Faculty',
+      ar: '٤ شهادات دولية لكل مشتركة في البرنامج',
+      en: '4 International Certificates per Trainee',
     },
-    subtitle: { ar: 'منهجية تطبيقية عالمية', en: 'Global Hands-On Training Methodology' },
+    subtitle: { ar: 'بالتعاون مع أكاديميات وهيئات دولية', en: 'Issued with Global Partner Academies' },
     desc: {
-      ar: 'نستقطب نخبة من كبار خبراء التجميل حول العالم لنقل أحدث الأساليب العالمية مباشرة إلى الممارسين في المملكة والخليج، مع تقييم عملي دقيق لكل متدرب.',
-      en: 'We bring world-renowned beauty educators directly to Saudi Arabia and the GCC, pairing international artistry standards with rigorous practical evaluation.',
+      ar: 'بالإضافة إلى اعتماد TVTC، تحصل كل مشتركة في باقات البرنامج على ٤ شهادات دولية توثق إتقانها للمحاور التطبيقية بمعايير عالمية.',
+      en: 'Alongside TVTC accreditation, every package subscriber receives 4 international certificates validating global mastery.',
     },
   },
   {
-    id: 'brand-endorsed',
-    code: 'INDUSTRY PARTNERS',
+    id: 'moc-2027',
+    code: '2027 · MOC & TVTC',
     title: {
-      ar: 'تكامل مهني مع العلامات العالمية الرائدة',
-      en: 'Endorsed Collaboration with Leading Global Beauty Brands',
+      ar: 'برامج دبلوم ٢٠٢٧ بالتعاون مع برامج وزارة الثقافة وTVTC',
+      en: '2027 Diplomas with Ministry of Culture Programs & TVTC',
     },
-    subtitle: { ar: 'دار الأميرات · Wella · Keune · House of Beauty', en: 'Dar Alamirat · Wella · Keune · House of Beauty' },
+    subtitle: { ar: 'دبلومات ٣ و٦ و١٢ شهراً + دورات قصيرة', en: '3, 6 & 12-Month Diplomas + 3-Day Courses' },
     desc: {
-      ar: 'تُنفّذ البرامج والفعاليات بالتكامل مع كبرى العلامات التجارية في قطاع الجمال لضمان تدريب الممارسين على أحدث المستحضرات والتقنيات المعتمدة في سوق العمل الحقيقي.',
-      en: 'Courses and events are delivered alongside leading global beauty houses so trainees master the exact professional tools and formulas used in top salons.',
-    },
-  },
-] as const
-
-export const ACCREDITATION_FAQS: Array<{
-  q: BilingualText
-  a: BilingualText
-}> = [
-  {
-    q: {
-      ar: 'هل شهادات أكاديمية توب بيوتي معتمدة رسمياً في المملكة؟',
-      en: 'Are Top Beauty Academy certificates officially accredited in Saudi Arabia?',
-    },
-    a: {
-      ar: 'نعم، توب بيوتي منصة وأكاديمية تدريبية معتمدة من المؤسسة العامة للتدريب التقني والمهني (TVTC)، وتخضع برامجها المعتمدة لمعايير الجودة والتوثيق الرسمية في المملكة العربية السعودية.',
-      en: 'Yes. Top Beauty is officially accredited by the Technical and Vocational Training Corporation (TVTC) in Saudi Arabia, and our accredited courses follow official national training and certification standards.',
-    },
-  },
-  {
-    q: {
-      ar: 'هل الدورات مناسبة للمبتدئات أم تشترط خبرة سابقة في مجال التجميل؟',
-      en: 'Are the courses suitable for beginners, or is prior experience required?',
-    },
-    a: {
-      ar: 'نوفر مسارات متنوعة؛ تشمل دورات تأسيسية تبدأ مع المتدربة من الصفر حتى الاحتراف، بالإضافة إلى ورش "ماستركلاس" متقدمة مخصصة للممارسات وصاحبات الخبرة الراغبات في صقل مهاراتهن مع خبراء دوليين.',
-      en: 'We offer structured tracks for every stage: foundational diplomas starting from zero, as well as advanced international masterclasses designed for practicing stylists and beauty specialists.',
-    },
-  },
-  {
-    q: {
-      ar: 'هل يتضمن التدريب تطبيقاً عملياً فعلياً؟',
-      en: 'Does the training include hands-on practical application?',
-    },
-    a: {
-      ar: 'بالتأكيد، ترتكز منهجيتنا في توب بيوتي على الدمج بين العروض الحية المباشرة والتطبيق العملي المكثف تحت إشراف المدربين لضمان إتقان المهارة بشكل كامل قبل التخرج.',
-      en: 'Absolutely. Every program combines live demonstrations with supervised hands-on practical workshops to ensure real-world mastery before graduation.',
-    },
-  },
-  {
-    q: {
-      ar: 'كيف يمكن للصالونات أو العلامات التجارية عقد شراكة أو رعاية مع توب بيوتي؟',
-      en: 'How can salons or beauty brands partner with or sponsor Top Beauty events?',
-    },
-    a: {
-      ar: 'يمكنكم التواصل مباشرة عبر صفحة "شركاؤنا" أو "تواصل معنا" أو عبر واتساب الرقم الرسمي +966 50 543 8999 أو البريد info@topevents-sa.com لتنسيق باقات الرعاية أو برامج تدريب فرق العمل.',
-      en: 'You can submit a partnership request via our Partners or Contact page, message us directly on WhatsApp at +966 50 543 8999, or email info@topevents-sa.com.',
+      ar: 'توسع أكاديمي يشمل ١٢ دورة قصيرة شهرياً ومسارات دبلوم معتمدة بالتعاون مع برامج وزارة الثقافة والمؤسسة العامة للتدريب التقني والمهني.',
+      en: 'Academic expansion featuring 12 monthly short courses and 3/6/12-month diplomas with Ministry of Culture programs & TVTC.',
     },
   },
 ]
 
-export const BLOG_POSTS: BlogPostItem[] = [
+export const ACCREDITATION_FAQS = [
   {
-    id: 'blog-1',
-    slug: 'choosing-accredited-beauty-course-ksa',
-    category: 'makeup',
-    categoryLabel: { ar: 'التجميل والمسار المهني', en: 'Beauty Career & TVTC' },
-    title: {
-      ar: 'كيف تختارين الدورة المعتمدة الأنسب لمسارك المهني في قطاع الجمال السعودي؟',
-      en: 'How to Choose the Right Accredited Course for Your Beauty Career in Saudi Arabia',
+    q: {
+      ar: 'كم عدد الشهادات التي تحصل عليها المشتركة في البرنامج التدريبي؟',
+      en: 'How many certificates does each program subscriber receive?',
     },
-    excerpt: {
-      ar: 'يشهد قطاع التجميل في المملكة نمواً غير مسبوق؛ تعرفي على معايير اختيار الأكاديمية المعتمدة من المؤسسة العامة للتدريب التقني والمهني وكيف ترفع الشهادة فرصك المهنية.',
-      en: 'Saudi Arabia’s beauty sector is booming. Discover how TVTC accreditation, hands-on studio hours, and international mentorship accelerate your career.',
+    a: {
+      ar: 'تحصل كل مشتركة على شهادة معتمدة من المؤسسة العامة للتدريب التقني والمهني (TVTC) بالإضافة إلى ٤ شهادات دولية معتمدة، ليصبح الإجمالي ٥ شهادات قوية تدعم مسيرتها المهنية.',
+      en: 'Every subscriber receives 1 official TVTC-accredited certificate plus 4 international certificates—totaling 5 prestigious credentials.',
     },
-    readTime: { ar: '٤ دقائق قراءة', en: '4 min read' },
-    date: { ar: '١٢ نوفمبر ٢٠٢٦', en: 'Nov 12, 2026' },
-    author: { ar: 'فريق توب بيوتي الأكاديمي', en: 'Top Beauty Academic Team' },
-    image: '/images/academy-makeup.jpg',
-    paragraphs: [
-      {
-        ar: 'يشهد قطاع الجمال والتجميل في المملكة العربية السعودية تحولاً نوعياً متسارعاً، مدفوعاً بارتفاع الوعي بالمعايير الاحترافية وتوسع الصالونات المتخصصة والفعاليات الكبرى. وفي ظل هذا الحراك، لم تعد الموهبة وحدها كافية دون صقل علمي وتطبيقي معتمد.',
-        en: 'Saudi Arabia’s beauty industry is experiencing remarkable professionalization, driven by discerning clientele, luxury salons, and major industry events. Raw talent thrives fastest when backed by structured, accredited training.',
-      },
-      {
-        ar: 'عند اختيارك لأي برنامج تدريبي، تأكدي أولاً من اعتماد الجهة من المؤسسة العامة للتدريب التقني والمهني (TVTC)، لأن الشهادة المعتمدة تمنحك موثوقية رسمية سواء عند التقدم للعمل في أرقى مراكز التجميل أو عند إطلاق مشروعك الخاص.',
-        en: 'First, verify official accreditation from the Technical and Vocational Training Corporation (TVTC). Accredited certification provides recognized credibility with premier employers and clients alike.',
-      },
-      {
-        ar: 'ثانياً، ركّزي على نسبة ساعات التطبيق العملي وجودة الخبراء؛ فالتدرب المباشر أمام مدربين دوليين وممارسين متمرسين يختصر عليك سنوات من التجربة الفردية ويمنحك أسرار المهنة الحقيقية.',
-        en: 'Second, prioritize supervised hands-on studio practice and international faculty exposure—learning directly from master educators compresses years of trial-and-error into structured mastery.',
-      },
-    ],
-    keyTakeaways: [
-      { ar: 'التأكد من الاعتماد الرسمي للأكاديمية من المؤسسة العامة للتدريب التقني والمهني', en: 'Always verify official TVTC academy accreditation' },
-      { ar: 'اختيار التخصص الدقيق الذي يلائم شغفك: مكياج، شعر، بشرة، أو تجميل غير جراحي', en: 'Select a focused specialty track aligned with your career goals' },
-      { ar: 'بناء ملف أعمال (Portfolio) عملي خلال فترة التدريب التطبيقي', en: 'Build a photographed practical portfolio during studio workshops' },
-    ],
   },
   {
-    id: 'blog-2',
-    slug: 'modern-hairstyling-trends-riyadh-dubai',
-    category: 'hair',
-    categoryLabel: { ar: 'تصفيف الشعر', en: 'Hair Styling' },
-    title: {
-      ar: 'أبرز تقنيات تصفيف الشعر الحديثة من وحي ماستركلاس الرياض ودبي',
-      en: 'Top Modern Hairstyling Techniques from Our Riyadh & Dubai Masterclasses',
+    q: {
+      ar: 'كم عدد خريجات أكاديمية توب بيوتي حتى الآن؟',
+      en: 'How many trainees have graduated from Top Beauty Academy?',
     },
-    excerpt: {
-      ar: 'قراءة فنية في التحول نحو التسريحات الانسيابية المرفوعة وبناء الحجم الطبيعي وثبات الشعر لساعات طويلة في أجواء المناسبات الخليجية.',
-      en: 'An inside look at weightless volume, effortless bridal updos, and humidity-proof styling techniques taught in our flagship masterclasses.',
+    a: {
+      ar: 'تفتخر أكاديمية توب بيوتي بتخريج 792 متدربة حاصلة على شهادات ودورات الأكاديمية المعتمدة، يمارسن شغفهن اليوم بثقة واحترافية.',
+      en: 'Top Beauty Academy proudly celebrates 792 certified graduates who have completed our accredited training programs.',
     },
-    readTime: { ar: '٥ دقائق قراءة', en: '5 min read' },
-    date: { ar: '٢٨ أكتوبر ٢٠٢٦', en: 'Oct 28, 2026' },
-    author: { ar: 'قسم تدريب تصفيف الشعر', en: 'Hair Styling Faculty' },
-    image: '/images/event-riyadh-2.jpg',
-    paragraphs: [
-      {
-        ar: 'خلال النسختين الأولى والثانية من دورة تصفيف الشعر في الرياض ودورة دبي، برز توجه عالمي واضح نحو التسريحات التي تجمع الفخامة الملكية بالخفة والانسيابية الطبيعية بعيداً عن المبالغة في التثبيت القاسي.',
-        en: 'Across our Riyadh 1st & 2nd Editions and Dubai masterclasses, one global trend stood out clearly: luxury bridal and evening hair that pairs architectural hold with soft, touchable movement.',
-      },
-      {
-        ar: 'يكمن السر الحقيقي لنجاح أي تسريحة احترافية في مرحلة "التأسيس الحراري" وتحضير ملمس الشعر بالمستحضرات المناسبة لنوع المسامية قبل البدء برفع الخصل أو تشكيل الويفي.',
-        en: 'True longevity begins before the first pin is placed—proper thermal prep and porosity-matched styling products create an invisible internal structure that lasts all evening.',
-      },
-      {
-        ar: 'كما يركز خبراء توب بيوتي الدوليون على دراسة أبعاد الوجه والرقبة وتصميم الفستان لاختيار زاوية الرفع المثالية التي تبرز جمال الملامح من كل زاوية تصوير.',
-        en: 'Our international educators also emphasize analyzing neckline, veil weight, and facial proportions so every angle photographs effortlessly.',
-      },
-    ],
-    keyTakeaways: [
-      { ar: 'تحضير الشعر وتأسيسه يمثل ٧٠٪ من ثبات وأناقة التسريحة النهائية', en: 'Proper prep accounts for 70% of updo longevity and polish' },
-      { ar: 'موازنة الحجم الهندسي مع الخصل الناعمة المحيطة بالوجه', en: 'Balance crown volume with soft face-framing movement' },
-      { ar: 'اختيار أدوات حرارية ومستحضرات احترافية تحافظ على لمعة الشعر الصحية', en: 'Use salon-grade heat protection to preserve mirror-like shine' },
-    ],
   },
   {
-    id: 'blog-3',
-    slug: 'professional-skincare-protocols-beauty-centers',
-    category: 'skincare',
-    categoryLabel: { ar: 'العناية بالبشرة', en: 'Skincare' },
-    title: {
-      ar: 'ممارسات العناية بالبشرة المهنية: خطوات ترفع جودة الجلسات وثقة العميلات',
-      en: 'Professional Skincare Practices: Elevating Treatment Quality & Client Trust',
+    q: {
+      ar: 'كيف يعمل برنامج «توب نقاطي» الترحيبي للمشتركات؟',
+      en: 'How does the "Top Niqati" welcome points program work?',
     },
-    excerpt: {
-      ar: 'كيف تبني أخصائية البشرة المحترفة بروتوكول عناية متكاملاً يبدأ بالتشخيص الدقيق وينتهي بنتائج ملموسة تعيد الحيوية لحاجز البشرة.',
-      en: 'How skilled estheticians structure diagnostic-first facial protocols that protect the skin barrier and build lasting client loyalty.',
+    a: {
+      ar: 'تحصل كل مشتركة فور انضمامها على ٥ نقاط ترحيبية في برنامج «توب نقاطي»، قيمة كل نقطة ١٠٠ ريال سعودي (بإجمالي ٥٠٠ ريال)، وتستطيع استخدامها مباشرة في اشتراكها للدورات الأخرى.',
+      en: 'Every new subscriber automatically receives 5 welcome points in Top Niqati—worth 100 SAR each (500 SAR total)—redeemable toward future courses.',
     },
-    readTime: { ar: '٤ دقائق قراءة', en: '4 min read' },
-    date: { ar: '١٤ أكتوبر ٢٠٢٦', en: 'Oct 14, 2026' },
-    author: { ar: 'وحدة العناية بالبشرة · توب بيوتي', en: 'Skincare Education Unit' },
-    image: '/images/academy-skincare.jpg',
-    paragraphs: [
-      {
-        ar: 'تعتمد ممارسات العناية بالبشرة الحديثة على فهم عميق لطبيعة حاجز البشرة وتأثير المناخ الجاف والحرارة على توازن الرطوبة والدهون، مما يجعل التخصيص الدقيق لكل عميلة أمراً لا غنى عنه.',
-        en: 'Modern skincare practice relies on respecting the skin barrier and understanding how arid climates impact hydration balance—making personalized protocols essential.',
-      },
-      {
-        ar: 'تبدأ الجلسة الناجحة دائماً باستمارة تقييم واضحة وفحص ملمس البشرة ومساميتها وحساسيتها، تليها خطوات التنظيف المزدوج، التقشير المدروس اللطيف، والتغذية بالسيرومات المركزة.',
-        en: 'Every standout session begins with structured consultation and skin analysis, followed by double cleansing, controlled exfoliation, and targeted serum infusion.',
-      },
-    ],
-    keyTakeaways: [
-      { ar: 'لا تطبقي بروتوكولاً موحداً لجميع أنواع البشرة دون فحص مسبق', en: 'Never apply one-size-fits-all protocols without skin analysis' },
-      { ar: 'الحفاظ على حاجز البشرة والترطيب العميق أساس النضارة المستدامة', en: 'Barrier recovery and deep hydration drive lasting radiance' },
-      { ar: 'تثقيف العميلة بالروتين المنزلي يضاعف نتائج الجلسة الاحترافية', en: 'Clear post-facial home-care guidance multiplies session results' },
-    ],
   },
   {
-    id: 'blog-4',
-    slug: 'introduction-to-non-surgical-aesthetics-fields',
-    category: 'non-surgical',
-    categoryLabel: { ar: 'التجميل غير الجراحي', en: 'Non-Surgical Aesthetics' },
-    title: {
-      ar: 'مدخل معرفي إلى مجالات وتقنيات التجميل غير الجراحي الحديثة',
-      en: 'An Educational Guide to Modern Non-Surgical Aesthetic Fields & Technologies',
+    q: {
+      ar: 'ما هي مسارات الدبلوم والدورات في برنامج ٢٠٢٧؟',
+      en: 'What diploma and short-course options are included in the 2027 Program?',
     },
-    excerpt: {
-      ar: 'لماذا أصبح الإلمام بتقنيات التجميل غير الجراحي ومعايير السلامة مهارة أساسية للعاملين والمنسقين في قطاع الجمال الحديث؟',
-      en: 'Why understanding non-surgical cosmetic modalities and safety standards has become indispensable for modern beauty professionals.',
+    a: {
+      ar: 'يشمل برنامج ٢٠٢٧ دورات قصيرة المدة (٣ أيام بواقع ١٢ دورة شهرياً)، بالإضافة إلى دبلوم ٣ شهور، دبلوم ٦ شهور، ودبلوم ١٢ شهراً بشهادات معتمدة بالتعاون مع برامج وزارة الثقافة والمؤسسة العامة للتدريب التقني والمهني + شهادات دولية.',
+      en: 'The 2027 roadmap offers 3-day short courses (12 per month) alongside 3-month, 6-month, and 12-month diplomas accredited in collaboration with Ministry of Culture programs, TVTC, and international bodies.',
     },
-    readTime: { ar: '٥ دقائق قراءة', en: '5 min read' },
-    date: { ar: '٢٩ سبتمبر ٢٠٢٦', en: 'Sep 29, 2026' },
-    author: { ar: 'المجلس العلمي · توب بيوتي', en: 'Top Beauty Advisory Faculty' },
-    image: '/images/clinical-brand-tech.jpg',
-    paragraphs: [
-      {
-        ar: 'تطورت تقنيات التجميل غير الجراحي بشكل متسارع خلال السنوات الأخيرة، وأصبح التكامل بين أخصائيي العناية بالبشرة ومنسقي الخدمات التجميلية والأطباء المختصين عنصراً محورياً لتقديم تجربة آمنة ومتكاملة.',
-        en: 'Non-surgical aesthetic technologies have evolved rapidly, creating strong synergy between skincare specialists, aesthetic coordinators, and licensed practitioners.',
-      },
-      {
-        ar: 'في مسار التجميل غير الجراحي بأكاديمية توب بيوتي، يتعرف المتدربون بشكل منهجي على تصنيفات التقنيات الحديثة لشد ونضارة البشرة، حدود الممارسة المهنية لكل تخصص، وأسس الاستشارة الأخلاقية.',
-        en: 'In Top Beauty’s Non-Surgical Aesthetics track, participants gain structured knowledge of modern rejuvenation technologies, professional scope boundaries, and ethical client guidance.',
-      },
-    ],
-    keyTakeaways: [
-      { ar: 'التمييز العلمي الدقيق بين تقنيات العناية التجميلية والإجراءات الطبية', en: 'Understand clear scope distinctions across aesthetic modalities' },
-      { ar: 'إتقان مهارات التواصل والاستشارة التجميلية الاحترافية', en: 'Master informed, ethical client consultation communication' },
-      { ar: 'مواكبة أحدث الابتكارات التقنية في تجديد ونضارة البشرة', en: 'Stay current with non-invasive skin rejuvenation innovations' },
-    ],
-  },
-  {
-    id: 'blog-5',
-    slug: 'beauty-conferences-commercial-sponsorship-impact',
-    category: 'events',
-    categoryLabel: { ar: 'الفعاليات والشراكات', en: 'Events & Sponsorship' },
-    title: {
-      ar: 'كيف تحوّل المؤتمرات والفعاليات النوعية التنافس المهني إلى فرصة تفعيل تجاري؟',
-      en: 'How Signature Beauty Conferences Turn Professional Competition into Brand Growth',
-    },
-    excerpt: {
-      ar: 'من تجربة مؤتمر SBC للجمال في الرياض: كيف تلتقي العلامات التجارية الكبرى مباشرة مع الممارسين والجمهور في بيئة نابضة بالإبداع.',
-      en: 'Lessons from the SBC Beauty Conference in Riyadh on uniting live stage competition, practitioners, and commercial brand activation.',
-    },
-    readTime: { ar: '٤ دقائق قراءة', en: '4 min read' },
-    date: { ar: '١٠ سبتمبر ٢٠٢٦', en: 'Sep 10, 2026' },
-    author: { ar: 'توب إيفنت · إدارة الشراكات', en: 'Top Events Partnerships Desk' },
-    image: '/images/event-sbc-riyadh.jpg',
-    paragraphs: [
-      {
-        ar: 'لم تعد الفعاليات المتخصصة في قطاع الجمال مجرد معارض تقليدية، بل تحولت إلى منصات حية تجمع العروض المسرحية المبهرة، التنافس المهني الشريف، والتجربة المباشرة للمنتجات.',
-        en: 'Specialized beauty events have evolved far beyond static booths—becoming dynamic arenas uniting live stage artistry, professional competition, and tactile product discovery.',
-      },
-      {
-        ar: 'ومن خلال نموذج توب بيوتي وتوب إيفنت، تحظى العلامات التجارية الراعية بفرصة استثنائية لعرض ابتكاراتها مباشرة بين أيدي الخبراء الدوليين والممارسين، مما يبني ولاءً حقيقياً ومبيعات مستدامة.',
-        en: 'Through Top Beauty & Top Events’ platform model, sponsoring brands place their innovations directly into live masterclasses and main-stage moments, driving authentic adoption.',
-      },
-    ],
-    keyTakeaways: [
-      { ar: 'الدمج بين التعليم الحي والترفيه المهني يجذب جمهوراً عالي الاستهداف', en: 'Live education + stage competition attracts high-intent professionals' },
-      { ar: 'التجربة العملية للمنتج على المسرح أقوى تأثيراً من الإعلان التقليدي', en: 'Live stage product proof outperforms traditional advertising' },
-      { ar: 'الشراكات الاستراتيجية تخلق قيمة مشتركة للأكاديمية والعلامة والمتدرب', en: 'Strategic sponsorship creates lasting value for brands & practitioners' },
-    ],
-  },
-  {
-    id: 'blog-6',
-    slug: 'camera-ready-bridal-makeup-lighting-secrets',
-    category: 'makeup',
-    categoryLabel: { ar: 'التجميل والمكياج', en: 'Makeup Artistry' },
-    title: {
-      ar: 'أسرار ثبات وتناسق المكياج الاحترافي أمام عدسات التصوير والإضاءة القوية',
-      en: 'Secrets to Flawless, Flash-Proof Bridal & Stage Makeup Under HD Lighting',
-    },
-    excerpt: {
-      ar: 'تقنيات عملية لتجنب انعكاس الفلاش الأبيض والحفاظ على مظهر البشرة المخملي الطبيعي طوال ساعات المناسبة.',
-      en: 'Practical artistry techniques to prevent flashback, control shine, and maintain radiant dimension for 12+ hours.',
-    },
-    readTime: { ar: '٣ دقائق قراءة', en: '3 min read' },
-    date: { ar: '٢٥ أغسطس ٢٠٢٦', en: 'Aug 25, 2026' },
-    author: { ar: 'فريق تدريب المكياج · توب بيوتي', en: 'Makeup Artistry Faculty' },
-    image: '/images/noir-brand-portrait.jpg',
-    paragraphs: [
-      {
-        ar: 'تختلف قراءة الكاميرا الاحترافية وإضاءة القاعات والمسارح للمكياج عن العين المجردة، ولذلك يتطلب مكياج العرائس والمناسبات الكبرى توازناً دقيقاً بين التغطية الكافية واللمسة الطبيعية الحية.',
-        en: 'HD cameras and banquet/stage lighting read texture and pigment differently than the naked eye—requiring strategic layering rather than heavy product buildup.',
-      },
-      {
-        ar: 'في ورش المكياج الاحترافي بتوب بيوتي، تتدرب المشاركات عملياً على اختبار التركيبات تحت إضاءات متعددة واختيار البودرة المثبتة الدقيقة الخالية من الانعكاس الضوئي المزعج.',
-        en: 'In Top Beauty’s studio courses, trainees test complexion formulas under varied Kelvin lighting to guarantee zero flashback and lasting velvet finish.',
-      },
-    ],
-    keyTakeaways: [
-      { ar: 'بناء التغطية بطبقات رقيقة متدرجة بدلاً من طبقة واحدة كثيفة', en: 'Build coverage in thin micro-layers rather than heavy coats' },
-      { ar: 'اختيار بودرة تثبيت احترافية مخصصة للتصوير الفوتوغرافي والفيديو', en: 'Choose finely milled HD-safe setting powders to prevent flashback' },
-      { ar: 'تثبيت مناطق الحركة في الوجه بمرونة تحافظ على تعبيرات الوجه الطبيعية', en: 'Set high-movement zones flexibly while keeping dimension luminous' },
-    ],
   },
 ]

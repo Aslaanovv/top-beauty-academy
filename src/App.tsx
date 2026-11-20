@@ -8,7 +8,6 @@ import { RouterProvider, forceScrollToTop, useRouter } from './lib/router'
 import { HomePage } from './pages/HomePage'
 import type { BookingPrefill, Locale } from './types'
 
-// Route-level code splitting for fast initial paint & smaller JS bundles
 const AboutPage = lazy(() =>
   import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
 )
@@ -39,8 +38,8 @@ const ContactPage = lazy(() =>
 
 function PageFallback() {
   return (
-    <div className="min-h-[60vh] flex items-center justify-center bg-[#FAF8FC]">
-      <div className="h-9 w-9 rounded-full border-2 border-[#7A0C6F]/25 border-t-[#E216CF] animate-spin" />
+    <div className="min-h-[60vh] flex items-center justify-center bg-white">
+      <div className="h-9 w-9 rounded-full border-2 border-[#7B1E7A]/20 border-t-[#7B1E7A] animate-spin" />
     </div>
   )
 }
@@ -71,7 +70,6 @@ function AcademyShell() {
       locale === 'ar'
         ? `توب بيوتي | ${pageLabel || 'أكاديمية تدريبية معتمدة'}`
         : `Top Beauty Academy | ${pageLabel || 'TVTC Accredited'}`
-    // Ensure scroll resets even after lazy chunk resolves
     forceScrollToTop()
   }, [path, locale])
 
@@ -118,7 +116,7 @@ function AcademyShell() {
   return (
     <div
       dir={locale === 'ar' ? 'rtl' : 'ltr'}
-      className="min-h-screen flex flex-col bg-[#FAF8FC] text-[#120618] font-clinical-sans selection:bg-[#E216CF]/20"
+      className="min-h-screen flex flex-col bg-white text-[#221229] font-ui selection:bg-[#7B1E7A]/15"
     >
       <Toaster
         position={locale === 'ar' ? 'top-left' : 'top-right'}
@@ -132,7 +130,7 @@ function AcademyShell() {
         onOpenBooking={handleOpenBooking}
       />
 
-      <main className="flex-1">
+      <main className="flex-1 bg-white">
         <Suspense fallback={<PageFallback />}>
           <MountedRouteScrollGuard routeKey={routeKey} />
           {renderPage()}

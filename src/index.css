@@ -4,11 +4,14 @@
   html {
     -webkit-tap-highlight-color: transparent;
     overflow-x: clip;
+    background-color: #ffffff;
   }
 
   body {
-    font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    font-family: "Tajawal", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
     overflow-x: clip;
+    background-color: #ffffff;
+    color: #221229;
     text-rendering: optimizeLegibility;
   }
 }
@@ -22,25 +25,35 @@
   scrollbar-width: none;
 }
 
-/* Custom typography utilities for distinct brand personalities */
-.font-noir-serif {
-  font-family: "Cormorant Garamond", "Amiri", Georgia, serif;
-}
-
-.font-botanica-display {
-  font-family: "Playfair Display", "Alexandria", Georgia, serif;
-}
-
-.font-botanica-sans {
-  font-family: "Alexandria", "Plus Jakarta Sans", system-ui, sans-serif;
+/* Copywriter Editorial Typography Hierarchy (Page 9 Spec) */
+.font-ui {
+  font-family: "Tajawal", "Plus Jakarta Sans", system-ui, sans-serif;
 }
 
 .font-clinical-sans {
-  font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", system-ui, sans-serif;
+  font-family: "Tajawal", "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+/* Arabic Primary Headline: Amiri Regular */
+.font-headline-ar {
+  font-family: "Amiri", Georgia, serif;
+  font-weight: 400;
+}
+
+/* Arabic Calligraphic Highlight Word/Phrase: Aref Ruqaa Regular */
+.font-accent-ar {
+  font-family: "Aref Ruqaa", "Amiri", Georgia, serif;
+  font-weight: 400;
+}
+
+/* English Primary & Italic Accent Headline: Playfair Display */
+.font-headline-en {
+  font-family: "Playfair Display", Georgia, serif;
+  font-weight: 400;
 }
 
 .font-mono-num {
-  font-family: "JetBrains Mono", "IBM Plex Sans Arabic", monospace;
+  font-family: "JetBrains Mono", "Tajawal", monospace;
   font-variant-numeric: tabular-nums;
 }
 
@@ -68,25 +81,25 @@
 }
 
 .radix-accordion-content[data-state="open"] {
-  animation: accordion-down 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: accordion-down 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .radix-accordion-content[data-state="closed"] {
-  animation: accordion-up 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: accordion-up 210ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Subtle luxury scrollbar */
+/* Subtle Pearl & Plum Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: #faf7fc;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(122, 12, 111, 0.28);
+  background: rgba(123, 30, 122, 0.22);
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(122, 12, 111, 0.5);
+  background: rgba(123, 30, 122, 0.38);
 }

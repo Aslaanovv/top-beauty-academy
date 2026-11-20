@@ -1,4 +1,5 @@
 import { CheckCircle2, FileDown, Handshake, Sparkles } from 'lucide-react'
+import { EditorialHeading } from '../components/ui/EditorialHeading'
 import { PageHero } from '../components/ui/PageHero'
 import {
   ABOUT_CONTENT,
@@ -16,21 +17,21 @@ interface PartnersPageProps {
 
 export function PartnersPage({ locale, onOpenBooking }: PartnersPageProps) {
   return (
-    <div>
+    <div className="bg-white text-[#221229]">
       <PageHero
         locale={locale}
-        sectionCode={locale === 'ar' ? 'شركاؤنا ورعاتنا' : 'PARTNERS & SPONSORS'}
-        title={
-          locale === 'ar'
-            ? 'شركاؤنا ورعاتنا في مسيرة صناعة الجمال'
-            : 'Our Partners & Sponsors Supporting the Beauty Sector'
-        }
+        sectionCode={locale === 'ar' ? 'الرعاة والشركاء التجاريون' : 'OFFICIAL SPONSORS & B2B PARTNERS'}
+        splitHeadline={{
+          before: { ar: 'نعتز بشراكاتنا مع ', en: 'Proudly partnered with ' },
+          accent: { ar: 'العلامات الرائدة', en: 'leading beauty authorities' },
+          after: { ar: ' الداعمة لمسيرة قطاع الجمال', en: ' supporting our industry.' },
+        }}
         subtitle={
           locale === 'ar'
-            ? 'نعتز بشراكاتنا مع الجهات والعلامات الداعمة لمسيرة قطاع الجمال، ونقدم منظومة رعاية وتفعيل تجاري متكاملة للعلامات الطموحة.'
-            : 'We take pride in our partnerships with leading beauty organizations and brands, offering high-impact sponsorship and commercial activation opportunities.'
+            ? 'منظومة رعاية وتفعيل تجاري متكاملة للعلامات التجارية، وبرنامج دورات خاصة مفصل لكبار الصالونات والمشاغل.'
+            : 'Comprehensive event sponsorship, brand activation, and private on-site salon training partnerships.'
         }
-        breadcrumbLabel={locale === 'ar' ? 'شركاؤنا' : 'Partners'}
+        breadcrumbLabel={locale === 'ar' ? 'الرعاة والشركاء' : 'Sponsors'}
         actions={
           <button
             type="button"
@@ -43,59 +44,59 @@ export function PartnersPage({ locale, onOpenBooking }: PartnersPageProps) {
                     : 'Brand Partnership & Sponsorship Inquiry',
               })
             }
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#7A0C6F] to-[#E216CF] px-6 py-3 text-xs sm:text-sm font-bold text-white shadow-lg hover:brightness-110 cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#7B1E7A] px-6 py-3 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-[#631662] cursor-pointer"
           >
-            <Handshake className="h-4 w-4" />
-            <span>{locale === 'ar' ? 'انضم كشريك أو راعٍ رسمي' : 'Become a Partner or Sponsor'}</span>
+            <Handshake className="h-4 w-4 text-[#F6DDF8]" />
+            <span>{locale === 'ar' ? 'انضموا كشريك أو راعٍ رسمي' : 'Become an Official Sponsor'}</span>
           </button>
         }
       />
 
-      {/* OFFICIAL PARTNERS SHOWCASE */}
-      <section className="bg-[#100419] py-14 sm:py-20 border-b border-[#2D0E3D] text-white">
+      {/* OFFICIAL PARTNERS ON PURE LIGHT CARDS WITH HIGH-CONTRAST LOGOS */}
+      <section className="bg-white py-14 sm:py-18 border-b border-[#EFE8F3]">
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
             {OFFICIAL_PARTNERS.map((partner) => (
               <article
                 key={partner.id}
-                className="flex flex-col justify-between rounded-3xl border border-[#3C134D] bg-[#160622] p-5 sm:p-8 hover:border-[#E216CF]/70 transition-all"
+                className="flex flex-col justify-between rounded-3xl border border-[#EAE0EF] bg-[#FCF9FD] p-6 sm:p-8 hover:bg-white hover:border-[#C9A3D6] hover:shadow-md transition-all"
               >
                 <div>
-                  <div className="flex h-28 sm:h-32 items-center justify-center rounded-2xl border border-white/10 bg-[#0D0315] p-5 sm:p-6 mb-5 sm:mb-6">
+                  <div className="flex h-28 sm:h-32 items-center justify-center rounded-2xl border border-[#EFE6F4] bg-white p-5 mb-5">
                     <img
-                      src={partner.logo}
+                      src={partner.logoLight}
                       alt={partner.nameEn}
                       loading="lazy"
                       decoding="async"
-                      className="max-h-20 sm:max-h-24 max-w-[220px] sm:max-w-[240px] object-contain"
+                      className="max-h-20 max-w-[210px] object-contain"
                     />
                   </div>
 
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h2 className="text-lg sm:text-xl font-bold text-white">
+                    <h2 className="text-lg sm:text-xl font-bold text-[#221229]">
                       {locale === 'ar' ? partner.nameAr : partner.nameEn}
                     </h2>
-                    <span className="font-mono-num text-[11px] font-semibold text-[#C9A574]">
+                    <span className="font-mono-num text-[11px] font-semibold text-[#9A784C]">
                       {partner.nameEn}
                     </span>
                   </div>
 
-                  <div className="mt-1 text-xs font-semibold text-[#E3A3EF]">
+                  <div className="mt-1 text-xs font-bold text-[#7B1E7A]">
                     {partner.role[locale]}
                   </div>
 
-                  <p className="mt-3 text-xs sm:text-sm leading-relaxed text-[#D4C0DF]">
+                  <p className="mt-3 text-xs sm:text-sm leading-relaxed text-[#5A4A63]">
                     {partner.description[locale]}
                   </p>
                 </div>
 
-                <ul className="mt-5 space-y-2 border-t border-white/10 pt-4">
+                <ul className="mt-5 space-y-2 border-t border-[#EFE6F4] pt-4">
                   {partner.collaborationAreas.map((area, idx) => (
                     <li
                       key={idx}
-                      className="flex items-start gap-2 text-xs text-[#EADDF1]"
+                      className="flex items-start gap-2 text-xs text-[#4A3954]"
                     >
-                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#E216CF] mt-0.5" />
+                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#7B1E7A] mt-0.5" />
                       <span>{area[locale]}</span>
                     </li>
                   ))}
@@ -106,19 +107,21 @@ export function PartnersPage({ locale, onOpenBooking }: PartnersPageProps) {
         </div>
       </section>
 
-      {/* SPONSORSHIP & COMMERCIAL ACTIVATION PACKAGES */}
-      <section className="bg-[#FAF8FC] py-14 sm:py-20">
+      {/* SPONSORSHIP & PRIVATE SALON PACKAGES */}
+      <section className="bg-[#FAF7FC] py-14 sm:py-18">
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-            <div className="font-mono-num text-xs font-bold uppercase tracking-wider text-[#7A0C6F]">
-              {locale === 'ar' ? 'الرعاية والتفعيل التجاري' : 'COMMERCIAL ACTIVATION'}
+            <div className="text-xs font-bold text-[#8B2386] mb-2">
+              {locale === 'ar' ? 'فرص الرعاية والتدريب الخاص' : 'Sponsorship & B2B Opportunities'}
             </div>
-            <h2 className="mt-2 text-2xl sm:text-4xl font-bold text-[#120618]">
-              {locale === 'ar'
-                ? 'باقات الشراكة والرعاية للعلامات التجارية والصالونات'
-                : 'Sponsorship & B2B Partnership Opportunities'}
-            </h2>
-            <p className="mt-3 text-sm text-[#5E4B69]">
+            <EditorialHeading
+              locale={locale}
+              as="h2"
+              before={locale === 'ar' ? 'باقات الرعاية للعلامات التجارية و' : 'Brand activation & '}
+              accent={locale === 'ar' ? 'الدورات الخاصة للصالونات' : 'private salon training'}
+              className="text-2xl sm:text-4xl"
+            />
+            <p className="mt-3 text-sm text-[#5A4A63]">
               {ABOUT_CONTENT.visionText[locale]}
             </p>
           </div>
@@ -130,8 +133,8 @@ export function PartnersPage({ locale, onOpenBooking }: PartnersPageProps) {
                 className={cn(
                   'flex flex-col justify-between rounded-3xl border p-6 sm:p-8 transition-all',
                   tier.featured
-                    ? 'border-[#E216CF] bg-gradient-to-b from-[#170523] to-[#320A43] text-white shadow-2xl'
-                    : 'border-[#E5D7EC] bg-white text-[#120618] shadow-sm'
+                    ? 'border-[#C9A3D6] bg-gradient-to-b from-[#FCF8FD] to-white shadow-[0_16px_45px_rgba(123,30,122,0.08)]'
+                    : 'border-[#EAE0EF] bg-white shadow-2xs'
                 )}
               >
                 <div className="space-y-4">
@@ -139,40 +142,32 @@ export function PartnersPage({ locale, onOpenBooking }: PartnersPageProps) {
                     className={cn(
                       'inline-block rounded-full px-3.5 py-1 text-[11px] font-bold',
                       tier.featured
-                        ? 'bg-[#E216CF]/25 text-[#F7CEFF] border border-[#E216CF]/50'
-                        : 'bg-[#FAF0FD] text-[#7A0C6F]'
+                        ? 'bg-[#7B1E7A] text-white'
+                        : 'bg-[#FAF2FC] text-[#7B1E7A]'
                     )}
                   >
                     {tier.badge[locale]}
                   </span>
 
-                  <h3 className="text-lg sm:text-xl font-bold leading-snug">{tier.title[locale]}</h3>
+                  <h3 className="text-lg sm:text-xl font-bold text-[#221229] leading-snug">
+                    {tier.title[locale]}
+                  </h3>
 
-                  <p
-                    className={cn(
-                      'text-xs sm:text-sm leading-relaxed',
-                      tier.featured ? 'text-[#DECBE9]' : 'text-[#5E4B69]'
-                    )}
-                  >
+                  <p className="text-xs sm:text-sm leading-relaxed text-[#5A4A63]">
                     {tier.desc[locale]}
                   </p>
 
                   <ul className="space-y-2.5 pt-2">
                     {tier.perks.map((perk, idx) => (
-                      <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm">
-                        <CheckCircle2
-                          className={cn(
-                            'h-4 w-4 shrink-0 mt-0.5',
-                            tier.featured ? 'text-[#E216CF]' : 'text-[#7A0C6F]'
-                          )}
-                        />
+                      <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#3B2546]">
+                        <CheckCircle2 className="h-4 w-4 shrink-0 text-[#7B1E7A] mt-0.5" />
                         <span>{perk[locale]}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="mt-7 sm:mt-8 pt-4 border-t border-current/10">
+                <div className="mt-7 pt-4 border-t border-[#F0E7F4]">
                   <button
                     type="button"
                     onClick={() =>
@@ -184,13 +179,13 @@ export function PartnersPage({ locale, onOpenBooking }: PartnersPageProps) {
                     className={cn(
                       'w-full inline-flex items-center justify-center gap-2 rounded-xl py-3 text-xs sm:text-sm font-bold transition-all cursor-pointer',
                       tier.featured
-                        ? 'bg-gradient-to-r from-[#7A0C6F] via-[#B712A8] to-[#E216CF] text-white hover:brightness-110'
-                        : 'bg-[#120618] text-white hover:bg-[#7A0C6F]'
+                        ? 'bg-[#7B1E7A] text-white hover:bg-[#631662]'
+                        : 'border border-[#D7C4E1] bg-[#FCF9FD] text-[#3B2546] hover:border-[#7B1E7A] hover:bg-[#7B1E7A] hover:text-white'
                     )}
                   >
                     <Sparkles className="h-4 w-4" />
                     <span>
-                      {locale === 'ar' ? 'اطلب ملف الرعاية والتفاصيل' : 'Request Partnership Deck'}
+                      {locale === 'ar' ? 'اطلبوا ملف الشراكة والتفاصيل' : 'Request Partnership Deck'}
                     </span>
                   </button>
                 </div>
@@ -202,9 +197,9 @@ export function PartnersPage({ locale, onOpenBooking }: PartnersPageProps) {
             <a
               href={BRAND_CONTACT.companyProfilePdf}
               download="top-beauty-company-profile.pdf"
-              className="inline-flex items-center gap-2 rounded-xl border border-[#D8C5E2] bg-white px-5 sm:px-6 py-3.5 text-xs sm:text-sm font-bold text-[#120618] hover:border-[#7A0C6F] transition-colors"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#DFCEE8] bg-white px-5 sm:px-6 py-3.5 text-xs sm:text-sm font-bold text-[#3B2546] hover:border-[#7B1E7A] transition-colors"
             >
-              <FileDown className="h-4 w-4 shrink-0 text-[#7A0C6F]" />
+              <FileDown className="h-4 w-4 shrink-0 text-[#7B1E7A]" />
               <span>
                 {locale === 'ar'
                   ? 'تحميل الملف التعريفي الرسمي لتوب بيوتي (PDF)'

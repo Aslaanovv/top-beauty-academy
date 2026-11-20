@@ -25,3 +25,6 @@ desktop.ini
 
 # Graphify local output
 graphify-out/
+
+.vercel
+.env*

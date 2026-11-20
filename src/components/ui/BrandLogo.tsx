@@ -2,15 +2,17 @@ import { cn } from '../../lib/utils'
 
 interface BrandLogoProps {
   variant?: 'light' | 'dark'
-  size?: 'sm' | 'md' | 'lg'
+  size?: 'sm' | 'md' | 'lg' | 'xl'
   subtitle?: string
+  showText?: boolean
   className?: string
 }
 
 export function BrandLogo({
-  variant = 'light',
+  variant = 'dark',
   size = 'md',
   subtitle,
+  showText = false,
   className,
 }: BrandLogoProps) {
   const src =
@@ -20,36 +22,40 @@ export function BrandLogo({
 
   const sizeClass =
     size === 'sm'
-      ? 'h-9 w-9'
+      ? 'h-9 w-auto'
       : size === 'lg'
-        ? 'h-14 w-14'
-        : 'h-11 w-11 sm:h-12 sm:w-12'
+        ? 'h-14 sm:h-16 w-auto'
+        : size === 'xl'
+          ? 'h-20 sm:h-24 w-auto'
+          : 'h-11 sm:h-12 w-auto'
 
   return (
     <div className={cn('inline-flex items-center gap-3', className)}>
       <img
         src={src}
-        alt="Top Beauty"
+        alt="Top Beauty | توب بيوتي"
         className={cn(sizeClass, 'object-contain shrink-0 select-none')}
       />
-      {subtitle && (
-        <div className="hidden sm:block leading-tight">
+      {(subtitle || showText) && (
+        <div className="hidden sm:block leading-tight border-s border-current/15 ps-3">
           <div
             className={cn(
-              'text-sm font-bold tracking-[0.14em]',
-              variant === 'dark' ? 'text-[#FAF5FC]' : 'text-[#120815]'
+              'text-xs font-bold tracking-wider',
+              variant === 'dark' ? 'text-[#FAF5FC]' : 'text-[#120618]'
             )}
           >
-            TOP <span className="text-[#E216CF] font-semibold">BEAUTY</span>
+            توب بيوتي · TOP BEAUTY
           </div>
-          <div
-            className={cn(
-              'mt-0.5 text-[10px] tracking-[0.14em]',
-              variant === 'dark' ? 'text-[#D9B6E4]' : 'text-[#7A0C6F]/80'
-            )}
-          >
-            {subtitle}
-          </div>
+          {subtitle && (
+            <div
+              className={cn(
+                'mt-0.5 text-[10px] font-medium tracking-wide',
+                variant === 'dark' ? 'text-[#D6B8E2]' : 'text-[#7A0C6F]'
+              )}
+            >
+              {subtitle}
+            </div>
+          )}
         </div>
       )}
     </div>

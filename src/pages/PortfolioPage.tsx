@@ -32,40 +32,45 @@ export function PortfolioPage({ locale, onOpenBooking }: PortfolioPageProps) {
       />
 
       {/* SELECTED PROJECTS DETAILED CARDS */}
-      <section className="bg-[#FAF8FC] py-16">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 space-y-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <section className="bg-[#FAF8FC] py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8 space-y-8 sm:space-y-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
             {PORTFOLIO_PROJECTS.map((project) => (
               <article
                 key={project.id}
                 className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-[#2F0F3E] bg-[#12041C] text-white shadow-xl"
               >
                 <div>
-                  <div className="relative aspect-[16/11] overflow-hidden bg-[#1D072B]">
+                  <div
+                    onClick={() => setActiveProject(project)}
+                    className="relative aspect-[16/11] overflow-hidden bg-[#1D072B] cursor-pointer"
+                  >
                     <img
                       src={project.image}
                       alt={project.title[locale]}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div className="absolute top-4 inset-x-4 flex items-center justify-between">
-                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#D6B482] to-[#9E7A47] font-mono-num text-xs font-bold text-[#120618]">
+                    <div className="absolute top-3.5 inset-x-3.5 sm:top-4 sm:inset-x-4 flex items-center justify-between gap-2">
+                      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#D6B482] to-[#9E7A47] font-mono-num text-xs font-bold text-[#120618]">
                         {project.number}
                       </span>
-                      <span className="rounded-full bg-[#100419]/90 border border-white/15 px-3.5 py-1 text-[11px] font-semibold text-[#F3C8FF]">
+                      <span className="rounded-full bg-[#100419]/90 border border-white/15 px-3 py-1 text-[11px] font-semibold text-[#F3C8FF]">
                         {project.edition[locale]}
                       </span>
                     </div>
                   </div>
 
-                  <div className="p-7 space-y-4">
-                    <div className="flex items-center gap-2 text-xs font-medium text-[#C9A574]">
-                      <MapPin className="h-3.5 w-3.5" />
+                  <div className="p-5 sm:p-7 space-y-4">
+                    <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#C9A574]">
+                      <MapPin className="h-3.5 w-3.5 shrink-0" />
                       <span>{project.city[locale]}</span>
                       <span>•</span>
                       <span>{project.category[locale]}</span>
                     </div>
 
-                    <h2 className="text-xl sm:text-2xl font-bold text-white leading-snug">
+                    <h2 className="text-lg sm:text-2xl font-bold text-white leading-snug">
                       {project.title[locale]}
                     </h2>
 
@@ -73,13 +78,13 @@ export function PortfolioPage({ locale, onOpenBooking }: PortfolioPageProps) {
                       {project.summary[locale]}
                     </p>
 
-                    <div className="grid grid-cols-3 gap-2.5 pt-2">
+                    <div className="grid grid-cols-3 gap-2 sm:gap-2.5 pt-2">
                       {project.metrics.map((m, idx) => (
                         <div
                           key={idx}
-                          className="rounded-xl border border-white/10 bg-white/[0.04] p-3 text-center"
+                          className="rounded-xl border border-white/10 bg-white/[0.04] p-2.5 sm:p-3 text-center"
                         >
-                          <div className="font-mono-num text-sm font-bold text-[#E3A3EF]">
+                          <div className="font-mono-num text-xs sm:text-sm font-bold text-[#E3A3EF]">
                             {m.value}
                           </div>
                           <div className="mt-0.5 text-[10px] text-[#B8A2C4]">
@@ -91,14 +96,14 @@ export function PortfolioPage({ locale, onOpenBooking }: PortfolioPageProps) {
                   </div>
                 </div>
 
-                <div className="border-t border-white/10 bg-white/[0.03] px-7 py-4 flex flex-wrap items-center justify-between gap-3">
+                <div className="border-t border-white/10 bg-white/[0.03] px-5 sm:px-7 py-4 grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-between gap-2.5">
                   <button
                     type="button"
                     onClick={() => setActiveProject(project)}
-                    className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/[0.06] px-4 py-2.5 text-xs font-bold text-white hover:border-[#E216CF] hover:bg-white/12 transition-colors cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/20 bg-white/[0.06] px-3 sm:px-4 py-2.5 text-xs font-bold text-white hover:border-[#E216CF] hover:bg-white/12 transition-colors cursor-pointer"
                   >
                     <Eye className="h-3.5 w-3.5 text-[#E3A3EF]" />
-                    <span>{locale === 'ar' ? 'تفاصيل ومخرجات الفعالية' : 'View Case Study'}</span>
+                    <span>{locale === 'ar' ? 'تفاصيل الفعالية' : 'Case Study'}</span>
                   </button>
 
                   <button
@@ -112,10 +117,10 @@ export function PortfolioPage({ locale, onOpenBooking }: PortfolioPageProps) {
                             : `Pre-register for Next Edition: ${project.title.en}`,
                       })
                     }
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#7A0C6F] to-[#E216CF] px-4 py-2.5 text-xs font-bold text-white hover:brightness-110 transition-all cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#7A0C6F] to-[#E216CF] px-3 sm:px-4 py-2.5 text-xs font-bold text-white hover:brightness-110 transition-all cursor-pointer"
                   >
                     <Sparkles className="h-3.5 w-3.5" />
-                    <span>{locale === 'ar' ? 'سجّل في النسخة القادمة' : 'Join Next Edition'}</span>
+                    <span>{locale === 'ar' ? 'النسخة القادمة' : 'Next Edition'}</span>
                   </button>
                 </div>
               </article>
@@ -123,7 +128,7 @@ export function PortfolioPage({ locale, onOpenBooking }: PortfolioPageProps) {
           </div>
 
           {/* Commercial Sponsorship & Event Production CTA */}
-          <div className="rounded-3xl border border-[#E5D7EC] bg-white p-8 sm:p-12 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-sm">
+          <div className="rounded-3xl border border-[#E5D7EC] bg-white p-6 sm:p-12 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-sm">
             <div className="space-y-2 text-center lg:text-start max-w-2xl">
               <div className="inline-flex items-center gap-2 text-xs font-bold text-[#7A0C6F]">
                 <Handshake className="h-4 w-4 text-[#E216CF]" />
@@ -133,7 +138,7 @@ export function PortfolioPage({ locale, onOpenBooking }: PortfolioPageProps) {
                     : 'Top Events · Beauty Conferences & Sponsorships'}
                 </span>
               </div>
-              <h3 className="text-2xl sm:text-3xl font-bold text-[#120618]">
+              <h3 className="text-xl sm:text-3xl font-bold text-[#120618]">
                 {locale === 'ar'
                   ? 'هل تود رعاية فعالياتنا القادمة أو إطلاق ورشة خاصة بعلامتك التجارية؟'
                   : 'Want to Sponsor Our Upcoming Events or Co-Host a Brand Masterclass?'}
@@ -155,7 +160,7 @@ export function PortfolioPage({ locale, onOpenBooking }: PortfolioPageProps) {
                       : 'Upcoming Events Sponsorship Request',
                 })
               }
-              className="shrink-0 rounded-xl bg-[#120618] px-7 py-3.5 text-xs sm:text-sm font-bold text-white hover:bg-[#7A0C6F] transition-colors cursor-pointer"
+              className="w-full sm:w-auto shrink-0 rounded-xl bg-[#120618] px-7 py-3.5 text-xs sm:text-sm font-bold text-white hover:bg-[#7A0C6F] transition-colors cursor-pointer"
             >
               {locale === 'ar' ? 'تواصل مع إدارة الرعايات' : 'Contact Sponsorship Team'}
             </button>
@@ -163,7 +168,7 @@ export function PortfolioPage({ locale, onOpenBooking }: PortfolioPageProps) {
         </div>
       </section>
 
-      {/* PROJECT CASE STUDY MODAL — WITH UNMISTAKABLE STICKY X BUTTON */}
+      {/* PROJECT CASE STUDY MODAL */}
       <AcademyModalShell
         open={Boolean(activeProject)}
         onOpenChange={(open) => {

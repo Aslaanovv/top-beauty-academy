@@ -1,4 +1,12 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useState,
+} from 'react'
 import type { PagePath } from '../types'
 
 const VALID_PATHS: PagePath[] = [
@@ -22,6 +30,16 @@ function normalizePath(rawPathname: string): PagePath {
   return '/'
 }
 
+export function forceScrollToTop() {
+  try {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior })
+  } catch {
+    window.scrollTo(0, 0)
+  }
+  document.documentElement.scrollTop = 0
+  document.body.scrollTop = 0
+}
+
 interface RouterContextValue {
   path: PagePath
   searchParams: URLSearchParams
@@ -38,17 +56,36 @@ export function RouterProvider({ children }: { children: React.ReactNode }) {
   const [locationState, setLocationState] = useState<{
     path: PagePath
     search: string
+    navTick: number
   }>(() => ({
     path: normalizePath(window.location.pathname),
     search: window.location.search,
+    navTick: 0,
   }))
+
+  // Disable browser scroll-anchoring restoration on SPA transitions
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual'
+    }
+  }, [])
+
+  // Synchronously snap to top AFTER the new page DOM commits (prevents landing at the footer!)
+  useLayoutEffect(() => {
+    forceScrollToTop()
+    const rafId = window.requestAnimationFrame(() => {
+      forceScrollToTop()
+    })
+    return () => window.cancelAnimationFrame(rafId)
+  }, [locationState.path, locationState.search, locationState.navTick])
 
   useEffect(() => {
     const onPopState = () => {
-      setLocationState({
+      setLocationState((prev) => ({
         path: normalizePath(window.location.pathname),
         search: window.location.search,
-      })
+        navTick: prev.navTick + 1,
+      }))
     }
     window.addEventListener('popstate', onPopState)
     return () => window.removeEventListener('popstate', onPopState)
@@ -62,9 +99,12 @@ export function RouterProvider({ children }: { children: React.ReactNode }) {
     const fullUrl = `${to}${search}`
     if (window.location.pathname + window.location.search !== fullUrl) {
       window.history.pushState({}, '', fullUrl)
-      setLocationState({ path: to, search })
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    setLocationState((prev) => ({
+      path: to,
+      search,
+      navTick: prev.navTick + 1,
+    }))
   }, [])
 
   const value = useMemo<RouterContextValue>(
@@ -73,7 +113,7 @@ export function RouterProvider({ children }: { children: React.ReactNode }) {
       searchParams: new URLSearchParams(locationState.search),
       navigate,
     }),
-    [locationState, navigate]
+    [locationState.path, locationState.search, navigate]
   )
 
   return <RouterContext.Provider value={value}>{children}</RouterContext.Provider>

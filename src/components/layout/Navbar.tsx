@@ -34,15 +34,13 @@ export function Navbar({ locale, onToggleLocale, onOpenBooking }: NavbarProps) {
     setMobileMenuOpen(false)
   }, [path])
 
-  // Prevent background page scroll while mobile drawer is open
+  // Safely lock background scroll ONLY while mobile drawer is open (without clobbering Radix Dialog lock)
   useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = 'hidden'
-    } else {
-      document.body.style.overflow = ''
-    }
+    if (!mobileMenuOpen) return
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
     return () => {
-      document.body.style.overflow = ''
+      document.body.style.overflow = prevOverflow
     }
   }, [mobileMenuOpen])
 
@@ -52,30 +50,33 @@ export function Navbar({ locale, onToggleLocale, onOpenBooking }: NavbarProps) {
     <>
       {/* OFFICIAL TOP CONTACT & TVTC ACCREDITATION BAR */}
       <div className="border-b border-white/10 bg-[#08020D] text-[#DBC9E4] text-[11px]">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 sm:px-8 py-2">
-          <div className="flex items-center gap-2">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 sm:px-8 py-1.5 sm:py-2">
+          <div className="flex items-center gap-1.5 min-w-0">
             <Award className="h-3.5 w-3.5 shrink-0 text-[#C9A574]" />
-            <span className="font-medium text-[#F2E7F7]">
+            <span className="font-medium text-[#F2E7F7] truncate sm:hidden">
+              {locale === 'ar' ? 'معتمدة رسمياً · TVTC' : 'TVTC Accredited'}
+            </span>
+            <span className="hidden sm:inline font-medium text-[#F2E7F7]">
               {locale === 'ar'
                 ? 'أكاديمية ومنصة تدريبية معتمدة من المؤسسة العامة للتدريب التقني والمهني (TVTC)'
                 : 'Accredited by the Technical & Vocational Training Corporation (TVTC)'}
             </span>
           </div>
 
-          <div className="hidden md:flex items-center gap-5 font-mono-num text-[11px] text-[#C8B2D4]">
+          <div className="flex items-center gap-3 sm:gap-5 font-mono-num text-[11px] text-[#C8B2D4] shrink-0">
             <a
               href={`tel:${BRAND_CONTACT.phoneRaw}`}
               dir="ltr"
-              className="inline-flex items-center gap-1.5 hover:text-[#E216CF] transition-colors"
+              className="inline-flex items-center gap-1 hover:text-[#E216CF] transition-colors"
             >
               <Phone className="h-3 w-3 text-[#E216CF]" />
               <span>{BRAND_CONTACT.phoneDisplay}</span>
             </a>
-            <span className="opacity-30">|</span>
+            <span className="hidden md:inline opacity-30">|</span>
             <a
               href={`mailto:${BRAND_CONTACT.email}`}
               dir="ltr"
-              className="inline-flex items-center gap-1.5 hover:text-[#E216CF] transition-colors"
+              className="hidden md:inline-flex items-center gap-1.5 hover:text-[#E216CF] transition-colors"
             >
               <Mail className="h-3 w-3 text-[#C9A574]" />
               <span>{BRAND_CONTACT.email}</span>
@@ -84,13 +85,13 @@ export function Navbar({ locale, onToggleLocale, onOpenBooking }: NavbarProps) {
         </div>
       </div>
 
-      {/* STICKY MAIN NAVIGATION BAR — DEEP OBSIDIAN-PLUM SHOWCASING THE NEW TOP BEAUTY LOGO */}
+      {/* STICKY MAIN NAVIGATION BAR */}
       <header className="sticky top-0 z-50 border-b border-white/12 bg-[#0E0416]/95 backdrop-blur-xl shadow-[0_8px_32px_rgba(8,2,13,0.32)]">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 sm:px-8 py-3">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 sm:gap-3 px-3.5 sm:px-8 py-2.5 sm:py-3">
           {/* Brand Logo */}
           <AppLink
             to="/"
-            className="flex items-center gap-3 focus:outline-none group"
+            className="flex items-center gap-2.5 focus:outline-none shrink-0"
             aria-label="Top Beauty Home"
           >
             <BrandLogo
@@ -104,7 +105,7 @@ export function Navbar({ locale, onToggleLocale, onOpenBooking }: NavbarProps) {
             />
           </AppLink>
 
-          {/* Desktop Navigation — Every Item Navigates to Its Own Dedicated Page */}
+          {/* Desktop Navigation */}
           <nav
             aria-label={locale === 'ar' ? 'القائمة الرئيسية' : 'Main Navigation'}
             className="hidden xl:flex items-center gap-1 rounded-2xl border border-white/10 bg-white/[0.04] p-1"
@@ -128,12 +129,12 @@ export function Navbar({ locale, onToggleLocale, onOpenBooking }: NavbarProps) {
             })}
           </nav>
 
-          {/* Right / End Action Buttons + Mobile Hamburger Button */}
-          <div className="flex items-center gap-2 sm:gap-2.5">
+          {/* Action Buttons + Mobile Hamburger Button */}
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <button
               type="button"
               onClick={onToggleLocale}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.06] px-3 py-2.5 text-xs font-bold text-[#F5ECF9] hover:border-[#E216CF] hover:bg-white/12 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-xl border border-white/15 bg-white/[0.06] px-2.5 sm:px-3 py-2 sm:py-2.5 text-[11px] sm:text-xs font-bold text-[#F5ECF9] hover:border-[#E216CF] hover:bg-white/12 transition-colors cursor-pointer"
               aria-label={locale === 'ar' ? 'Switch to English' : 'التحويل للعربية'}
             >
               <Globe className="h-3.5 w-3.5 text-[#E3A3EF]" />
@@ -151,10 +152,10 @@ export function Navbar({ locale, onToggleLocale, onOpenBooking }: NavbarProps) {
                       : 'Enroll in an Accredited Top Beauty Course',
                 })
               }
-              className="hidden sm:inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#7A0C6F] via-[#B411A5] to-[#E216CF] px-4 py-2.5 text-xs font-bold text-white shadow-[0_4px_20px_rgba(226,22,207,0.35)] hover:brightness-110 transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#7A0C6F] via-[#B411A5] to-[#E216CF] px-3 sm:px-4 py-2 sm:py-2.5 text-[11px] sm:text-xs font-bold text-white shadow-[0_4px_20px_rgba(226,22,207,0.35)] hover:brightness-110 transition-all cursor-pointer"
             >
-              <Sparkles className="h-3.5 w-3.5 text-[#FBE8FF]" />
-              <span>{locale === 'ar' ? 'سجّل الآن' : 'Enroll Now'}</span>
+              <Sparkles className="h-3.5 w-3.5 text-[#FBE8FF] hidden xs:inline sm:inline" />
+              <span>{locale === 'ar' ? 'سجّل الآن' : 'Enroll'}</span>
             </button>
 
             {/* Mobile & Tablet Menu Button — Visible Below xl */}
@@ -163,10 +164,10 @@ export function Navbar({ locale, onToggleLocale, onOpenBooking }: NavbarProps) {
               onClick={() => setMobileMenuOpen(true)}
               aria-expanded={mobileMenuOpen}
               aria-label={locale === 'ar' ? 'فتح القائمة الرئيسية' : 'Open main menu'}
-              className="xl:hidden inline-flex items-center gap-2 rounded-xl border border-[#E216CF]/45 bg-white/[0.09] px-3.5 py-2.5 text-xs font-bold text-white hover:bg-[#7A0C6F] transition-colors cursor-pointer"
+              className="xl:hidden inline-flex items-center gap-1.5 rounded-xl border border-[#E216CF]/45 bg-white/[0.09] px-2.5 sm:px-3.5 py-2 sm:py-2.5 text-[11px] sm:text-xs font-bold text-white hover:bg-[#7A0C6F] transition-colors cursor-pointer"
             >
               <Menu className="h-5 w-5 text-[#E3A3EF]" />
-              <span>{locale === 'ar' ? 'القائمة' : 'Menu'}</span>
+              <span className="hidden sm:inline">{locale === 'ar' ? 'القائمة' : 'Menu'}</span>
             </button>
           </div>
         </div>
@@ -185,7 +186,7 @@ export function Navbar({ locale, onToggleLocale, onOpenBooking }: NavbarProps) {
               className="fixed inset-0 bg-[#06010A]/80 backdrop-blur-md"
             />
 
-            {/* Slide-Over Panel */}
+            {/* Slide-Over Panel bounded to 100dvh so Safari toolbar never clips bottom actions */}
             <motion.aside
               dir={locale === 'ar' ? 'rtl' : 'ltr'}
               initial={{ x: locale === 'ar' ? '100%' : '-100%' }}
@@ -193,12 +194,12 @@ export function Navbar({ locale, onToggleLocale, onOpenBooking }: NavbarProps) {
               exit={{ x: locale === 'ar' ? '100%' : '-100%' }}
               transition={{ type: 'spring', damping: 28, stiffness: 280 }}
               className={cn(
-                'fixed top-0 bottom-0 flex w-[88vw] max-w-sm flex-col bg-[#0E0416] text-white shadow-2xl border-white/12',
+                'fixed top-0 flex h-[100dvh] w-[88vw] max-w-sm flex-col bg-[#0E0416] text-white shadow-2xl border-white/12',
                 locale === 'ar' ? 'right-0 border-l' : 'left-0 border-r'
               )}
             >
               {/* Mobile Drawer Sticky Header with New Logo & Clear X Button */}
-              <div className="flex shrink-0 items-center justify-between gap-3 border-b border-white/12 bg-[#140620] px-5 py-4">
+              <div className="flex shrink-0 items-center justify-between gap-3 border-b border-white/12 bg-[#140620] px-4 py-3.5">
                 <BrandLogo
                   variant="dark"
                   size="sm"
@@ -208,14 +209,15 @@ export function Navbar({ locale, onToggleLocale, onOpenBooking }: NavbarProps) {
                   type="button"
                   onClick={() => setMobileMenuOpen(false)}
                   aria-label={locale === 'ar' ? 'إغلاق القائمة' : 'Close menu'}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-white/25 bg-white/10 text-white hover:border-[#E216CF] hover:bg-[#E216CF] transition-all cursor-pointer"
+                  className="inline-flex h-10 items-center justify-center gap-1 rounded-full border-2 border-white/25 bg-white/10 px-3 text-white hover:border-[#E216CF] hover:bg-[#E216CF] transition-all cursor-pointer"
                 >
-                  <X className="h-5 w-5 stroke-[2.5]" />
+                  <X className="h-4 w-4 stroke-[2.5]" />
+                  <span className="text-xs font-bold">{locale === 'ar' ? 'إغلاق' : 'Close'}</span>
                 </button>
               </div>
 
               {/* Scrollable Navigation Links */}
-              <div className="flex-1 overflow-y-auto px-4 py-4 space-y-1.5">
+              <div className="flex-1 overflow-y-auto overscroll-contain px-4 py-3.5 space-y-1.5">
                 {NAV_ITEMS.map((item) => {
                   const isActive = path === item.path
                   return (
@@ -230,11 +232,11 @@ export function Navbar({ locale, onToggleLocale, onOpenBooking }: NavbarProps) {
                           : 'border-white/8 bg-white/[0.03] text-[#E6D8EE] hover:border-white/20 hover:bg-white/[0.07]'
                       )}
                     >
-                      <div>
+                      <div className="min-w-0">
                         <div className="text-sm font-bold">{item.label[locale]}</div>
                         <div
                           className={cn(
-                            'mt-0.5 text-[11px]',
+                            'mt-0.5 text-[11px] truncate',
                             isActive ? 'text-[#F9E3FF]' : 'text-[#A893B5]'
                           )}
                         >
@@ -253,18 +255,20 @@ export function Navbar({ locale, onToggleLocale, onOpenBooking }: NavbarProps) {
               </div>
 
               {/* Mobile Drawer Quick Actions Footer */}
-              <div className="shrink-0 border-t border-white/12 bg-[#140620] p-4 space-y-2.5">
+              <div className="shrink-0 border-t border-white/12 bg-[#140620] p-4 pb-[max(1rem,env(safe-area-inset-bottom))] space-y-2.5">
                 <button
                   type="button"
                   onClick={() => {
                     setMobileMenuOpen(false)
-                    onOpenBooking({
-                      type: 'course',
-                      service:
-                        locale === 'ar'
-                          ? 'التسجيل في إحدى دورات توب بيوتي المعتمدة'
-                          : 'Enroll in an Accredited Top Beauty Course',
-                    })
+                    window.setTimeout(() => {
+                      onOpenBooking({
+                        type: 'course',
+                        service:
+                          locale === 'ar'
+                            ? 'التسجيل في إحدى دورات توب بيوتي المعتمدة'
+                            : 'Enroll in an Accredited Top Beauty Course',
+                      })
+                    }, 60)
                   }}
                   className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#7A0C6F] via-[#B411A5] to-[#E216CF] py-3 text-sm font-bold text-white shadow-lg cursor-pointer"
                 >
@@ -290,10 +294,6 @@ export function Navbar({ locale, onToggleLocale, onOpenBooking }: NavbarProps) {
                     <FileDown className="h-3.5 w-3.5 text-[#C9A574]" />
                     <span>{locale === 'ar' ? 'الملف التعريفي' : 'Profile PDF'}</span>
                   </a>
-                </div>
-
-                <div dir="ltr" className="pt-1 text-center font-mono-num text-[11px] text-[#B9A3C5]">
-                  {BRAND_CONTACT.phoneDisplay} · {BRAND_CONTACT.email}
                 </div>
               </div>
             </motion.aside>

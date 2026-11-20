@@ -56,8 +56,7 @@ export function RegistrationModal({
       setSubmitted(false)
       setInquiryType(prefill?.type || 'course')
       setSelectedProgram(
-        prefill?.service ||
-          ACADEMY_COURSES[0].title[locale]
+        prefill?.service || ACADEMY_COURSES[0].title[locale]
       )
     }
   }, [open, prefill, locale])
@@ -91,6 +90,10 @@ export function RegistrationModal({
           }\nProgram/Details: ${selectedProgram}`
     return `${BRAND_CONTACT.whatsappUrl}?text=${encodeURIComponent(msg)}`
   })()
+
+  // text-base sm:text-sm prevents iOS Safari auto-zoom on input focus!
+  const inputBaseClass =
+    'w-full rounded-xl border border-[#DFD1E6] bg-[#FAF8FC] py-3 text-base sm:text-sm text-[#120618] placeholder:text-[#9888A1] outline-none focus:border-[#7A0C6F] focus:bg-white transition-colors'
 
   return (
     <AcademyModalShell
@@ -128,7 +131,7 @@ export function RegistrationModal({
       }
     >
       {!submitted ? (
-        <form onSubmit={handleSubmit} className="space-y-5">
+        <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
           {/* Inquiry Type Selector */}
           <div>
             <label className="mb-2 block text-xs font-bold text-[#4A3954]">
@@ -144,7 +147,7 @@ export function RegistrationModal({
                     type="button"
                     onClick={() => setInquiryType(item.id)}
                     className={cn(
-                      'flex flex-col items-center justify-center gap-1.5 rounded-2xl border p-3 text-center text-xs font-semibold transition-all cursor-pointer',
+                      'flex flex-col items-center justify-center gap-1.5 rounded-2xl border p-2.5 sm:p-3 text-center text-[11px] sm:text-xs font-semibold transition-all cursor-pointer',
                       active
                         ? 'border-[#7A0C6F] bg-gradient-to-br from-[#190724] to-[#7A0C6F] text-white shadow-md'
                         : 'border-[#E6DAE9] bg-[#FAF8FC] text-[#4E3D58] hover:border-[#E216CF]/60 hover:bg-white'
@@ -167,7 +170,7 @@ export function RegistrationModal({
               <select
                 value={selectedProgram}
                 onChange={(e) => setSelectedProgram(e.target.value)}
-                className="w-full rounded-xl border border-[#DFD1E6] bg-[#FAF8FC] px-4 py-3 text-sm font-medium text-[#120618] outline-none focus:border-[#7A0C6F] focus:bg-white"
+                className={cn(inputBaseClass, 'px-4 font-medium')}
               >
                 {prefill?.service &&
                   !ACADEMY_COURSES.some((c) => c.title[locale] === prefill.service) && (
@@ -216,7 +219,7 @@ export function RegistrationModal({
                     ? 'مثال: دار التجميل / علامة مستحضرات العناية'
                     : 'e.g. Beauty Brand or Salon Group'
                 }
-                className="w-full rounded-xl border border-[#DFD1E6] bg-[#FAF8FC] px-4 py-3 text-sm text-[#120618] placeholder:text-[#9888A1] outline-none focus:border-[#7A0C6F] focus:bg-white"
+                className={cn(inputBaseClass, 'px-4')}
               />
             </div>
           )}
@@ -241,7 +244,7 @@ export function RegistrationModal({
                   onChange={(e) => setName(e.target.value)}
                   placeholder={locale === 'ar' ? 'أدخل اسمك الكامل' : 'Your full name'}
                   className={cn(
-                    'w-full rounded-xl border border-[#DFD1E6] bg-[#FAF8FC] py-3 text-sm text-[#120618] placeholder:text-[#9888A1] outline-none focus:border-[#7A0C6F] focus:bg-white',
+                    inputBaseClass,
                     locale === 'ar' ? 'pr-10 pl-3.5' : 'pl-10 pr-3.5'
                   )}
                 />
@@ -267,7 +270,8 @@ export function RegistrationModal({
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+966 5X XXX XXXX"
                   className={cn(
-                    'w-full rounded-xl border border-[#DFD1E6] bg-[#FAF8FC] py-3 text-sm font-mono-num text-[#120618] placeholder:text-[#9888A1] outline-none focus:border-[#7A0C6F] focus:bg-white',
+                    inputBaseClass,
+                    'font-mono-num',
                     locale === 'ar' ? 'pr-10 pl-3.5 text-right' : 'pl-10 pr-3.5'
                   )}
                 />
@@ -292,7 +296,7 @@ export function RegistrationModal({
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@example.com"
                   className={cn(
-                    'w-full rounded-xl border border-[#DFD1E6] bg-[#FAF8FC] py-3 text-sm text-[#120618] placeholder:text-[#9888A1] outline-none focus:border-[#7A0C6F] focus:bg-white',
+                    inputBaseClass,
                     locale === 'ar' ? 'pr-10 pl-3.5 text-right' : 'pl-10 pr-3.5'
                   )}
                 />
@@ -308,7 +312,7 @@ export function RegistrationModal({
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
                 placeholder={locale === 'ar' ? 'الرياض / جدة / دبي ...' : 'Riyadh / Jeddah / Dubai...'}
-                className="w-full rounded-xl border border-[#DFD1E6] bg-[#FAF8FC] px-4 py-3 text-sm text-[#120618] placeholder:text-[#9888A1] outline-none focus:border-[#7A0C6F] focus:bg-white"
+                className={cn(inputBaseClass, 'px-4')}
               />
             </div>
           </div>
@@ -326,12 +330,12 @@ export function RegistrationModal({
                   ? 'اكتب أي استفسار حول المواعيد، الشهادات المعتمدة، أو تفاصيل الرعاية...'
                   : 'Share any questions regarding schedule, certification, or sponsorship...'
               }
-              className="w-full rounded-xl border border-[#DFD1E6] bg-[#FAF8FC] px-4 py-2.5 text-sm text-[#120618] placeholder:text-[#9888A1] outline-none focus:border-[#7A0C6F] focus:bg-white resize-none"
+              className={cn(inputBaseClass, 'px-4 py-2.5 resize-none')}
             />
           </div>
 
           {/* Footer Actions */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 border-t border-[#EEE4F3] pt-4">
+          <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-2.5 border-t border-[#EEE4F3] pt-4">
             <a
               href={whatsappDirectHref}
               target="_blank"

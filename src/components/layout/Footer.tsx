@@ -1,4 +1,6 @@
+import { useEffect, useState } from 'react'
 import {
+  ArrowUp,
   Award,
   FileDown,
   Mail,
@@ -18,12 +20,22 @@ interface FooterProps {
 }
 
 export function Footer({ locale, onOpenBooking }: FooterProps) {
+  const [showBackTop, setShowBackTop] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => {
+      setShowBackTop(window.scrollY > 450)
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
   return (
     <footer className="relative bg-[#0B0312] text-[#DBCBE4] border-t border-[#2B1038]">
       {/* Subtle Top Magenta/Gold Accent Line */}
       <div className="h-1 w-full bg-gradient-to-r from-[#7A0C6F] via-[#E216CF] to-[#C9A574]" />
 
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 pt-16 pb-12">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 pt-14 sm:pt-16 pb-24 sm:pb-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 border-b border-white/10 pb-12">
           {/* Column 1: Brand Identity */}
           <div className="lg:col-span-4 space-y-4">
@@ -59,7 +71,7 @@ export function Footer({ locale, onOpenBooking }: FooterProps) {
                 <AppLink
                   key={item.path}
                   to={item.path}
-                  className="text-[#B59FC2] hover:text-[#E216CF] transition-colors"
+                  className="text-[#B59FC2] hover:text-[#E216CF] transition-colors py-0.5"
                 >
                   {item.label[locale]}
                 </AppLink>
@@ -78,7 +90,7 @@ export function Footer({ locale, onOpenBooking }: FooterProps) {
                   <AppLink
                     to="/courses"
                     query={{ track: pillar.id }}
-                    className="text-[#B59FC2] hover:text-[#E216CF] transition-colors"
+                    className="text-[#B59FC2] hover:text-[#E216CF] transition-colors inline-block py-0.5"
                   >
                     {pillar.title[locale]}
                   </AppLink>
@@ -122,7 +134,7 @@ export function Footer({ locale, onOpenBooking }: FooterProps) {
                   <div className="text-[10px] text-[#9E88AB]">
                     {locale === 'ar' ? 'البريد الإلكتروني' : 'Email'}
                   </div>
-                  <div dir="ltr" className="font-mono-num font-semibold">
+                  <div dir="ltr" className="font-mono-num font-semibold break-all">
                     {BRAND_CONTACT.email}
                   </div>
                 </div>
@@ -163,16 +175,14 @@ export function Footer({ locale, onOpenBooking }: FooterProps) {
         </div>
 
         {/* Bottom Copyright & Accreditation Bar */}
-        <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#957FA3]">
-          <div className="flex items-center gap-2">
-            <span>
-              {locale === 'ar'
-                ? '© ٢٠٢٦ توب بيوتي | توب إيفنت · جميع الحقوق محفوظة · شكراً لثقتكم'
-                : '© 2026 Top Beauty | Top Events · All Rights Reserved'}
-            </span>
+        <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-start text-[11px] text-[#957FA3]">
+          <div>
+            {locale === 'ar'
+              ? '© ٢٠٢٦ توب بيوتي | توب إيفنت · جميع الحقوق محفوظة · شكراً لثقتكم'
+              : '© 2026 Top Beauty | Top Events · All Rights Reserved'}
           </div>
           <div className="inline-flex items-center gap-1.5 text-[#C9A574]">
-            <Award className="h-3.5 w-3.5" />
+            <Award className="h-3.5 w-3.5 shrink-0" />
             <span>
               {locale === 'ar'
                 ? 'معتمدة من المؤسسة العامة للتدريب التقني والمهني'
@@ -182,13 +192,25 @@ export function Footer({ locale, onOpenBooking }: FooterProps) {
         </div>
       </div>
 
+      {/* Floating Scroll-to-Top Button (Opposite side of WhatsApp) */}
+      {showBackTop && (
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          aria-label={locale === 'ar' ? 'العودة لأعلى الصفحة' : 'Back to top'}
+          className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] start-4 sm:start-5 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E216CF]/40 bg-[#14051F]/90 text-white shadow-lg backdrop-blur-md hover:bg-[#7A0C6F] transition-all cursor-pointer"
+        >
+          <ArrowUp className="h-4 w-4 text-[#E3A3EF]" />
+        </button>
+      )}
+
       {/* Floating Official WhatsApp Button */}
       <a
         href={BRAND_CONTACT.whatsappUrl}
         target="_blank"
         rel="noreferrer"
         aria-label={locale === 'ar' ? 'تواصل عبر واتساب' : 'Chat on WhatsApp'}
-        className="fixed bottom-5 end-5 z-40 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-3 text-xs font-bold text-white shadow-[0_10px_28px_rgba(37,211,102,0.4)] hover:scale-105 transition-transform"
+        className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] end-4 sm:end-5 z-40 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-3 text-xs font-bold text-white shadow-[0_10px_28px_rgba(37,211,102,0.4)] hover:scale-105 transition-transform"
       >
         <MessageCircle className="h-4 w-4 fill-current" />
         <span className="hidden sm:inline">

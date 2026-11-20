@@ -34,6 +34,8 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
     const qTrack = searchParams.get('track')
     if (qTrack && ['makeup', 'hair', 'skincare', 'non-surgical'].includes(qTrack)) {
       setActiveTrack(qTrack as CourseTrackId)
+    } else {
+      setActiveTrack('all')
     }
   }, [searchParams])
 
@@ -61,9 +63,9 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
       />
 
       {/* 4 OFFICIAL SERVICE PILLARS OVERVIEW */}
-      <section className="bg-white py-14 border-b border-[#EAE0F0]">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <section className="bg-white py-10 sm:py-14 border-b border-[#EAE0F0]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
             {SERVICE_PILLARS.map((pillar) => {
               const isSelected = activeTrack === pillar.id
               return (
@@ -74,7 +76,7 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
                     setActiveTrack((prev) => (prev === pillar.id ? 'all' : pillar.id))
                   }
                   className={cn(
-                    'text-start rounded-2xl border p-5 transition-all cursor-pointer',
+                    'text-start rounded-2xl border p-4 sm:p-5 transition-all cursor-pointer',
                     isSelected
                       ? 'border-[#E216CF] bg-gradient-to-br from-[#190724] to-[#4A0D4E] text-white shadow-lg'
                       : 'border-[#E6DAE9] bg-[#FAF8FC] text-[#120618] hover:border-[#7A0C6F]/50 hover:bg-white'
@@ -99,7 +101,7 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
                           : 'Filter'}
                     </span>
                   </div>
-                  <h2 className="mt-3.5 text-base font-bold">{pillar.title[locale]}</h2>
+                  <h2 className="mt-3 text-base font-bold">{pillar.title[locale]}</h2>
                   <p
                     className={cn(
                       'mt-1 text-xs leading-relaxed',
@@ -116,16 +118,16 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
       </section>
 
       {/* FILTERABLE COURSES CATALOG */}
-      <section className="bg-[#FAF8FC] py-16">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          {/* Filter Pills */}
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
-            <div className="flex flex-wrap items-center gap-2">
+      <section className="bg-[#FAF8FC] py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+          {/* Swipeable Filter Pills on Mobile */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-8 sm:mb-10">
+            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1 sm:flex-wrap">
               <button
                 type="button"
                 onClick={() => setActiveTrack('all')}
                 className={cn(
-                  'rounded-full px-4 py-2 text-xs font-bold transition-all cursor-pointer',
+                  'shrink-0 rounded-full px-4 py-2 text-xs font-bold transition-all cursor-pointer',
                   activeTrack === 'all'
                     ? 'bg-[#120618] text-white shadow-sm'
                     : 'bg-white border border-[#E2D4EA] text-[#4E3D58] hover:border-[#7A0C6F]'
@@ -139,7 +141,7 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
                   type="button"
                   onClick={() => setActiveTrack(p.id)}
                   className={cn(
-                    'rounded-full px-4 py-2 text-xs font-bold transition-all cursor-pointer',
+                    'shrink-0 rounded-full px-4 py-2 text-xs font-bold transition-all cursor-pointer',
                     activeTrack === p.id
                       ? 'bg-[#7A0C6F] text-white shadow-sm'
                       : 'bg-white border border-[#E2D4EA] text-[#4E3D58] hover:border-[#7A0C6F]'
@@ -158,7 +160,7 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
           </div>
 
           {/* Courses Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             {filteredCourses.map((course) => (
               <article
                 key={course.id}
@@ -169,6 +171,8 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
                     <img
                       src={course.image}
                       alt={course.title[locale]}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover"
                     />
                     <div className="absolute top-3.5 inset-x-3.5 flex items-center justify-between gap-2">
@@ -182,8 +186,8 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
                     </div>
                   </div>
 
-                  <div className="p-6 space-y-3.5">
-                    <div className="flex flex-wrap items-center gap-3 text-[11px] font-semibold text-[#7A0C6F]">
+                  <div className="p-5 sm:p-6 space-y-3">
+                    <div className="flex flex-wrap items-center gap-2.5 text-[11px] font-semibold text-[#7A0C6F]">
                       <span className="inline-flex items-center gap-1">
                         <Clock className="h-3.5 w-3.5" />
                         {course.duration[locale]}
@@ -195,7 +199,7 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
                       </span>
                     </div>
 
-                    <h3 className="text-lg font-bold text-[#120618] leading-snug">
+                    <h3 className="text-base sm:text-lg font-bold text-[#120618] leading-snug">
                       {course.title[locale]}
                     </h3>
 
@@ -217,17 +221,17 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
                   </div>
                 </div>
 
-                <div className="border-t border-[#EEE3F3] bg-[#FAF8FC] px-6 py-4 space-y-3">
-                  <div className="flex items-center justify-between">
+                <div className="border-t border-[#EEE3F3] bg-[#FAF8FC] px-5 sm:px-6 py-4 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
                     <div>
                       <div className="text-[10px] text-[#7D6B88]">
                         {locale === 'ar' ? 'رسوم الدورة التدريبية' : 'Course Fee'}
                       </div>
-                      <div className="font-mono-num text-lg font-bold text-[#120618]">
+                      <div className="font-mono-num text-base sm:text-lg font-bold text-[#120618]">
                         {formatSAR(course.price, locale)}
                       </div>
                     </div>
-                    <span className="rounded-lg bg-[#FAF0FD] border border-[#E3A3EF]/50 px-2.5 py-1 text-[10px] font-bold text-[#7A0C6F]">
+                    <span className="rounded-lg bg-[#FAF0FD] border border-[#E3A3EF]/50 px-2.5 py-1 text-[10px] font-bold text-[#7A0C6F] text-end">
                       {course.mode[locale]}
                     </span>
                   </div>
@@ -262,7 +266,7 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
           </div>
 
           {/* Salon / Group Training Banner */}
-          <div className="mt-14 rounded-3xl border border-[#E3D3EB] bg-white p-8 sm:p-10 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-sm">
+          <div className="mt-12 sm:mt-14 rounded-3xl border border-[#E3D3EB] bg-white p-6 sm:p-10 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-sm">
             <div className="space-y-2 text-center lg:text-start max-w-2xl">
               <div className="inline-flex items-center gap-2 text-xs font-bold text-[#7A0C6F]">
                 <Users className="h-4 w-4 text-[#E216CF]" />
@@ -292,7 +296,7 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
                       : 'Custom Corporate Salon Staff Training',
                 })
               }
-              className="shrink-0 rounded-xl bg-[#120618] px-7 py-3.5 text-xs sm:text-sm font-bold text-white hover:bg-[#7A0C6F] transition-colors cursor-pointer"
+              className="w-full sm:w-auto shrink-0 rounded-xl bg-[#120618] px-7 py-3.5 text-xs sm:text-sm font-bold text-white hover:bg-[#7A0C6F] transition-colors cursor-pointer"
             >
               {locale === 'ar' ? 'اطلب عرض تدريب للمجموعات' : 'Request Group Training Quote'}
             </button>
@@ -300,7 +304,7 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
         </div>
       </section>
 
-      {/* COURSE SYLLABUS MODAL — USES ACADEMYMODALSHELL WITH ALWAYS-VISIBLE X BUTTON */}
+      {/* COURSE SYLLABUS MODAL */}
       <AcademyModalShell
         open={Boolean(selectedCourse)}
         onOpenChange={(open) => {
@@ -316,7 +320,7 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
         description={selectedCourse ? selectedCourse.subtitle[locale] : ''}
       >
         {selectedCourse && (
-          <div className="space-y-6">
+          <div className="space-y-5">
             <div className="overflow-hidden rounded-2xl border border-[#E6D9EC]">
               <img
                 src={selectedCourse.image}
@@ -325,7 +329,7 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
               />
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
               <div className="rounded-xl bg-[#FAF8FC] border border-[#EAE0F0] p-3">
                 <div className="text-[10px] text-[#7D6B88]">
                   {locale === 'ar' ? 'المدة' : 'Duration'}
@@ -364,7 +368,7 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
               <h4 className="text-sm font-bold text-[#120618] mb-2.5">
                 {locale === 'ar' ? 'المحاور العلمية والتطبيقية:' : 'Key Practical Modules:'}
               </h4>
-              <ul className="space-y-2.5">
+              <ul className="space-y-2">
                 {selectedCourse.modules.map((mod, idx) => (
                   <li
                     key={idx}

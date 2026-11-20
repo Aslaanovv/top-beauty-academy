@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import {
   CheckCircle2,
   Copy,
@@ -24,9 +24,18 @@ export function ContactPage({ locale }: ContactPageProps) {
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [email, setEmail] = useState('')
-  const [subject, setSubject] = useState('')
+  const [subject, setSubject] = useState(() => ACADEMY_COURSES[0].title[locale])
   const [message, setMessage] = useState('')
   const [sent, setSent] = useState(false)
+
+  // Keep course subject valid when switching between course dropdown & free-text brand input
+  useEffect(() => {
+    if (inquiryType === 'course') {
+      setSubject(ACADEMY_COURSES[0].title[locale])
+    } else {
+      setSubject('')
+    }
+  }, [inquiryType, locale])
 
   const copyText = (text: string, label: string) => {
     navigator.clipboard?.writeText(text)
@@ -53,6 +62,10 @@ export function ContactPage({ locale }: ContactPageProps) {
     )
   }
 
+  // text-base sm:text-sm prevents iOS Safari auto-zoom on tap
+  const fieldClass =
+    'w-full rounded-xl border border-[#DFD1E6] bg-[#FAF8FC] px-4 py-3 text-base sm:text-sm text-[#120618] outline-none focus:border-[#7A0C6F] focus:bg-white transition-colors'
+
   return (
     <div>
       <PageHero
@@ -67,17 +80,17 @@ export function ContactPage({ locale }: ContactPageProps) {
         breadcrumbLabel={locale === 'ar' ? 'تواصل معنا' : 'Contact'}
       />
 
-      <section className="bg-[#FAF8FC] py-16">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Official Contact Cards — Exact Info from Company Profile */}
+      <section className="bg-[#FAF8FC] py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-8 items-start">
+            {/* Official Contact Cards */}
             <div className="lg:col-span-5 space-y-4">
-              <div className="rounded-3xl border border-[#3B114B] bg-[#12041C] p-7 text-white space-y-6 shadow-xl">
+              <div className="rounded-3xl border border-[#3B114B] bg-[#12041C] p-6 sm:p-7 text-white space-y-5 sm:space-y-6 shadow-xl">
                 <div>
                   <div className="font-mono-num text-xs font-bold tracking-widest text-[#C9A574]">
                     {BRAND_CONTACT.tagline}
                   </div>
-                  <h2 className="mt-2 text-2xl font-bold">
+                  <h2 className="mt-2 text-xl sm:text-2xl font-bold">
                     {locale === 'ar' ? 'قنوات التواصل الرسمية' : 'Official Contact Channels'}
                   </h2>
                 </div>
@@ -108,7 +121,7 @@ export function ContactPage({ locale }: ContactPageProps) {
                   <div className="grid grid-cols-2 gap-2">
                     <a
                       href={`tel:${BRAND_CONTACT.phoneRaw}`}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-white/10 py-2 text-xs font-bold text-white hover:bg-white/20 transition-colors"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-white/10 py-2.5 text-xs font-bold text-white hover:bg-white/20 transition-colors"
                     >
                       <Phone className="h-3.5 w-3.5 text-[#E3A3EF]" />
                       <span>{locale === 'ar' ? 'اتصال مباشر' : 'Call Now'}</span>
@@ -117,7 +130,7 @@ export function ContactPage({ locale }: ContactPageProps) {
                       href={BRAND_CONTACT.whatsappUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#25D366] py-2 text-xs font-bold text-white hover:brightness-105 transition-all"
+                      className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#25D366] py-2.5 text-xs font-bold text-white hover:brightness-105 transition-all"
                     >
                       <MessageCircle className="h-3.5 w-3.5" />
                       <span>{locale === 'ar' ? 'محادثة واتساب' : 'WhatsApp'}</span>
@@ -148,9 +161,9 @@ export function ContactPage({ locale }: ContactPageProps) {
                   <a
                     href={`mailto:${BRAND_CONTACT.email}`}
                     dir="ltr"
-                    className="inline-flex items-center gap-2 font-mono-num text-base font-bold text-white hover:text-[#E216CF] transition-colors"
+                    className="inline-flex items-center gap-2 font-mono-num text-sm sm:text-base font-bold text-white hover:text-[#E216CF] transition-colors break-all"
                   >
-                    <Mail className="h-4 w-4 text-[#C9A574]" />
+                    <Mail className="h-4 w-4 shrink-0 text-[#C9A574]" />
                     <span>{BRAND_CONTACT.email}</span>
                   </a>
                 </div>
@@ -190,11 +203,11 @@ export function ContactPage({ locale }: ContactPageProps) {
             </div>
 
             {/* Interactive Contact & Partnership Form */}
-            <div className="lg:col-span-7 rounded-3xl border border-[#E5D7EC] bg-white p-7 sm:p-10 shadow-sm">
+            <div className="lg:col-span-7 rounded-3xl border border-[#E5D7EC] bg-white p-6 sm:p-10 shadow-sm">
               {!sent ? (
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div>
-                    <h2 className="text-2xl font-bold text-[#120618]">
+                    <h2 className="text-xl sm:text-2xl font-bold text-[#120618]">
                       {locale === 'ar' ? 'أرسل طلبك أو استفسارك' : 'Send Us a Message'}
                     </h2>
                     <p className="mt-1 text-xs sm:text-sm text-[#63516E]">
@@ -204,7 +217,7 @@ export function ContactPage({ locale }: ContactPageProps) {
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap gap-2">
+                  <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
                     {(
                       [
                         { id: 'course', ar: 'التسجيل في دورة', en: 'Course Enrollment' },
@@ -218,7 +231,7 @@ export function ContactPage({ locale }: ContactPageProps) {
                         type="button"
                         onClick={() => setInquiryType(tab.id)}
                         className={cn(
-                          'rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer',
+                          'rounded-xl px-3 sm:px-4 py-2.5 text-xs font-bold transition-all cursor-pointer',
                           inquiryType === tab.id
                             ? 'bg-[#7A0C6F] text-white shadow-sm'
                             : 'border border-[#E2D4EA] bg-[#FAF8FC] text-[#4E3D58] hover:border-[#7A0C6F]'
@@ -240,7 +253,7 @@ export function ContactPage({ locale }: ContactPageProps) {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder={locale === 'ar' ? 'الاسم الثلاثي أو اسم الجهة' : 'Your full name'}
-                        className="w-full rounded-xl border border-[#DFD1E6] bg-[#FAF8FC] px-4 py-3 text-sm text-[#120618] outline-none focus:border-[#7A0C6F] focus:bg-white"
+                        className={fieldClass}
                       />
                     </div>
 
@@ -256,7 +269,8 @@ export function ContactPage({ locale }: ContactPageProps) {
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+966 5X XXX XXXX"
                         className={cn(
-                          'w-full rounded-xl border border-[#DFD1E6] bg-[#FAF8FC] px-4 py-3 text-sm font-mono-num text-[#120618] outline-none focus:border-[#7A0C6F] focus:bg-white',
+                          fieldClass,
+                          'font-mono-num',
                           locale === 'ar' ? 'text-right' : 'text-left'
                         )}
                       />
@@ -275,7 +289,7 @@ export function ContactPage({ locale }: ContactPageProps) {
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="name@company.com"
                         className={cn(
-                          'w-full rounded-xl border border-[#DFD1E6] bg-[#FAF8FC] px-4 py-3 text-sm text-[#120618] outline-none focus:border-[#7A0C6F] focus:bg-white',
+                          fieldClass,
                           locale === 'ar' ? 'text-right' : 'text-left'
                         )}
                       />
@@ -295,7 +309,7 @@ export function ContactPage({ locale }: ContactPageProps) {
                         <select
                           value={subject}
                           onChange={(e) => setSubject(e.target.value)}
-                          className="w-full rounded-xl border border-[#DFD1E6] bg-[#FAF8FC] px-4 py-3 text-sm text-[#120618] outline-none focus:border-[#7A0C6F] focus:bg-white"
+                          className={fieldClass}
                         >
                           {ACADEMY_COURSES.map((c) => (
                             <option key={c.id} value={c.title[locale]}>
@@ -313,7 +327,7 @@ export function ContactPage({ locale }: ContactPageProps) {
                               ? 'اسم العلامة التجارية أو الصالون'
                               : 'Company or Salon Name'
                           }
-                          className="w-full rounded-xl border border-[#DFD1E6] bg-[#FAF8FC] px-4 py-3 text-sm text-[#120618] outline-none focus:border-[#7A0C6F] focus:bg-white"
+                          className={fieldClass}
                         />
                       )}
                     </div>
@@ -332,7 +346,7 @@ export function ContactPage({ locale }: ContactPageProps) {
                           ? 'اكتب استفسارك أو تفاصيل الشراكة المقترحة...'
                           : 'Share your questions or partnership proposal...'
                       }
-                      className="w-full rounded-xl border border-[#DFD1E6] bg-[#FAF8FC] px-4 py-3 text-sm text-[#120618] outline-none focus:border-[#7A0C6F] focus:bg-white resize-none"
+                      className={cn(fieldClass, 'resize-none')}
                     />
                   </div>
 

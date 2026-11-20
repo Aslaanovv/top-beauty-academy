@@ -58,6 +58,12 @@ export interface CourseItem {
   whoIsItFor: BilingualText
 }
 
+export interface TrainerCertificate {
+  title: BilingualText
+  issuer?: BilingualText
+  image?: string
+}
+
 export interface TrainerItem {
   id: string
   name: BilingualText
@@ -68,6 +74,7 @@ export interface TrainerItem {
   experience: BilingualText
   bio: BilingualText
   highlights: BilingualText[]
+  certificates?: TrainerCertificate[]
   image: string
 }
 
@@ -108,30 +115,4 @@ export interface BlogPostItem {
   image: string
   paragraphs: BilingualText[]
   keyTakeaways: BilingualText[]
-}
-
-/* Legacy compatibility types */
-export type ConceptId = 'noir' | 'botanica' | 'clinical'
-export interface ConceptMeta {
-  id: ConceptId
-  number: string
-  codeName: BilingualText
-  tagline: BilingualText
-  positioning: BilingualText
-  bestFor: BilingualText
-  targetAudience: BilingualText
-  revenueModel: BilingualText
-  palette: { hex: string; name: string }[]
-  typography: string
-  signatureFeatures: BilingualText[]
-}
-export interface ApothecaryProduct {
-  id: string
-  name: BilingualText
-  subtitle: BilingualText
-  volume: string
-  price: number
-  tag: BilingualText
-  ingredients: BilingualText
-  image: string
 }

@@ -51,26 +51,28 @@ export function PartnersPage({ locale, onOpenBooking }: PartnersPageProps) {
         }
       />
 
-      {/* OFFICIAL PARTNERS SHOWCASE — FAITHFUL TO COMPANY PROFILE PAGE 05/06 */}
-      <section className="bg-[#100419] py-20 border-b border-[#2D0E3D] text-white">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {/* OFFICIAL PARTNERS SHOWCASE */}
+      <section className="bg-[#100419] py-14 sm:py-20 border-b border-[#2D0E3D] text-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
             {OFFICIAL_PARTNERS.map((partner) => (
               <article
                 key={partner.id}
-                className="flex flex-col justify-between rounded-3xl border border-[#3C134D] bg-[#160622] p-8 hover:border-[#E216CF]/70 transition-all"
+                className="flex flex-col justify-between rounded-3xl border border-[#3C134D] bg-[#160622] p-5 sm:p-8 hover:border-[#E216CF]/70 transition-all"
               >
                 <div>
-                  <div className="flex h-32 items-center justify-center rounded-2xl border border-white/10 bg-[#0D0315] p-6 mb-6">
+                  <div className="flex h-28 sm:h-32 items-center justify-center rounded-2xl border border-white/10 bg-[#0D0315] p-5 sm:p-6 mb-5 sm:mb-6">
                     <img
                       src={partner.logo}
                       alt={partner.nameEn}
-                      className="max-h-24 max-w-[240px] object-contain"
+                      loading="lazy"
+                      decoding="async"
+                      className="max-h-20 sm:max-h-24 max-w-[220px] sm:max-w-[240px] object-contain"
                     />
                   </div>
 
-                  <div className="flex items-center justify-between gap-2">
-                    <h2 className="text-xl font-bold text-white">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h2 className="text-lg sm:text-xl font-bold text-white">
                       {locale === 'ar' ? partner.nameAr : partner.nameEn}
                     </h2>
                     <span className="font-mono-num text-[11px] font-semibold text-[#C9A574]">
@@ -105,9 +107,9 @@ export function PartnersPage({ locale, onOpenBooking }: PartnersPageProps) {
       </section>
 
       {/* SPONSORSHIP & COMMERCIAL ACTIVATION PACKAGES */}
-      <section className="bg-[#FAF8FC] py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-14">
+      <section className="bg-[#FAF8FC] py-14 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
             <div className="font-mono-num text-xs font-bold uppercase tracking-wider text-[#7A0C6F]">
               {locale === 'ar' ? 'الرعاية والتفعيل التجاري' : 'COMMERCIAL ACTIVATION'}
             </div>
@@ -121,12 +123,12 @@ export function PartnersPage({ locale, onOpenBooking }: PartnersPageProps) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6">
             {SPONSORSHIP_TIERS.map((tier) => (
               <div
                 key={tier.id}
                 className={cn(
-                  'flex flex-col justify-between rounded-3xl border p-8 transition-all',
+                  'flex flex-col justify-between rounded-3xl border p-6 sm:p-8 transition-all',
                   tier.featured
                     ? 'border-[#E216CF] bg-gradient-to-b from-[#170523] to-[#320A43] text-white shadow-2xl'
                     : 'border-[#E5D7EC] bg-white text-[#120618] shadow-sm'
@@ -144,7 +146,7 @@ export function PartnersPage({ locale, onOpenBooking }: PartnersPageProps) {
                     {tier.badge[locale]}
                   </span>
 
-                  <h3 className="text-xl font-bold leading-snug">{tier.title[locale]}</h3>
+                  <h3 className="text-lg sm:text-xl font-bold leading-snug">{tier.title[locale]}</h3>
 
                   <p
                     className={cn(
@@ -170,7 +172,7 @@ export function PartnersPage({ locale, onOpenBooking }: PartnersPageProps) {
                   </ul>
                 </div>
 
-                <div className="mt-8 pt-4 border-t border-current/10">
+                <div className="mt-7 sm:mt-8 pt-4 border-t border-current/10">
                   <button
                     type="button"
                     onClick={() =>
@@ -196,13 +198,13 @@ export function PartnersPage({ locale, onOpenBooking }: PartnersPageProps) {
             ))}
           </div>
 
-          <div className="mt-12 text-center">
+          <div className="mt-10 sm:mt-12 text-center">
             <a
               href={BRAND_CONTACT.companyProfilePdf}
               download="top-beauty-company-profile.pdf"
-              className="inline-flex items-center gap-2 rounded-xl border border-[#D8C5E2] bg-white px-6 py-3.5 text-xs sm:text-sm font-bold text-[#120618] hover:border-[#7A0C6F] transition-colors"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#D8C5E2] bg-white px-5 sm:px-6 py-3.5 text-xs sm:text-sm font-bold text-[#120618] hover:border-[#7A0C6F] transition-colors"
             >
-              <FileDown className="h-4 w-4 text-[#7A0C6F]" />
+              <FileDown className="h-4 w-4 shrink-0 text-[#7A0C6F]" />
               <span>
                 {locale === 'ar'
                   ? 'تحميل الملف التعريفي الرسمي لتوب بيوتي (PDF)'

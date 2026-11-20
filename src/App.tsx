@@ -1,24 +1,60 @@
-import { useEffect, useState } from 'react'
+import { Suspense, lazy, useEffect, useState } from 'react'
 import { Toaster, toast } from 'sonner'
 import { Footer } from './components/layout/Footer'
 import { Navbar } from './components/layout/Navbar'
 import { RegistrationModal } from './components/modals/RegistrationModal'
 import { NAV_ITEMS } from './data/academyData'
-import { RouterProvider, useRouter } from './lib/router'
-import { AboutPage } from './pages/AboutPage'
-import { AccreditationsPage } from './pages/AccreditationsPage'
-import { AffiliatePage } from './pages/AffiliatePage'
-import { BlogPage } from './pages/BlogPage'
-import { ContactPage } from './pages/ContactPage'
-import { CoursesPage } from './pages/CoursesPage'
+import { RouterProvider, forceScrollToTop, useRouter } from './lib/router'
 import { HomePage } from './pages/HomePage'
-import { PartnersPage } from './pages/PartnersPage'
-import { PortfolioPage } from './pages/PortfolioPage'
-import { TrainersPage } from './pages/TrainersPage'
 import type { BookingPrefill, Locale } from './types'
 
+// Route-level code splitting for fast initial paint & smaller JS bundles
+const AboutPage = lazy(() =>
+  import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
+)
+const CoursesPage = lazy(() =>
+  import('./pages/CoursesPage').then((m) => ({ default: m.CoursesPage }))
+)
+const TrainersPage = lazy(() =>
+  import('./pages/TrainersPage').then((m) => ({ default: m.TrainersPage }))
+)
+const PortfolioPage = lazy(() =>
+  import('./pages/PortfolioPage').then((m) => ({ default: m.PortfolioPage }))
+)
+const AccreditationsPage = lazy(() =>
+  import('./pages/AccreditationsPage').then((m) => ({ default: m.AccreditationsPage }))
+)
+const PartnersPage = lazy(() =>
+  import('./pages/PartnersPage').then((m) => ({ default: m.PartnersPage }))
+)
+const AffiliatePage = lazy(() =>
+  import('./pages/AffiliatePage').then((m) => ({ default: m.AffiliatePage }))
+)
+const BlogPage = lazy(() =>
+  import('./pages/BlogPage').then((m) => ({ default: m.BlogPage }))
+)
+const ContactPage = lazy(() =>
+  import('./pages/ContactPage').then((m) => ({ default: m.ContactPage }))
+)
+
+function PageFallback() {
+  return (
+    <div className="min-h-[60vh] flex items-center justify-center bg-[#FAF8FC]">
+      <div className="h-9 w-9 rounded-full border-2 border-[#7A0C6F]/25 border-t-[#E216CF] animate-spin" />
+    </div>
+  )
+}
+
+function MountedRouteScrollGuard({ routeKey }: { routeKey: string }) {
+  useEffect(() => {
+    forceScrollToTop()
+  }, [routeKey])
+  return null
+}
+
 function AcademyShell() {
-  const { path } = useRouter()
+  const { path, searchParams } = useRouter()
+  const routeKey = `${path}?${searchParams.toString()}`
   const [locale, setLocale] = useState<Locale>('ar')
   const [bookingOpen, setBookingOpen] = useState(false)
   const [bookingPrefill, setBookingPrefill] = useState<BookingPrefill | undefined>(undefined)
@@ -35,6 +71,8 @@ function AcademyShell() {
       locale === 'ar'
         ? `توب بيوتي | ${pageLabel || 'أكاديمية تدريبية معتمدة'}`
         : `Top Beauty Academy | ${pageLabel || 'TVTC Accredited'}`
+    // Ensure scroll resets even after lazy chunk resolves
+    forceScrollToTop()
   }, [path, locale])
 
   const handleOpenBooking = (prefill?: BookingPrefill) => {
@@ -94,7 +132,12 @@ function AcademyShell() {
         onOpenBooking={handleOpenBooking}
       />
 
-      <main className="flex-1">{renderPage()}</main>
+      <main className="flex-1">
+        <Suspense fallback={<PageFallback />}>
+          <MountedRouteScrollGuard routeKey={routeKey} />
+          {renderPage()}
+        </Suspense>
+      </main>
 
       <Footer locale={locale} onOpenBooking={handleOpenBooking} />
 

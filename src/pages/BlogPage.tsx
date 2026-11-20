@@ -48,16 +48,16 @@ export function BlogPage({ locale, onOpenBooking }: BlogPageProps) {
         breadcrumbLabel={locale === 'ar' ? 'المدونة' : 'Blog'}
       />
 
-      <section className="bg-[#FAF8FC] py-16">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          {/* Category Filter + Search Bar */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-10">
-            <div className="flex flex-wrap items-center gap-2">
+      <section className="bg-[#FAF8FC] py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+          {/* Swipeable Category Filter + Search Bar */}
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8 sm:mb-10">
+            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1 sm:flex-wrap">
               <button
                 type="button"
                 onClick={() => setCategory('all')}
                 className={cn(
-                  'rounded-full px-4 py-2 text-xs font-bold transition-all cursor-pointer',
+                  'shrink-0 rounded-full px-4 py-2 text-xs font-bold transition-all cursor-pointer',
                   category === 'all'
                     ? 'bg-[#120618] text-white'
                     : 'bg-white border border-[#E2D4EA] text-[#4E3D58] hover:border-[#7A0C6F]'
@@ -71,7 +71,7 @@ export function BlogPage({ locale, onOpenBooking }: BlogPageProps) {
                   type="button"
                   onClick={() => setCategory(p.id)}
                   className={cn(
-                    'rounded-full px-4 py-2 text-xs font-bold transition-all cursor-pointer',
+                    'shrink-0 rounded-full px-4 py-2 text-xs font-bold transition-all cursor-pointer',
                     category === p.id
                       ? 'bg-[#7A0C6F] text-white'
                       : 'bg-white border border-[#E2D4EA] text-[#4E3D58] hover:border-[#7A0C6F]'
@@ -84,7 +84,7 @@ export function BlogPage({ locale, onOpenBooking }: BlogPageProps) {
                 type="button"
                 onClick={() => setCategory('events')}
                 className={cn(
-                  'rounded-full px-4 py-2 text-xs font-bold transition-all cursor-pointer',
+                  'shrink-0 rounded-full px-4 py-2 text-xs font-bold transition-all cursor-pointer',
                   category === 'events'
                     ? 'bg-[#7A0C6F] text-white'
                     : 'bg-white border border-[#E2D4EA] text-[#4E3D58] hover:border-[#7A0C6F]'
@@ -97,7 +97,7 @@ export function BlogPage({ locale, onOpenBooking }: BlogPageProps) {
             <div className="relative w-full lg:w-72">
               <Search
                 className={cn(
-                  'pointer-events-none absolute top-3 h-4 w-4 text-[#8D7A97]',
+                  'pointer-events-none absolute top-3.5 sm:top-3 h-4 w-4 text-[#8D7A97]',
                   locale === 'ar' ? 'right-3.5' : 'left-3.5'
                 )}
               />
@@ -107,7 +107,7 @@ export function BlogPage({ locale, onOpenBooking }: BlogPageProps) {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={locale === 'ar' ? 'ابحث في المقالات...' : 'Search articles...'}
                 className={cn(
-                  'w-full rounded-xl border border-[#DFD1E6] bg-white py-2.5 text-xs text-[#120618] placeholder:text-[#9888A1] outline-none focus:border-[#7A0C6F]',
+                  'w-full rounded-xl border border-[#DFD1E6] bg-white py-2.5 text-base sm:text-xs text-[#120618] placeholder:text-[#9888A1] outline-none focus:border-[#7A0C6F]',
                   locale === 'ar' ? 'pr-9 pl-3.5' : 'pl-9 pr-3.5'
                 )}
               />
@@ -122,7 +122,7 @@ export function BlogPage({ locale, onOpenBooking }: BlogPageProps) {
                 : 'No articles matched your search.'}
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
               {filteredPosts.map((post) => (
                 <article
                   key={post.id}
@@ -136,6 +136,8 @@ export function BlogPage({ locale, onOpenBooking }: BlogPageProps) {
                       <img
                         src={post.image}
                         alt={post.title[locale]}
+                        loading="lazy"
+                        decoding="async"
                         className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                       <span className="absolute top-3.5 start-3.5 rounded-full bg-[#11041A]/90 border border-white/15 px-3 py-1 text-[11px] font-bold text-[#F3C8FF]">
@@ -143,7 +145,7 @@ export function BlogPage({ locale, onOpenBooking }: BlogPageProps) {
                       </span>
                     </div>
 
-                    <div className="p-6 space-y-3">
+                    <div className="p-5 sm:p-6 space-y-3">
                       <div className="flex items-center justify-between text-[11px] text-[#7D6B88]">
                         <span>{post.date[locale]}</span>
                         <span className="inline-flex items-center gap-1">
@@ -165,14 +167,14 @@ export function BlogPage({ locale, onOpenBooking }: BlogPageProps) {
                     </div>
                   </div>
 
-                  <div className="border-t border-[#EEE3F3] bg-[#FAF8FC] px-6 py-4 flex items-center justify-between">
-                    <span className="text-[11px] font-medium text-[#6B5976]">
+                  <div className="border-t border-[#EEE3F3] bg-[#FAF8FC] px-5 sm:px-6 py-4 flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-medium text-[#6B5976] truncate">
                       {post.author[locale]}
                     </span>
                     <button
                       type="button"
                       onClick={() => setActivePost(post)}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#7A0C6F] hover:text-[#E216CF] transition-colors cursor-pointer"
+                      className="shrink-0 inline-flex items-center gap-1.5 text-xs font-bold text-[#7A0C6F] hover:text-[#E216CF] transition-colors cursor-pointer"
                     >
                       <BookOpen className="h-3.5 w-3.5" />
                       <span>{locale === 'ar' ? 'اقرأ المقال' : 'Read Article'}</span>
@@ -186,7 +188,7 @@ export function BlogPage({ locale, onOpenBooking }: BlogPageProps) {
         </div>
       </section>
 
-      {/* FULL ARTICLE READER MODAL — WITH UNMISTAKABLE STICKY X BUTTON */}
+      {/* FULL ARTICLE READER MODAL */}
       <AcademyModalShell
         open={Boolean(activePost)}
         onOpenChange={(open) => {
@@ -222,7 +224,7 @@ export function BlogPage({ locale, onOpenBooking }: BlogPageProps) {
               ))}
             </div>
 
-            <div className="rounded-2xl border border-[#E6D6EE] bg-[#FAF6FC] p-5 space-y-2.5">
+            <div className="rounded-2xl border border-[#E6D6EE] bg-[#FAF6FC] p-4 sm:p-5 space-y-2.5">
               <h4 className="text-xs sm:text-sm font-bold text-[#7A0C6F]">
                 {locale === 'ar' ? 'أهم النقاط المستخلصة:' : 'Key Takeaways:'}
               </h4>

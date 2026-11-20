@@ -1,14 +1,14 @@
 import { useState } from 'react'
 import {
-  Award,
   Calculator,
   CheckCircle2,
+  LayoutDashboard,
   Share2,
   Sparkles,
   TrendingUp,
-  Users,
 } from 'lucide-react'
 import { PageHero } from '../components/ui/PageHero'
+import { SUCCESS_PARTNERS_COPY } from '../data/academyData'
 import { formatSAR } from '../lib/utils'
 import type { BookingPrefill, Locale } from '../types'
 
@@ -19,27 +19,19 @@ interface AffiliatePageProps {
 
 export function AffiliatePage({ locale, onOpenBooking }: AffiliatePageProps) {
   const [referralsPerMonth, setReferralsPerMonth] = useState(8)
-  const [avgCourseValue, setAvgCourseValue] = useState(3200)
-  const commissionRate = 0.15 // 15% ambassador commission
+  const [avgCourseValue, setAvgCourseValue] = useState(2499)
+  const commissionRate = 0.2 // Up to 20% per Copywriter Section 6
 
   const estimatedMonthly = Math.round(referralsPerMonth * avgCourseValue * commissionRate)
 
   return (
-    <div>
+    <div className="bg-white text-[#221229]">
       <PageHero
         locale={locale}
-        sectionCode={locale === 'ar' ? 'برنامج السفراء والتسويق بالعمولة' : 'AFFILIATE & AMBASSADORS'}
-        title={
-          locale === 'ar'
-            ? 'شارك شغفك بصناعة الجمال وحقق عوائد مجزية مع توب بيوتي'
-            : 'Share Accredited Beauty Education & Earn Generous Rewards'
-        }
-        subtitle={
-          locale === 'ar'
-            ? 'برنامج مخصص لخبراء التجميل، مصففات الشعر، صناع المحتوى، وخريجات توب بيوتي لمشاركة دوراتنا المعتمدة والحصول على عمولة مباشرة عن كل تسجيل مؤكد.'
-            : 'Designed for makeup artists, hairstylists, beauty creators, and alumni—earn direct commissions on every confirmed course enrollment through your referral code.'
-        }
-        breadcrumbLabel={locale === 'ar' ? 'تسويق بالعمولة' : 'Affiliate'}
+        sectionCode={SUCCESS_PARTNERS_COPY.eyebrow[locale]}
+        splitHeadline={SUCCESS_PARTNERS_COPY.headline}
+        subtitle={SUCCESS_PARTNERS_COPY.description[locale]}
+        breadcrumbLabel={SUCCESS_PARTNERS_COPY.navLabel[locale]}
         actions={
           <button
             type="button"
@@ -48,127 +40,117 @@ export function AffiliatePage({ locale, onOpenBooking }: AffiliatePageProps) {
                 type: 'affiliate',
                 service:
                   locale === 'ar'
-                    ? 'طلب انضمام لبرنامج التسويق بالعمولة وسفراء توب بيوتي'
-                    : 'Affiliate & Brand Ambassador Application',
+                    ? 'الانضمام لبرنامج شريكات النجاح — Top Beauty'
+                    : 'Join Top Beauty Success Partners Program',
               })
             }
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#7A0C6F] to-[#E216CF] px-6 py-3 text-xs sm:text-sm font-bold text-white shadow-lg hover:brightness-110 cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#7B1E7A] px-6 py-3.5 text-xs sm:text-sm font-bold text-white shadow-sm hover:bg-[#631662] cursor-pointer"
           >
-            <Sparkles className="h-4 w-4" />
-            <span>{locale === 'ar' ? 'سجّل كمسوّق بالعمولة الآن' : 'Apply as Affiliate Partner'}</span>
+            <Sparkles className="h-4 w-4 text-[#F6DDF8]" />
+            <span>{SUCCESS_PARTNERS_COPY.ctaButton[locale]}</span>
           </button>
         }
       />
 
-      {/* HOW IT WORKS + LIVE COMMISSION CALCULATOR */}
-      <section className="bg-[#FAF8FC] py-20">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-            {/* Left / Start: 3 Steps + Who Can Join */}
-            <div className="lg:col-span-7 space-y-6">
-              <div>
-                <h2 className="text-2xl sm:text-3xl font-bold text-[#120618]">
-                  {locale === 'ar' ? 'كيف يعمل البرنامج في ٣ خطوات بسيطة؟' : 'How It Works in 3 Simple Steps'}
-                </h2>
-                <p className="mt-2 text-sm text-[#5E4B69]">
-                  {locale === 'ar'
-                    ? 'منظومة شفافة تمنحك كود إحالة خاصاً ومتابعة دقيقة لكافة التسجيلات المؤكدة.'
-                    : 'Transparent tracking with your personal ambassador code and monthly bank payouts.'}
-                </p>
+      <section className="bg-[#FAF7FC] py-14 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+          {/* Copywriter Feature Strip */}
+          <div className="mb-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {SUCCESS_PARTNERS_COPY.features.map((feat, idx) => (
+              <div
+                key={idx}
+                className="flex items-start gap-3 rounded-2xl border border-[#EAE0EF] bg-white p-5 shadow-2xs"
+              >
+                <CheckCircle2 className="h-5 w-5 shrink-0 text-[#7B1E7A] mt-0.5" />
+                <span className="text-xs sm:text-sm font-bold text-[#221229] leading-relaxed">
+                  {feat[locale]}
+                </span>
               </div>
+            ))}
+          </div>
 
-              <div className="space-y-4">
-                {[
-                  {
-                    icon: Users,
-                    step: '01',
-                    title: { ar: 'سجّل واحصل على كودك ورابطك الخاص', en: 'Apply & Receive Your Unique Code' },
-                    desc: {
-                      ar: 'بعد مراجعة طلبك من فريق توب بيوتي، يتم تفعيل رابط إحالة وكود خصم خاص بمتابعيك وعميلاتك.',
-                      en: 'Once approved, receive your unique tracking link and follower privilege code.',
-                    },
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-start">
+            {/* 3 Simple Steps */}
+            <div className="lg:col-span-7 space-y-4">
+              {[
+                {
+                  icon: Share2,
+                  step: '01',
+                  title: {
+                    ar: 'استلمي رابطك ولوحة التحكم الخاصة فيك',
+                    en: 'Receive Your Personal Link & Partner Dashboard',
                   },
-                  {
-                    icon: Share2,
-                    step: '02',
-                    title: { ar: 'شارك الدورات المعتمدة والماستركلاس', en: 'Share Accredited Courses & Events' },
-                    desc: {
-                      ar: 'رشّح دورات المكياج، تصفيف الشعر، العناية بالبشرة، والتجميل غير الجراحي لجمهورك المهتم بالتجميل.',
-                      en: 'Promote our TVTC-accredited beauty diplomas and international masterclasses to your network.',
-                    },
+                  desc: {
+                    ar: 'بمجرد انضمامك لبرنامج شريكات النجاح، يتفعّل لك رابط خاص ولوحة تحكم واضحة تتابعين منها كل الحجوزات لحظة بلحظة.',
+                    en: 'Once approved, get your personal tracking link and dedicated partner dashboard.',
                   },
-                  {
-                    icon: TrendingUp,
-                    step: '03',
-                    title: { ar: 'احصل على عمولتك بشكل شهري منتظم', en: 'Receive Monthly Commission Payouts' },
-                    desc: {
-                      ar: 'تحصل على عمولة مجزية تصل إلى ١٥٪–٢٠٪ عن كل متدرب يُتم تسجيله عبر الكود أو الرابط الخاص بك.',
-                      en: 'Earn 15%–20% commission on every confirmed enrollment via direct Saudi bank transfer.',
-                    },
+                },
+                {
+                  icon: LayoutDashboard,
+                  step: '02',
+                  title: {
+                    ar: 'شاركي الرابط مع كل طموحة تبحث عن بداية صادقة',
+                    en: 'Share With Women Seeking an Empowering Start',
                   },
-                ].map((item) => {
-                  const Icon = item.icon
-                  return (
-                    <div
-                      key={item.step}
-                      className="flex items-start gap-4 rounded-3xl border border-[#E5D7EC] bg-white p-6 shadow-sm"
-                    >
-                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#FAF0FD] text-[#7A0C6F]">
-                        <Icon className="h-5 w-5" />
-                      </span>
-                      <div>
-                        <div className="font-mono-num text-[11px] font-bold text-[#C9A574]">
-                          STEP {item.step}
-                        </div>
-                        <h3 className="text-base sm:text-lg font-bold text-[#120618]">
-                          {item.title[locale]}
-                        </h3>
-                        <p className="mt-1 text-xs sm:text-sm text-[#5E4B69] leading-relaxed">
-                          {item.desc[locale]}
-                        </p>
+                  desc: {
+                    ar: 'رشّحي باقات ودورات توب بيوتي المعتمدة لصديقاتك ومتابعاتك في عالم المكياج، البشرة، الشعر، والتجميل غير الجراحي.',
+                    en: 'Recommend Top Beauty’s accredited courses and packages across your community.',
+                  },
+                },
+                {
+                  icon: TrendingUp,
+                  step: '03',
+                  title: {
+                    ar: 'عمولة توصل لين ٢٠٪ مع تحويل بنكي شهري منتظم',
+                    en: 'Up to 20% Commission & Monthly Bank Payouts',
+                  },
+                  desc: {
+                    ar: 'لكِ عمولة تقديرية تصل إلى ٢٠٪ على كل دورة أو خدمة تنحجز عن طريق رابطك، مع تحويل بنكي شهري منتظم يبارك جهدك.',
+                    en: 'Earn up to 20% commission on every confirmed booking through your link, paid via regular monthly bank transfer.',
+                  },
+                },
+              ].map((item) => {
+                const Icon = item.icon
+                return (
+                  <div
+                    key={item.step}
+                    className="flex items-start gap-4 rounded-3xl border border-[#EAE0EF] bg-white p-6 shadow-2xs"
+                  >
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#FAF2FC] text-[#7B1E7A]">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <div>
+                      <div className="font-mono-num text-[11px] font-bold text-[#9A784C]">
+                        STEP {item.step}
                       </div>
+                      <h2 className="text-base sm:text-lg font-bold text-[#221229]">
+                        {item.title[locale]}
+                      </h2>
+                      <p className="mt-1 text-xs sm:text-sm text-[#5A4A63] leading-relaxed">
+                        {item.desc[locale]}
+                      </p>
                     </div>
-                  )
-                })}
-              </div>
-
-              <div className="rounded-3xl border border-[#E5D7EC] bg-white p-6">
-                <h3 className="text-sm font-bold text-[#120618] mb-3 flex items-center gap-2">
-                  <Award className="h-4 w-4 text-[#E216CF]" />
-                  <span>{locale === 'ar' ? 'لمن صُمم هذا البرنامج؟' : 'Ideal For:'}</span>
-                </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-[#4C3B56]">
-                  {[
-                    { ar: 'خبيرات المكياج ومصففات الشعر', en: 'Makeup artists & hairstylists' },
-                    { ar: 'صانعات المحتوى في الجمال والعناية', en: 'Beauty & lifestyle content creators' },
-                    { ar: 'خريجات ومتدربات أكاديمية توب بيوتي', en: 'Top Beauty Academy alumni' },
-                    { ar: 'مديرات الصالونات ومجتمعات التجميل', en: 'Salon managers & beauty communities' },
-                  ].map((who, i) => (
-                    <div key={i} className="flex items-center gap-2">
-                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#7A0C6F]" />
-                      <span>{who[locale]}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
+                  </div>
+                )
+              })}
             </div>
 
-            {/* Right / End: Interactive SAR Earnings Estimator */}
-            <div className="lg:col-span-5 rounded-3xl border border-[#3B114B] bg-gradient-to-b from-[#13041D] to-[#2B083B] p-7 sm:p-8 text-white shadow-2xl space-y-6">
-              <div className="flex items-center gap-2 text-xs font-bold text-[#C9A574]">
-                <Calculator className="h-4 w-4" />
+            {/* Harmonious Light Commission Calculator */}
+            <div className="lg:col-span-5 rounded-3xl border border-[#E4D4EC] bg-white p-6 sm:p-8 shadow-[0_16px_45px_rgba(123,30,122,0.07)] space-y-6">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#7B1E7A]">
+                <Calculator className="h-4 w-4 text-[#8B2386]" />
                 <span>
-                  {locale === 'ar' ? 'حاسبة العوائد التقديرية' : 'Interactive Commission Estimator'}
+                  {locale === 'ar' ? 'حاسبة العوائد التقديرية لشريكات النجاح' : 'Partner Commission Estimator'}
                 </span>
               </div>
 
               <div>
                 <div className="flex items-center justify-between text-xs mb-2">
-                  <span className="text-[#D8C5E2]">
-                    {locale === 'ar' ? 'عدد المتدربين المحالين شهرياً' : 'Monthly Confirmed Referrals'}
+                  <span className="text-[#5A4A63]">
+                    {locale === 'ar' ? 'عدد الحجوزات عن طريق رابطك شهرياً' : 'Monthly Bookings via Your Link'}
                   </span>
-                  <span className="font-mono-num font-bold text-white text-sm">
-                    {referralsPerMonth} {locale === 'ar' ? 'متدربين' : 'Trainees'}
+                  <span className="font-mono-num font-bold text-[#7B1E7A] text-sm">
+                    {referralsPerMonth} {locale === 'ar' ? 'حجوزات' : 'Bookings'}
                   </span>
                 </div>
                 <input
@@ -177,24 +159,24 @@ export function AffiliatePage({ locale, onOpenBooking }: AffiliatePageProps) {
                   max={30}
                   value={referralsPerMonth}
                   onChange={(e) => setReferralsPerMonth(Number(e.target.value))}
-                  className="w-full accent-[#E216CF] cursor-pointer"
+                  className="w-full accent-[#7B1E7A] cursor-pointer"
                 />
               </div>
 
               <div>
-                <div className="text-xs text-[#D8C5E2] mb-2">
-                  {locale === 'ar' ? 'متوسط قيمة الدورة التدريبية' : 'Average Course Tuition'}
+                <div className="text-xs text-[#5A4A63] mb-2">
+                  {locale === 'ar' ? 'متوسط قيمة الباقة المحجوزة' : 'Selected Package Value'}
                 </div>
                 <div className="grid grid-cols-3 gap-2">
-                  {[2650, 3200, 3800].map((val) => (
+                  {[1999, 2499, 3250].map((val) => (
                     <button
                       key={val}
                       type="button"
                       onClick={() => setAvgCourseValue(val)}
                       className={
                         avgCourseValue === val
-                          ? 'rounded-xl bg-[#E216CF] py-2 font-mono-num text-xs font-bold text-white cursor-pointer'
-                          : 'rounded-xl border border-white/15 bg-white/[0.05] py-2 font-mono-num text-xs text-[#D8C5E2] hover:border-white/30 cursor-pointer'
+                          ? 'rounded-xl bg-[#7B1E7A] py-2.5 font-mono-num text-xs font-bold text-white cursor-pointer'
+                          : 'rounded-xl border border-[#E6DAE9] bg-[#FCF9FD] py-2.5 font-mono-num text-xs font-semibold text-[#4B3B54] hover:border-[#7B1E7A] cursor-pointer'
                       }
                     >
                       {formatSAR(val, locale)}
@@ -203,19 +185,19 @@ export function AffiliatePage({ locale, onOpenBooking }: AffiliatePageProps) {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[#E216CF]/40 bg-white/[0.06] p-5 text-center space-y-1">
-                <div className="text-xs text-[#E4C9F0]">
+              <div className="rounded-2xl border border-[#E5D4EC] bg-[#FCF8FD] p-5 text-center space-y-1">
+                <div className="text-xs font-medium text-[#6B5A75]">
                   {locale === 'ar'
-                    ? 'العائد الشهري التقديري (عمولة ١٥٪)'
-                    : 'Estimated Monthly Reward (15% Tier)'}
+                    ? 'العائد الشهري التقديري (حتى ٢٠٪)'
+                    : 'Estimated Monthly Payout (Up to 20%)'}
                 </div>
-                <div className="font-mono-num text-3xl sm:text-4xl font-bold text-white">
+                <div className="font-mono-num text-3xl sm:text-4xl font-bold text-[#7B1E7A]">
                   {formatSAR(estimatedMonthly, locale)}
                 </div>
-                <div className="text-[11px] text-[#C9A574]">
+                <div className="text-[11px] font-semibold text-[#9A784C]">
                   {locale === 'ar'
-                    ? 'ترتفع النسبة إلى ٢٠٪ لشركاء الأداء المتميز'
-                    : 'Scales up to 20% for top-performing ambassadors'}
+                    ? 'تحويل بنكي شهري منتظم + لوحة تحكم فورية'
+                    : 'Regular monthly bank transfer + real-time dashboard'}
                 </div>
               </div>
 
@@ -226,14 +208,14 @@ export function AffiliatePage({ locale, onOpenBooking }: AffiliatePageProps) {
                     type: 'affiliate',
                     service:
                       locale === 'ar'
-                        ? 'الانضمام لبرنامج التسويق بالعمولة · توب بيوتي'
-                        : 'Join Top Beauty Affiliate Program',
+                        ? 'طلب انضمام لبرنامج شريكات النجاح — Top Beauty'
+                        : 'Join Top Beauty Success Partners Program',
                   })
                 }
-                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-white py-3.5 text-sm font-bold text-[#120618] hover:bg-[#FAF0FD] transition-colors cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#7B1E7A] py-3.5 text-sm font-bold text-white hover:bg-[#631662] transition-colors shadow-sm cursor-pointer"
               >
-                <Sparkles className="h-4 w-4 text-[#7A0C6F]" />
-                <span>{locale === 'ar' ? 'قدّم طلب الانضمام الآن' : 'Submit Affiliate Application'}</span>
+                <Sparkles className="h-4 w-4 text-[#F6DDF8]" />
+                <span>{SUCCESS_PARTNERS_COPY.ctaButton[locale]}</span>
               </button>
             </div>
           </div>

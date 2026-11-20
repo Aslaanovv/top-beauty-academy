@@ -9,7 +9,7 @@ interface BrandLogoProps {
 }
 
 export function BrandLogo({
-  variant = 'dark',
+  variant = 'light',
   size = 'md',
   subtitle,
   showText = false,
@@ -37,11 +37,16 @@ export function BrandLogo({
         className={cn(sizeClass, 'object-contain shrink-0 select-none')}
       />
       {(subtitle || showText) && (
-        <div className="hidden sm:block leading-tight border-s border-current/15 ps-3">
+        <div
+          className={cn(
+            'hidden sm:block leading-tight border-s ps-3',
+            variant === 'dark' ? 'border-white/15' : 'border-[#E8DCEB]'
+          )}
+        >
           <div
             className={cn(
               'text-xs font-bold tracking-wider',
-              variant === 'dark' ? 'text-[#FAF5FC]' : 'text-[#120618]'
+              variant === 'dark' ? 'text-[#FAF5FC]' : 'text-[#221229]'
             )}
           >
             توب بيوتي · TOP BEAUTY
@@ -50,7 +55,7 @@ export function BrandLogo({
             <div
               className={cn(
                 'mt-0.5 text-[10px] font-medium tracking-wide',
-                variant === 'dark' ? 'text-[#D6B8E2]' : 'text-[#7A0C6F]'
+                variant === 'dark' ? 'text-[#D6B8E2]' : 'text-[#7B1E7A]'
               )}
             >
               {subtitle}

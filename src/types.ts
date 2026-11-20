@@ -17,6 +17,12 @@ export interface BilingualText {
   en: string
 }
 
+export interface SplitHeadline {
+  before: BilingualText
+  accent: BilingualText
+  after?: BilingualText
+}
+
 export type InquiryType = 'course' | 'partnership' | 'corporate' | 'affiliate' | 'general'
 
 export interface BookingPrefill {
@@ -39,6 +45,17 @@ export interface ServicePillar {
   image: string
 }
 
+export interface SubscriptionPackage {
+  id: 'tamayuz' | 'economy'
+  badge: BilingualText
+  name: BilingualText
+  priceBefore: number
+  priceAfter: number
+  featured?: boolean
+  summary: BilingualText
+  perks: BilingualText[]
+}
+
 export interface CourseItem {
   id: string
   trackId: CourseTrackId
@@ -51,6 +68,7 @@ export interface CourseItem {
   location: BilingualText
   level: BilingualText
   price: number
+  originalPrice?: number
   accredited: boolean
   featured?: boolean
   image: string
@@ -61,21 +79,42 @@ export interface CourseItem {
 export interface TrainerCertificate {
   title: BilingualText
   issuer?: BilingualText
+  year?: string
   image?: string
+}
+
+export interface TrainerSocialLinks {
+  tiktok?: string
+  facebook?: string
+  instagram?: string
 }
 
 export interface TrainerItem {
   id: string
+  featuredLead?: boolean
   name: BilingualText
   role: BilingualText
   trackId: CourseTrackId
   trackLabel: BilingualText
+  specialtiesLine: BilingualText
   origin: BilingualText
   experience: BilingualText
+  personalQuote: BilingualText
+  teaserBio: BilingualText
   bio: BilingualText
+  credentialsSummary?: BilingualText
   highlights: BilingualText[]
+  clinicalSpecialties?: BilingualText[]
   certificates?: TrainerCertificate[]
+  socials?: TrainerSocialLinks
   image: string
+}
+
+export interface GuestMasterItem {
+  id: string
+  name: BilingualText
+  specialty: BilingualText
+  country: BilingualText
 }
 
 export interface PortfolioProject {
@@ -100,12 +139,14 @@ export interface PartnerItem {
   description: BilingualText
   collaborationAreas: BilingualText[]
   logo: string
+  logoLight: string
 }
 
 export interface BlogPostItem {
   id: string
   slug: string
-  category: CourseTrackId | 'events'
+  audience: 'trainees' | 'clients'
+  category: CourseTrackId | 'events' | 'career'
   categoryLabel: BilingualText
   title: BilingualText
   excerpt: BilingualText

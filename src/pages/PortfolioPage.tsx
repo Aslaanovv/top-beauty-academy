@@ -70,7 +70,7 @@ export function PortfolioPage({ locale, onOpenBooking }: PortfolioPageProps) {
                       <span>{project.category[locale]}</span>
                     </div>
 
-                    <h2 className="text-lg sm:text-2xl font-bold text-[#221229] leading-snug">
+                    <h2 className="text-lg sm:text-2xl font-bold text-[#221229] leading-relaxed">
                       {project.title[locale]}
                     </h2>
 

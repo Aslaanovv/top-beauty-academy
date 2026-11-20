@@ -65,8 +65,8 @@ export function AccreditationsPage({ locale, onOpenBooking }: AccreditationsPage
         locale={locale}
         sectionCode={locale === 'ar' ? 'الاعتمادات والشهادات' : 'ACCREDITATIONS & CERTIFICATES'}
         splitHeadline={{
-          before: { ar: 'اعتماد وطني موثوق و', en: 'Official national recognition & ' },
-          accent: { ar: '٤ شهادات دولية', en: '4 international certificates' },
+          before: { ar: 'اعتماد وطني موثوق ', en: 'Official national recognition & ' },
+          accent: { ar: 'و٤ شهادات دولية', en: '4 international certificates' },
           after: { ar: ' ترفع اسمك بثقة', en: ' for every trainee.' },
         }}
         subtitle={
@@ -92,9 +92,9 @@ export function AccreditationsPage({ locale, onOpenBooking }: AccreditationsPage
                 <EditorialHeading
                   locale={locale}
                   as="h2"
-                  before={locale === 'ar' ? 'شهادة معتمدة من TVTC + ' : 'Official TVTC Accreditation + '}
-                  accent={locale === 'ar' ? '٤ شهادات دولية لكل مشتركة' : '4 International Certificates'}
-                  className="text-2xl sm:text-4xl"
+                  before={locale === 'ar' ? 'شهادة معتمدة من TVTC ' : 'Official TVTC Accreditation '}
+                  accent={locale === 'ar' ? 'ومعها ٤ شهادات دولية لكل مشتركة' : '+ 4 International Certificates'}
+                  className="text-2xl sm:text-[34px]"
                 />
                 <p className="text-sm sm:text-base leading-relaxed text-[#5A4A63]">
                   {locale === 'ar'

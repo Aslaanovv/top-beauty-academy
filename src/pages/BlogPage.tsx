@@ -163,7 +163,7 @@ export function BlogPage({ locale, onOpenBooking }: BlogPageProps) {
 
                       <h2
                         onClick={() => setActivePost(post)}
-                        className="text-base sm:text-lg font-bold text-[#221229] leading-snug group-hover:text-[#7B1E7A] transition-colors cursor-pointer"
+                        className="text-base sm:text-lg font-bold text-[#221229] leading-relaxed group-hover:text-[#7B1E7A] transition-colors cursor-pointer"
                       >
                         {post.title[locale]}
                       </h2>

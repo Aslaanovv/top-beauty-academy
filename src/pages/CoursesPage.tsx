@@ -73,8 +73,8 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
       {/* 1. SUBSCRIPTION PACKAGES & TOP NIQATI LOYALTY (محتو اضافي.pdf PAGE 1 & 2) */}
       <section className="bg-white py-14 sm:py-18 border-b border-[#EFE8F3]">
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
-          <div className="max-w-2xl mb-9 sm:mb-11">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#8B2386] mb-2">
+          <div className="max-w-3xl mb-9 sm:mb-11">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#8B2386] mb-3">
               <Gift className="h-4 w-4" />
               <span>
                 {locale === 'ar' ? 'باقات الاشتراك الحصرية وبرنامج توب نقاطي' : 'Subscription Packages & Top Niqati'}
@@ -83,9 +83,9 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
             <EditorialHeading
               locale={locale}
               as="h2"
-              before={locale === 'ar' ? 'اختاري الباقة المناسبة لكِ واستمتعي بـ ' : 'Choose your package & unlock '}
-              accent={locale === 'ar' ? '٥٠٠ ريال رصيد ترحيبي' : '500 SAR welcome credit'}
-              className="text-2xl sm:text-4xl"
+              before={locale === 'ar' ? 'اختاري الباقة المناسبة لكِ واستمتعي ' : 'Choose your package & unlock '}
+              accent={locale === 'ar' ? 'برصيد ترحيبي ٥٠٠ ريال' : '500 SAR welcome credit'}
+              className="text-2xl sm:text-[34px]"
             />
           </div>
 
@@ -287,7 +287,7 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
                       </span>
                     </div>
 
-                    <h3 className="text-lg sm:text-xl font-bold text-[#221229] leading-snug">
+                    <h3 className="text-lg sm:text-xl font-bold text-[#221229] leading-relaxed">
                       {course.title[locale]}
                     </h3>
 

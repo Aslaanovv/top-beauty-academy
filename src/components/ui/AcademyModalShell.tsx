@@ -67,7 +67,7 @@ export function AcademyModalShell({
                           <span className="truncate">{badge}</span>
                         </div>
                       )}
-                      <Dialog.Title className="text-base sm:text-xl font-bold leading-snug text-[#221229]">
+                      <Dialog.Title className="text-base sm:text-xl font-bold leading-relaxed text-[#221229]">
                         {title}
                       </Dialog.Title>
                       {description && (

@@ -39,7 +39,7 @@ export function BrandLogo({
       {(subtitle || showText) && (
         <div
           className={cn(
-            'hidden sm:block leading-tight border-s ps-3',
+            'hidden sm:block leading-normal border-s ps-3',
             variant === 'dark' ? 'border-white/15' : 'border-[#E8DCEB]'
           )}
         >

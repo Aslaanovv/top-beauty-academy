@@ -1053,7 +1053,7 @@ export const BLOG_POSTS: BlogPostItem[] = [
     },
     excerpt: {
       ar: 'دليل مخصص للعميلات للعناية بالبشرة الحنطية الخليجية في أجواء الصيف الحارة، واختيار الدرجات والترطيب الذي يبرز دفء وجمال بشرتك.',
-      en: 'A dedicated client guide to caring for warm wheatish complexions in Saudi summer heat—preserving glow, hydration, andundertone harmony.',
+      en: 'A dedicated client guide to caring for warm wheatish complexions in Saudi summer heat—preserving glow, hydration, and undertone harmony.',
     },
     readTime: { ar: '٤ دقائق قراءة', en: '4 min read' },
     date: { ar: '٢٠٢٦', en: '2026' },

@@ -12,9 +12,11 @@ interface EditorialHeadingProps {
 }
 
 /**
- * Implements the exact Copywriter Typography & Visual Hierarchy Guideline:
- * - Arabic: Amiri (Regular) for main headline + Aref Ruqaa (Regular) in soft purple (#8B2386) for emphasis
- * - English: Playfair Display (Regular) for main headline + Playfair Display (Italic) in soft purple (#8B2386) for emphasis
+ * Harmonized Bilingual Editorial Heading:
+ * - Arabic: Unified IBM Plex Sans Arabic on a single dead-level baseline (`display: inline`,
+ *   natural word spacing, balanced line wrapping, generous 1.62 line-height, regal plum highlight).
+ * - English: Playfair Display Regular + Playfair Display Italic (`display: inline`, 1.28 line-height).
+ * - Places `className` BEFORE line-height classes so `tailwind-merge` never strips line-height.
  */
 export function EditorialHeading({
   locale,
@@ -27,29 +29,48 @@ export function EditorialHeading({
 }: EditorialHeadingProps) {
   const isAr = locale === 'ar'
 
+  const cleanBefore = before ? before.trimEnd() : ''
+  const cleanAccent = accent ? accent.trim() : ''
+  const cleanAfter = after ? after.trimStart() : ''
+
+  // Add natural single space between pieces unless English em-dash or punctuation attaches directly
+  const spaceBeforeAccent =
+    cleanBefore && cleanAccent && !cleanBefore.endsWith('—') ? ' ' : ''
+  const spaceAfterAccent =
+    cleanAccent &&
+    cleanAfter &&
+    !cleanAccent.endsWith('—') &&
+    !cleanAfter.startsWith('.') &&
+    !cleanAfter.startsWith('،') &&
+    !cleanAfter.startsWith(',')
+      ? ' '
+      : ''
+
   return (
     <Tag
       className={cn(
+        className,
         isAr
-          ? 'font-headline-ar font-normal leading-[1.48] text-[#221229]'
-          : 'font-headline-en font-normal leading-[1.24] tracking-tight text-[#221229]',
-        className
+          ? 'editorial-heading-ar font-headline-ar font-semibold text-[#221229] leading-[1.62] text-balance'
+          : 'editorial-heading-en font-headline-en font-medium text-[#221229] leading-[1.28] tracking-[-0.01em] text-balance'
       )}
     >
-      {before && <span>{before}</span>}
-      {accent && (
+      {cleanBefore && <span>{cleanBefore}</span>}
+      {spaceBeforeAccent}
+      {cleanAccent && (
         <span
           className={cn(
             isAr
-              ? 'font-accent-ar font-normal text-[#8B2386] inline-block mx-1'
-              : 'font-headline-en italic font-normal text-[#8B2386]',
+              ? 'font-bold text-[#8B2386]'
+              : 'font-headline-en italic font-semibold text-[#8B2386]',
             accentClassName
           )}
         >
-          {accent}
+          {cleanAccent}
         </span>
       )}
-      {after && <span>{after}</span>}
+      {spaceAfterAccent}
+      {cleanAfter && <span>{cleanAfter}</span>}
     </Tag>
   )
 }

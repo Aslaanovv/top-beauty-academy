@@ -17,6 +17,11 @@ import {
   BRAND_CONTACT,
   SUBSCRIPTION_PACKAGES,
 } from '../../data/academyData'
+import {
+  buildWhatsAppLeadHref,
+  logLeadToSheet,
+  openWhatsAppLead,
+} from '../../lib/leadSubmit'
 import { cn, formatSAR } from '../../lib/utils'
 import type { BookingPrefill, InquiryType, Locale } from '../../types'
 import { AcademyModalShell } from '../ui/AcademyModalShell'

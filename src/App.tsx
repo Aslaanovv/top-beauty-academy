@@ -6,6 +6,7 @@ import { RegistrationModal } from './components/modals/RegistrationModal'
 import { NAV_ITEMS } from './data/academyData'
 import { RouterProvider, forceScrollToTop, useRouter } from './lib/router'
 import { HomePage } from './pages/HomePage'
+import { PreviewRibbon } from './components/ui/PreviewRibbon'
 import type { BookingPrefill, Locale } from './types'
 
 const AboutPage = lazy(() =>
@@ -145,6 +146,8 @@ function AcademyShell() {
         locale={locale}
         prefill={bookingPrefill}
       />
+
+      <PreviewRibbon />
     </div>
   )
 }

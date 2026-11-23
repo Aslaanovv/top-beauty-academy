@@ -16,6 +16,7 @@ import {
   BRAND_CONTACT,
   SUBSCRIPTION_PACKAGES,
 } from '../data/academyData'
+import { logLeadToSheet, openWhatsAppLead } from '../lib/leadSubmit'
 import { cn, formatSAR } from '../lib/utils'
 import type { InquiryType, Locale } from '../types'
 
@@ -47,6 +48,14 @@ export function ContactPage({ locale }: ContactPageProps) {
     )
   }
 
+  const INQUIRY_TYPE_LABELS: Record<InquiryType, { ar: string; en: string }> = {
+    course: { ar: 'باقات الدورات والبطولة', en: 'Packages & Courses' },
+    corporate: { ar: 'دورات خاصة للصالونات', en: 'Private Salon Courses' },
+    affiliate: { ar: 'شريكات النجاح', en: 'Success Partners' },
+    partnership: { ar: 'رعاية تجارية', en: 'Brand Sponsorship' },
+    general: { ar: 'استفسار عام', en: 'General Inquiry' },
+  }
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     if (!name.trim() || !phone.trim()) {
@@ -57,6 +66,19 @@ export function ContactPage({ locale }: ContactPageProps) {
       )
       return
     }
+    const payload = {
+      source: 'contact-page' as const,
+      inquiryType: INQUIRY_TYPE_LABELS[inquiryType][locale],
+      program: inquiryType === 'course' ? subject : undefined,
+      name,
+      phone,
+      email: email || undefined,
+      organization: inquiryType === 'course' ? undefined : subject || undefined,
+      notes: message || undefined,
+    }
+    // Synchronous user-gesture window: open WhatsApp first, then log the lead.
+    openWhatsAppLead(payload, locale, BRAND_CONTACT.whatsappUrl)
+    logLeadToSheet(payload)
     setSent(true)
     toast.success(
       locale === 'ar'

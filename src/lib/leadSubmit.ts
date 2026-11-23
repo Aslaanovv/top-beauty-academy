@@ -17,7 +17,7 @@ export interface LeadPayload {
   /** Localized inquiry-type label, e.g. "باقات الدورات والبطولة" */
   inquiryType: string
   /** Selected package / program / subject line */
-  program: string
+  program?: string
   name: string
   phone: string
   email?: string

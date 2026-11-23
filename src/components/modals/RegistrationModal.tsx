@@ -73,6 +73,19 @@ export function RegistrationModal({
     }
   }, [open, prefill, defaultPackageLabel])
 
+  const buildLeadPayload = () => ({
+    source: 'registration-modal' as const,
+    inquiryType:
+      INQUIRY_TYPES.find((t) => t.id === inquiryType)?.label[locale] || inquiryType,
+    program: selectedProgram,
+    name,
+    phone,
+    email: email || undefined,
+    city: city || undefined,
+    organization: organization || undefined,
+    notes: notes || undefined,
+  })
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     if (!name.trim() || !phone.trim()) {
@@ -83,6 +96,10 @@ export function RegistrationModal({
       )
       return
     }
+    const payload = buildLeadPayload()
+    // Synchronous user-gesture window: open WhatsApp first, then log the lead.
+    openWhatsAppLead(payload, locale, BRAND_CONTACT.whatsappUrl)
+    logLeadToSheet(payload)
     setSubmitted(true)
     toast.success(
       locale === 'ar'
@@ -91,17 +108,11 @@ export function RegistrationModal({
     )
   }
 
-  const whatsappDirectHref = (() => {
-    const msg =
-      locale === 'ar'
-        ? `مرحباً أكاديمية توب بيوتي،\nالاسم: ${name || '—'}\nنوع الطلب: ${
-            INQUIRY_TYPES.find((t) => t.id === inquiryType)?.label.ar || ''
-          }\nالباقة / البرنامج: ${selectedProgram}\nأرغب في استكمال الحجز والاستشارة.`
-        : `Hello Top Beauty Academy,\nName: ${name || '—'}\nInquiry: ${
-            INQUIRY_TYPES.find((t) => t.id === inquiryType)?.label.en || ''
-          }\nPackage/Program: ${selectedProgram}`
-    return `${BRAND_CONTACT.whatsappUrl}?text=${encodeURIComponent(msg)}`
-  })()
+  const whatsappDirectHref = buildWhatsAppLeadHref(
+    buildLeadPayload(),
+    locale,
+    BRAND_CONTACT.whatsappUrl
+  )
 
   const inputBaseClass =
     'w-full rounded-xl border border-[#E2D5EA] bg-[#FCF9FD] py-3 text-base sm:text-sm text-[#221229] placeholder:text-[#9888A1] outline-none focus:border-[#7B1E7A] focus:bg-white transition-colors'

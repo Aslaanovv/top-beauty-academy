@@ -3,9 +3,7 @@ import {
   CheckCircle2,
   Copy,
   FileDown,
-  Camera,
   Mail,
-  Music2,
   MapPin,
   MessageCircle,
   Phone,
@@ -21,6 +19,7 @@ import {
 import { logLeadToSheet } from '../lib/leadSubmit'
 import { cn, formatSAR } from '../lib/utils'
 import type { InquiryType, Locale } from '../types'
+import { InstagramIcon, TikTokIcon } from '../components/ui/SocialIcons'
 
 interface ContactPageProps {
   locale: Locale
@@ -179,7 +178,7 @@ export function ContactPage({ locale }: ContactPageProps) {
                       rel="noopener noreferrer"
                       className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#DFCEE8] bg-white px-3 py-2.5 text-xs font-bold text-[#3B2546] hover:border-[#7B1E7A] hover:text-[#7B1E7A]"
                     >
-                      <Camera className="h-4 w-4" />
+                      <InstagramIcon className="h-4 w-4" />
                       <span>Instagram · @topbeauty.aca</span>
                     </a>
                     <a
@@ -188,7 +187,7 @@ export function ContactPage({ locale }: ContactPageProps) {
                       rel="noopener noreferrer"
                       className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#DFCEE8] bg-white px-3 py-2.5 text-xs font-bold text-[#3B2546] hover:border-[#7B1E7A] hover:text-[#7B1E7A]"
                     >
-                      <Music2 className="h-4 w-4" />
+                      <TikTokIcon className="h-4 w-4" />
                       <span>TikTok · @topbeauty.aca</span>
                     </a>
                   </div>

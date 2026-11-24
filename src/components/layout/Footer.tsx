@@ -3,9 +3,7 @@ import {
   ArrowUp,
   Award,
   FileDown,
-  Camera,
   Mail,
-  Music2,
   MapPin,
   MessageCircle,
   Phone,
@@ -15,6 +13,7 @@ import { BRAND_CONTACT, HOME_COPY, NAV_ITEMS, SERVICE_PILLARS } from '../../data
 import { AppLink } from '../../lib/router'
 import type { BookingPrefill, Locale } from '../../types'
 import { BrandLogo } from '../ui/BrandLogo'
+import { InstagramIcon, TikTokIcon } from '../ui/SocialIcons'
 
 interface FooterProps {
   locale: Locale
@@ -149,7 +148,7 @@ export function Footer({ locale, onOpenBooking }: FooterProps) {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-xl border border-[#E6DAE9] bg-white px-3 py-2 text-[#3B2546] hover:border-[#7B1E7A] hover:text-[#7B1E7A] transition-colors"
                 >
-                  <Camera className="h-4 w-4" />
+                  <InstagramIcon className="h-4 w-4" />
                   <span>Instagram · @topbeauty.aca</span>
                 </a>
                 <a
@@ -158,7 +157,7 @@ export function Footer({ locale, onOpenBooking }: FooterProps) {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-xl border border-[#E6DAE9] bg-white px-3 py-2 text-[#3B2546] hover:border-[#7B1E7A] hover:text-[#7B1E7A] transition-colors"
                 >
-                  <Music2 className="h-4 w-4" />
+                  <TikTokIcon className="h-4 w-4" />
                   <span>TikTok · @topbeauty.aca</span>
                 </a>
               </div>

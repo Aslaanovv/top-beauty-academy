@@ -1,0 +1,5 @@
+# Excluded from Vercel CLI uploads — the build re-creates dist on the server
+dist
+docs
+graphify-out
+.vercel

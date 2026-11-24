@@ -146,9 +146,8 @@ export function Navbar({ locale, onToggleLocale, onOpenBooking }: NavbarProps) {
                   type: 'course',
                   service:
                     locale === 'ar'
-                      ? 'باقة تميّز — 2,499 ريال (شاملة 4 شهادات دولية + شهادة TVTC)'
-                      : 'Tamayuz Package — 2,499 SAR (4 International Certs + TVTC)',
-                  price: 2499,
+                      ? 'حجز استشارة أكاديمية لاختيار المسار والباقة'
+                      : 'Book Academic Consultation',
                 })
               }
               className="inline-flex items-center gap-1.5 rounded-xl bg-[#7B1E7A] px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs font-bold text-white shadow-[0_6px_18px_rgba(123,30,122,0.22)] hover:bg-[#631662] transition-all cursor-pointer"
@@ -262,9 +261,8 @@ export function Navbar({ locale, onToggleLocale, onOpenBooking }: NavbarProps) {
                         type: 'course',
                         service:
                           locale === 'ar'
-                            ? 'باقة تميّز — 2,499 ريال'
-                            : 'Tamayuz Package — 2,499 SAR',
-                        price: 2499,
+                            ? 'حجز استشارة أكاديمية لاختيار المسار والباقة'
+                            : 'Book Academic Consultation',
                       })
                     }, 60)
                   }}

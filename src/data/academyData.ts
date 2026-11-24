@@ -470,14 +470,15 @@ export const PRIVATE_SALON_COURSES = {
 
 export const TRAINING_CITIES: Array<{ id: TrainingCityId; label: BilingualText }> = [
   { id: 'riyadh', label: { ar: 'الرياض', en: 'Riyadh' } },
-  { id: 'al-ahsa', label: { ar: 'الأحساء', en: 'Al Ahsa' } },
-  { id: 'khobar', label: { ar: 'الخبر', en: 'Al Khobar' } },
-  { id: 'jeddah', label: { ar: 'جدة', en: 'Jeddah' } },
+  // Current cohort is Riyadh-only — re-enable these when new city events are scheduled:
+  // { id: 'al-ahsa', label: { ar: 'الأحساء', en: 'Al Ahsa' } },
+  // { id: 'khobar', label: { ar: 'الخبر', en: 'Al Khobar' } },
+  // { id: 'jeddah', label: { ar: 'جدة', en: 'Jeddah' } },
 ]
 
 export const TRAINING_COHORT_WINDOW: BilingualText = {
-  ar: 'من ٧ إلى ٢٨ ديسمبر ٢٠٢٦ · ثلاثة أيام تدريبية في كل مدينة. الموعد الدقيق يظهر في صفحة التذاكر.',
-  en: '7–28 December 2026 · three training days per city. The exact dates will appear on the ticket page.',
+  ar: 'من ٧ إلى ٢٨ ديسمبر ٢٠٢٦ · ثلاثة أيام تدريبية في الرياض. الموعد الدقيق يظهر في صفحة التذاكر.',
+  en: '7–28 December 2026 · three training days in Riyadh. The exact dates will appear on the ticket page.',
 }
 
 // Ticket URLs are intentionally empty until the team supplies the official checkout links.
@@ -492,14 +493,14 @@ export function getTicketCheckoutUrl(programId: string, cityId: TrainingCityId) 
   return PROGRAM_CITY_TICKET_CHECKOUT_URLS[programId]?.[cityId] || CITY_TICKET_CHECKOUT_URLS[cityId] || ''
 }
 
-const MULTI_CITY_LOCATION: BilingualText = {
-  ar: 'الرياض، الأحساء، الخبر، جدة',
-  en: 'Riyadh, Al Ahsa, Al Khobar & Jeddah',
+const RIYADH_LOCATION: BilingualText = {
+  ar: 'الرياض',
+  en: 'Riyadh',
 }
 
 const CURRENT_COHORT_SCHEDULE: BilingualText = {
-  ar: '٣ أيام تدريبية بين ٧ و٢٨ ديسمبر ٢٠٢٦؛ يختلف الموعد الدقيق حسب المدينة.',
-  en: '3 training days between 7 and 28 December 2026; exact dates vary by city.',
+  ar: '٣ أيام تدريبية بين ٧ و٢٨ ديسمبر ٢٠٢٦ في الرياض؛ الموعد الدقيق يظهر في صفحة التذاكر.',
+  en: '3 training days between 7 and 28 December 2026 in Riyadh; exact dates appear on the ticket page.',
 }
 
 export const ACADEMY_COURSES: CourseItem[] = [

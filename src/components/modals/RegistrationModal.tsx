@@ -525,8 +525,8 @@ export function RegistrationModal({
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#7B1E7A]" />
               <span>
                 {locale === 'ar'
-                  ? 'المدن المتاحة: الرياض، الأحساء، الخبر، جدة. بيانات التسجيل والدفع تُستكمل داخل منصة التذاكر الخارجية.'
-                  : 'Cities: Riyadh, Al Ahsa, Al Khobar, and Jeddah. Registration details and payment are completed on the external ticket platform.'}
+                  ? 'المحطة الحالية: الرياض. بيانات التسجيل والدفع تُستكمل داخل منصة التذاكر الخارجية.'
+                  : 'Current stop: Riyadh. Registration details and payment are completed on the external ticket platform.'}
               </span>
             </div>
           </div>

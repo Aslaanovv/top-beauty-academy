@@ -13,7 +13,7 @@ interface EditorialHeadingProps {
 
 /**
  * Harmonized Bilingual Editorial Heading:
- * - Arabic: Unified IBM Plex Sans Arabic on a single dead-level baseline (`display: inline`,
+ * - Arabic: Amiri on a single dead-level baseline (`display: inline`,
  *   natural word spacing, balanced line wrapping, generous 1.62 line-height, regal plum highlight).
  * - English: Playfair Display Regular + Playfair Display Italic (`display: inline`, 1.28 line-height).
  * - Places `className` BEFORE line-height classes so `tailwind-merge` never strips line-height.

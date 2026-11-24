@@ -3,20 +3,22 @@ import {
   CheckCircle2,
   Copy,
   FileDown,
+  Camera,
   Mail,
+  Music2,
   MapPin,
   MessageCircle,
   Phone,
-  Send,
 } from 'lucide-react'
 import { toast } from 'sonner'
 import { PageHero } from '../components/ui/PageHero'
 import {
   ABOUT_CONTENT,
+  ACADEMY_COURSES,
   BRAND_CONTACT,
   SUBSCRIPTION_PACKAGES,
 } from '../data/academyData'
-import { logLeadToSheet, openWhatsAppLead } from '../lib/leadSubmit'
+import { logLeadToSheet } from '../lib/leadSubmit'
 import { cn, formatSAR } from '../lib/utils'
 import type { InquiryType, Locale } from '../types'
 
@@ -29,13 +31,26 @@ export function ContactPage({ locale }: ContactPageProps) {
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [email, setEmail] = useState('')
-  const [subject, setSubject] = useState(() => SUBSCRIPTION_PACKAGES[0].name[locale])
+  const [subject, setSubject] = useState(() => ACADEMY_COURSES[0]?.title[locale] || '')
   const [message, setMessage] = useState('')
-  const [sent, setSent] = useState(false)
+  const [showingDraft, setShowingDraft] = useState(false)
+
+  const inquiryLabels: Record<InquiryType, { ar: string; en: string }> = {
+    course: { ar: 'المسارات والدورات', en: 'courses and learning paths' },
+    corporate: { ar: 'الدورات الخاصة للصالونات', en: 'private salon courses' },
+    affiliate: { ar: 'برنامج شريكات النجاح', en: 'the Success Partners program' },
+    partnership: { ar: 'الرعاية والشراكة التجارية', en: 'brand sponsorship and partnerships' },
+    general: { ar: 'استفسار عام', en: 'a general inquiry' },
+  }
+  const contactWhatsappMessage =
+    locale === 'ar'
+      ? `مرحباً أكاديمية توب بيوتي، لدي استفسار عن ${inquiryLabels[inquiryType].ar}.\nالاسم: ${name}\nرقم التواصل: ${phone}\n${email ? `البريد الإلكتروني: ${email}\n` : ''}الموضوع: ${subject}\nالتفاصيل: ${message || 'لا توجد تفاصيل إضافية'}`
+      : `Hello Top Beauty Academy, I have a question about ${inquiryLabels[inquiryType].en}.\nName: ${name}\nPhone: ${phone}\n${email ? `Email: ${email}\n` : ''}Subject: ${subject}\nDetails: ${message || 'No additional details'}`
+  const contactWhatsappUrl = `${BRAND_CONTACT.whatsappUrl}?text=${encodeURIComponent(contactWhatsappMessage)}`
 
   useEffect(() => {
     if (inquiryType === 'course') {
-      setSubject(SUBSCRIPTION_PACKAGES[0].name[locale])
+      setSubject(ACADEMY_COURSES[0]?.title[locale] || '')
     } else {
       setSubject('')
     }
@@ -48,14 +63,6 @@ export function ContactPage({ locale }: ContactPageProps) {
     )
   }
 
-  const INQUIRY_TYPE_LABELS: Record<InquiryType, { ar: string; en: string }> = {
-    course: { ar: 'باقات الدورات والبطولة', en: 'Packages & Courses' },
-    corporate: { ar: 'دورات خاصة للصالونات', en: 'Private Salon Courses' },
-    affiliate: { ar: 'شريكات النجاح', en: 'Success Partners' },
-    partnership: { ar: 'رعاية تجارية', en: 'Brand Sponsorship' },
-    general: { ar: 'استفسار عام', en: 'General Inquiry' },
-  }
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     if (!name.trim() || !phone.trim()) {
@@ -66,25 +73,17 @@ export function ContactPage({ locale }: ContactPageProps) {
       )
       return
     }
-    const payload = {
-      source: 'contact-page' as const,
-      inquiryType: INQUIRY_TYPE_LABELS[inquiryType][locale],
+    logLeadToSheet({
+      source: 'contact-page',
+      inquiryType: inquiryLabels[inquiryType][locale],
       program: inquiryType === 'course' ? subject : undefined,
       name,
       phone,
       email: email || undefined,
       organization: inquiryType === 'course' ? undefined : subject || undefined,
       notes: message || undefined,
-    }
-    // Synchronous user-gesture window: open WhatsApp first, then log the lead.
-    openWhatsAppLead(payload, locale, BRAND_CONTACT.whatsappUrl)
-    logLeadToSheet(payload)
-    setSent(true)
-    toast.success(
-      locale === 'ar'
-        ? 'تم إرسال رسالتك بنجاح! سيتواصل معك فريق توب بيوتي قريباً'
-        : 'Message sent! The Top Beauty team will reach out shortly'
-    )
+    })
+    setShowingDraft(true)
   }
 
   const fieldClass =
@@ -142,6 +141,12 @@ export function ContactPage({ locale }: ContactPageProps) {
                   <div dir="ltr" className="font-mono-num text-lg font-bold text-[#221229]">
                     {BRAND_CONTACT.phoneDisplay}
                   </div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#756681]">
+                    <span>{locale === 'ar' ? 'للاتصال من خارج المملكة' : 'Outside Saudi Arabia'}</span>
+                    <span dir="ltr" className="font-mono-num font-semibold text-[#493856]">
+                      {BRAND_CONTACT.phoneInternationalDisplay}
+                    </span>
+                  </div>
                   <div className="grid grid-cols-2 gap-2">
                     <a
                       href={`tel:${BRAND_CONTACT.phoneRaw}`}
@@ -158,6 +163,33 @@ export function ContactPage({ locale }: ContactPageProps) {
                     >
                       <MessageCircle className="h-3.5 w-3.5" />
                       <span>{locale === 'ar' ? 'واتساب مباشر' : 'WhatsApp'}</span>
+                    </a>
+                  </div>
+                </div>
+
+                {/* Official social channels */}
+                <div className="rounded-2xl border border-[#EFE6F4] bg-[#FCF9FD] p-4 space-y-3">
+                  <h3 className="text-xs font-bold text-[#7B1E7A]">
+                    {locale === 'ar' ? 'حساباتنا الرسمية' : 'Official Social Channels'}
+                  </h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <a
+                      href={BRAND_CONTACT.socialLinks.instagram}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#DFCEE8] bg-white px-3 py-2.5 text-xs font-bold text-[#3B2546] hover:border-[#7B1E7A] hover:text-[#7B1E7A]"
+                    >
+                      <Camera className="h-4 w-4" />
+                      <span>Instagram · @topbeauty.aca</span>
+                    </a>
+                    <a
+                      href={BRAND_CONTACT.socialLinks.tiktok}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#DFCEE8] bg-white px-3 py-2.5 text-xs font-bold text-[#3B2546] hover:border-[#7B1E7A] hover:text-[#7B1E7A]"
+                    >
+                      <Music2 className="h-4 w-4" />
+                      <span>TikTok · @topbeauty.aca</span>
                     </a>
                   </div>
                 </div>
@@ -227,7 +259,7 @@ export function ContactPage({ locale }: ContactPageProps) {
 
             {/* Interactive Contact & Consultation Form */}
             <div className="lg:col-span-7 rounded-3xl border border-[#EAE0EF] bg-white p-6 sm:p-10 shadow-2xs">
-              {!sent ? (
+              {!showingDraft ? (
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div>
                     <h2 className="text-xl sm:text-2xl font-bold text-[#221229]">
@@ -235,15 +267,15 @@ export function ContactPage({ locale }: ContactPageProps) {
                     </h2>
                     <p className="mt-1 text-xs sm:text-sm text-[#63516E]">
                       {locale === 'ar'
-                        ? 'اختاري نوع الطلب وأكملي البيانات ليتواصل معكِ الفريق المختص بأسرع وقت.'
-                        : 'Select your inquiry type below and our team will respond promptly.'}
+                        ? 'أكملي البيانات وسيُجهّز الموقع رسالة واتساب لتراجعيها وترسليها بنفسك.'
+                        : 'Complete the details to prepare a WhatsApp message. You will review and send it yourself.'}
                     </p>
                   </div>
 
                   <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
                     {(
                       [
-                        { id: 'course', ar: 'باقات الدورات والبطولة', en: 'Packages & Courses' },
+                        { id: 'course', ar: 'المسارات والدورات', en: 'Courses & Paths' },
                         { id: 'corporate', ar: 'دورات خاصة للصالونات', en: 'Private Salon Courses' },
                         { id: 'affiliate', ar: 'شريكات النجاح', en: 'Success Partners' },
                         { id: 'partnership', ar: 'رعاية تجارية', en: 'Brand Sponsorship' },
@@ -334,11 +366,20 @@ export function ContactPage({ locale }: ContactPageProps) {
                           onChange={(e) => setSubject(e.target.value)}
                           className={fieldClass}
                         >
-                          {SUBSCRIPTION_PACKAGES.map((pkg) => (
-                            <option key={pkg.id} value={pkg.name[locale]}>
-                              {pkg.name[locale]} ({formatSAR(pkg.priceAfter, locale)})
-                            </option>
-                          ))}
+                          <optgroup label={locale === 'ar' ? 'المسارات التدريبية' : 'Training Paths'}>
+                            {ACADEMY_COURSES.map((course) => (
+                              <option key={course.id} value={course.title[locale]}>
+                                {course.title[locale]}
+                              </option>
+                            ))}
+                          </optgroup>
+                          <optgroup label={locale === 'ar' ? 'باقات الاشتراك' : 'Subscription Packages'}>
+                            {SUBSCRIPTION_PACKAGES.map((pkg) => (
+                              <option key={pkg.id} value={pkg.name[locale]}>
+                                {pkg.name[locale]} ({formatSAR(pkg.priceAfter, locale)})
+                              </option>
+                            ))}
+                          </optgroup>
                           <option value={locale === 'ar' ? 'بطولة توب بيوتي ٢٠٢٦' : 'Top Beauty Championship 2026'}>
                             {locale === 'ar' ? 'بطولة توب بيوتي ٢٠٢٦' : 'Top Beauty Championship 2026'}
                           </option>
@@ -379,12 +420,17 @@ export function ContactPage({ locale }: ContactPageProps) {
                     />
                   </div>
 
+                  <p className="text-[11px] leading-relaxed text-[#796887]">
+                    {locale === 'ar'
+                      ? 'يُسجَّل طلبك لدى أكاديمية توب بيوتي لمتابعته، وتُجهَّز رسالة واتساب لتراجعيها وترسليها بنفسك.'
+                      : 'Your request is logged with Top Beauty Academy so the team can follow up, and a WhatsApp draft is prepared for you to review and send yourself.'}
+                  </p>
                   <button
                     type="submit"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#7B1E7A] px-8 py-3.5 text-sm font-bold text-white shadow-sm hover:bg-[#631662] transition-all cursor-pointer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#7B1E7A] px-8 py-3.5 text-sm font-bold text-white shadow-sm hover:bg-[#631662] transition-all"
                   >
-                    <Send className="h-4 w-4" />
-                    <span>{locale === 'ar' ? 'إرسال الطلب الحين' : 'Send Message'}</span>
+                    <MessageCircle className="h-4 w-4" />
+                    <span>{locale === 'ar' ? 'مراجعة وتجهيز رسالة واتساب' : 'Prepare WhatsApp Message'}</span>
                   </button>
                 </form>
               ) : (
@@ -393,22 +439,28 @@ export function ContactPage({ locale }: ContactPageProps) {
                     <CheckCircle2 className="h-9 w-9" />
                   </div>
                   <h3 className="text-2xl font-bold text-[#221229]">
-                    {locale === 'ar' ? `شكراً لتواصلكِ يا ${name}` : `Thank you, ${name}`}
+                    {locale === 'ar' ? `رسالتك جاهزة يا ${name}` : `Your inquiry is ready, ${name}`}
                   </h3>
-                  <p className="mx-auto max-w-md text-sm text-[#5A4A63]">
+                  <p className="mx-auto max-w-md text-sm leading-relaxed text-[#5A4A63]">
                     {locale === 'ar'
-                      ? `تم استلام رسالتك بنجاح وسيتواصل معك فريق توب بيوتي على الرقم ${phone}.`
-                      : `Your message has been received. Our team will reach out to ${phone} shortly.`}
+                      ? 'سجّلنا طلبك لدى فريق توب بيوتي، ورسالة واتساب جاهزة لن تُرسل إلا بعد مراجعتك. افتحي واتساب وراجعي التفاصيل ثم اضغطي إرسال.'
+                      : 'Your request is logged with the Top Beauty team, and the WhatsApp draft is ready — it is sent only after you review it. Open WhatsApp, check the details, and press Send.'}
                   </p>
+                  <a
+                    href={contactWhatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#7B1E7A] px-7 py-3 text-sm font-bold text-white shadow-sm hover:bg-[#631662] transition-colors"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    <span>{locale === 'ar' ? 'فتح واتساب وإرسال الاستفسار' : 'Open WhatsApp to Send'}</span>
+                  </a>
                   <button
                     type="button"
-                    onClick={() => {
-                      setSent(false)
-                      setMessage('')
-                    }}
+                    onClick={() => setShowingDraft(false)}
                     className="rounded-xl bg-[#7B1E7A] px-6 py-3 text-xs font-bold text-white hover:bg-[#631662] cursor-pointer"
                   >
-                    {locale === 'ar' ? 'إرسال رسالة أخرى' : 'Send Another Message'}
+                    {locale === 'ar' ? 'تعديل التفاصيل' : 'Edit Details'}
                   </button>
                 </div>
               )}

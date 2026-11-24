@@ -11,6 +11,7 @@ import {
   ZoomIn,
 } from 'lucide-react'
 import { AcademyModalShell } from '../components/ui/AcademyModalShell'
+import { TrainerPortrait } from '../components/ui/TrainerPortrait'
 import { PageHero } from '../components/ui/PageHero'
 import {
   ABOUT_CONTENT,
@@ -34,6 +35,13 @@ interface TrainersPageProps {
   onOpenBooking: (prefill?: BookingPrefill) => void
 }
 
+const TRAINER_COURSE_IDS: Record<CourseTrackId, string> = {
+  makeup: 'pro-makeup-diploma',
+  hair: 'hair-international-masterclass',
+  skincare: 'skincare-non-surgical-masterclass',
+  spa: 'spa-pedicure-manicure',
+}
+
 export function TrainersPage({ locale, onOpenBooking }: TrainersPageProps) {
   const { searchParams } = useRouter()
   const [filter, setFilter] = useState<'all' | CourseTrackId>('all')
@@ -51,10 +59,15 @@ export function TrainersPage({ locale, onOpenBooking }: TrainersPageProps) {
     }
   }, [searchParams])
 
-  const filteredTrainers = useMemo(() => {
-    if (filter === 'all') return ACADEMY_TRAINERS
-    return ACADEMY_TRAINERS.filter((t) => t.trackId === filter)
-  }, [filter])
+  const showLeadTrainer = filter === 'all' || filter === 'skincare'
+  const filteredTrainers = useMemo(
+    () =>
+      ACADEMY_TRAINERS.filter(
+        (trainer) =>
+          !trainer.featuredLead && (filter === 'all' || trainer.trackId === filter)
+      ),
+    [filter]
+  )
 
   return (
     <div className="bg-white text-[#221229]">
@@ -63,11 +76,12 @@ export function TrainersPage({ locale, onOpenBooking }: TrainersPageProps) {
         sectionCode={TRAINERS_COPY.eyebrow[locale]}
         splitHeadline={TRAINERS_COPY.headline}
         subtitle={ABOUT_CONTENT.expertsStatement[locale]}
-        breadcrumbLabel={locale === 'ar' ? 'المدربات' : 'Trainers'}
+        breadcrumbLabel={locale === 'ar' ? 'المدربون والخبراء' : 'Trainers & Experts'}
       />
 
       {/* FEATURED LEAD INTERNATIONAL EXPERT: MANSOURA BEN SOLTANA */}
-      <section className="bg-white py-14 sm:py-18 border-b border-[#EFE8F3]">
+      {showLeadTrainer && (
+        <section className="bg-white py-14 sm:py-18 border-b border-[#EFE8F3]">
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div className="rounded-3xl border border-[#E4D4EC] bg-gradient-to-b from-[#FCF8FD] to-white p-6 sm:p-10 shadow-[0_18px_50px_rgba(34,18,41,0.06)]">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-center">
@@ -77,10 +91,10 @@ export function TrainersPage({ locale, onOpenBooking }: TrainersPageProps) {
                   onClick={() => setActiveTrainer(leadTrainer)}
                   className="mx-auto max-w-[300px] overflow-hidden rounded-3xl border border-[#E6DAE9] bg-white p-2.5 shadow-sm cursor-pointer group"
                 >
-                  <img
-                    src={leadTrainer.image}
-                    alt={leadTrainer.name[locale]}
-                    className="aspect-[4/4.9] w-full rounded-2xl object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
+                  <TrainerPortrait
+                    trainer={leadTrainer}
+                    locale={locale}
+                    className="aspect-[4/4.9] w-full rounded-2xl object-cover group-hover:scale-[1.02] transition-transform duration-500"
                   />
                 </div>
 
@@ -143,15 +157,17 @@ export function TrainersPage({ locale, onOpenBooking }: TrainersPageProps) {
                   </p>
                 </div>
 
-                <blockquote
-                  className={cn(
-                    'rounded-2xl border-s-4 border-[#8B2386] bg-white p-4 sm:p-5 text-xs sm:text-sm leading-relaxed text-[#3B2546] shadow-2xs',
-                    locale === 'en' && 'italic'
-                  )}
-                >
-                  <Quote className="h-4 w-4 text-[#8B2386] mb-1.5 opacity-60" />
-                  {leadTrainer.personalQuote[locale]}
-                </blockquote>
+                {leadTrainer.personalQuote && (
+                  <blockquote
+                    className={cn(
+                      'rounded-2xl border-s-4 border-[#8B2386] bg-white p-4 sm:p-5 text-xs sm:text-sm leading-relaxed text-[#3B2546] shadow-2xs',
+                      locale === 'en' && 'italic'
+                    )}
+                  >
+                    <Quote className="h-4 w-4 text-[#8B2386] mb-1.5 opacity-60" />
+                    {leadTrainer.personalQuote[locale]}
+                  </blockquote>
+                )}
 
                 <p className="text-sm sm:text-base leading-[1.85] text-[#5A4A63]">
                   {leadTrainer.teaserBio[locale]}
@@ -187,6 +203,8 @@ export function TrainersPage({ locale, onOpenBooking }: TrainersPageProps) {
                             ? 'التسجيل في مسار العناية بالبشرة والتجميل غير الجراحي مع أ. منصورة بن سلطانة'
                             : 'Enroll in Skincare & Non-Surgical Track with Mansoura Ben Soltana',
                         specialist: leadTrainer.name[locale],
+                        programId: 'skincare-non-surgical-masterclass',
+                        courseId: 'skincare-non-surgical-masterclass',
                       })
                     }
                     className="inline-flex items-center gap-2 rounded-xl border border-[#DFCEE8] bg-white px-6 py-3.5 text-xs sm:text-sm font-bold text-[#3B2546] hover:border-[#7B1E7A] transition-colors cursor-pointer"
@@ -199,9 +217,10 @@ export function TrainersPage({ locale, onOpenBooking }: TrainersPageProps) {
             </div>
           </div>
         </div>
-      </section>
+        </section>
+      )}
 
-      {/* ALL CURRENT PROGRAM TRAINERS (Name + Title + Line in Her Own Style + Specialties) */}
+      {/* ALL CURRENT PROGRAM TRAINERS */}
       <section className="bg-[#FAF7FC] py-14 sm:py-18 border-b border-[#EFE8F3]">
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 sm:mb-10">
@@ -211,8 +230,8 @@ export function TrainersPage({ locale, onOpenBooking }: TrainersPageProps) {
               </h2>
               <p className="mt-1 text-xs sm:text-sm text-[#6B5A75]">
                 {locale === 'ar'
-                  ? 'يُضاف المزيد من المدربين الدوليين والأكاديميات المشاركة تباعاً ضمن جدول البرنامج.'
-                  : 'Additional international guest trainers and partner academies are announced continuously.'}
+                  ? 'الأسماء والتخصصات وفق ملف المحتوى المحدّث؛ ستُضاف الصور الرسمية لكل مدرب عند استلامها.'
+                  : 'Names and specialties follow the updated content; official portraits will be added when supplied.'}
               </p>
             </div>
 
@@ -248,7 +267,8 @@ export function TrainersPage({ locale, onOpenBooking }: TrainersPageProps) {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredTrainers.map((trainer) => (
+            {filteredTrainers.length > 0 ? (
+              filteredTrainers.map((trainer) => (
               <article
                 key={trainer.id}
                 className="flex flex-col justify-between overflow-hidden rounded-3xl border border-[#EAE0EF] bg-white shadow-2xs hover:shadow-lg transition-all"
@@ -258,12 +278,10 @@ export function TrainersPage({ locale, onOpenBooking }: TrainersPageProps) {
                     onClick={() => setActiveTrainer(trainer)}
                     className="relative aspect-[4/3.5] overflow-hidden bg-[#F5EEF8] cursor-pointer group"
                   >
-                    <img
-                      src={trainer.image}
-                      alt={trainer.name[locale]}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                    <TrainerPortrait
+                      trainer={trainer}
+                      locale={locale}
+                      className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     <span className="absolute top-3.5 start-3.5 rounded-full bg-white/95 border border-[#E6DAE9] px-3 py-1 text-[11px] font-bold text-[#7B1E7A] shadow-2xs">
                       {trainer.specialtiesLine[locale]}
@@ -280,15 +298,16 @@ export function TrainersPage({ locale, onOpenBooking }: TrainersPageProps) {
                       </p>
                     </div>
 
-                    {/* Line in Her Own Style (Copywriter Card Spec!) */}
-                    <blockquote
-                      className={cn(
-                        'rounded-2xl bg-[#FCF9FD] border border-[#EFE6F4] p-3.5 text-xs leading-relaxed text-[#463352]',
-                        locale === 'en' && 'italic'
-                      )}
-                    >
-                      {trainer.personalQuote[locale]}
-                    </blockquote>
+                    {trainer.personalQuote && (
+                      <blockquote
+                        className={cn(
+                          'rounded-2xl bg-[#FCF9FD] border border-[#EFE6F4] p-3.5 text-xs leading-relaxed text-[#463352]',
+                          locale === 'en' && 'italic'
+                        )}
+                      >
+                        {trainer.personalQuote[locale]}
+                      </blockquote>
+                    )}
 
                     <p className="text-xs text-[#5E4E68] leading-relaxed">
                       {trainer.teaserBio[locale]}
@@ -324,6 +343,8 @@ export function TrainersPage({ locale, onOpenBooking }: TrainersPageProps) {
                             ? `التسجيل في ورش ${trainer.name.ar}`
                             : `Workshop Inquiry with ${trainer.name.en}`,
                         specialist: trainer.name[locale],
+                        programId: TRAINER_COURSE_IDS[trainer.trackId],
+                        courseId: TRAINER_COURSE_IDS[trainer.trackId],
                       })
                     }
                     className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#7B1E7A] py-2.5 text-xs font-bold text-white hover:bg-[#631662] cursor-pointer"
@@ -333,7 +354,20 @@ export function TrainersPage({ locale, onOpenBooking }: TrainersPageProps) {
                   </button>
                 </div>
               </article>
-            ))}
+              ))
+            ) : (
+              <div className="col-span-full rounded-3xl border border-dashed border-[#DCCBE3] bg-white p-8 text-center">
+                <p className="text-sm font-bold text-[#3B2546]">
+                  {filter === 'skincare'
+                    ? locale === 'ar'
+                      ? 'الخبيرة منصورة بن سلطانة موضّحة في القسم المميز أعلى الصفحة.'
+                      : 'Mansoura Ben Soltana is featured above for this path.'
+                    : locale === 'ar'
+                      ? 'سيُعلن عن فريق تدريب هذا المسار قريباً.'
+                      : 'The instructor line-up for this path will be announced soon.'}
+                </p>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -388,10 +422,10 @@ export function TrainersPage({ locale, onOpenBooking }: TrainersPageProps) {
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-start">
               <div className="sm:col-span-4 space-y-3">
                 <div className="overflow-hidden rounded-2xl border border-[#EAE0EF] bg-[#FAF6FC]">
-                  <img
-                    src={activeTrainer.image}
-                    alt={activeTrainer.name[locale]}
-                    className="aspect-[4/4.6] w-full object-cover object-top"
+                  <TrainerPortrait
+                    trainer={activeTrainer}
+                    locale={locale}
+                    className="aspect-[4/4.6] w-full object-cover"
                   />
                 </div>
                 {activeTrainer.socials && (
@@ -447,9 +481,11 @@ export function TrainersPage({ locale, onOpenBooking }: TrainersPageProps) {
                   {activeTrainer.bio[locale]}
                 </p>
 
-                <blockquote className="rounded-2xl border-s-4 border-[#8B2386] bg-[#FCF9FD] p-3.5 text-xs sm:text-sm italic text-[#3B2546]">
-                  {activeTrainer.personalQuote[locale]}
-                </blockquote>
+                {activeTrainer.personalQuote && (
+                  <blockquote className="rounded-2xl border-s-4 border-[#8B2386] bg-[#FCF9FD] p-3.5 text-xs sm:text-sm italic text-[#3B2546]">
+                    {activeTrainer.personalQuote[locale]}
+                  </blockquote>
+                )}
               </div>
             </div>
 
@@ -560,6 +596,8 @@ export function TrainersPage({ locale, onOpenBooking }: TrainersPageProps) {
                         ? `حجز مقعد في ورش ${t.name.ar}`
                         : `Workshop Inquiry with ${t.name.en}`,
                     specialist: t.name[locale],
+                    programId: TRAINER_COURSE_IDS[t.trackId],
+                    courseId: TRAINER_COURSE_IDS[t.trackId],
                   })
                 }}
                 className="inline-flex items-center gap-2 rounded-xl bg-[#7B1E7A] px-6 py-2.5 text-xs font-bold text-white hover:bg-[#631662] cursor-pointer"

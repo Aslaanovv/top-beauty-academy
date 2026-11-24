@@ -1,13 +1,18 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import {
+  ArrowLeft,
+  ArrowRight,
   Award,
   Building2,
+  CalendarDays,
   CheckCircle2,
+  ExternalLink,
   Mail,
+  MapPin,
   MessageCircle,
   Phone,
-  Send,
   Sparkles,
+  Ticket,
   User,
   Users,
 } from 'lucide-react'
@@ -15,15 +20,14 @@ import { toast } from 'sonner'
 import {
   ACADEMY_COURSES,
   BRAND_CONTACT,
+  getTicketCheckoutUrl,
+  PROGRAM_2027_ROADMAP,
   SUBSCRIPTION_PACKAGES,
+  TRAINING_CITIES,
 } from '../../data/academyData'
-import {
-  buildWhatsAppLeadHref,
-  logLeadToSheet,
-  openWhatsAppLead,
-} from '../../lib/leadSubmit'
+import { logLeadToSheet } from '../../lib/leadSubmit'
 import { cn, formatSAR } from '../../lib/utils'
-import type { BookingPrefill, InquiryType, Locale } from '../../types'
+import type { BookingPrefill, InquiryType, Locale, TrainingCityId } from '../../types'
 import { AcademyModalShell } from '../ui/AcademyModalShell'
 
 interface RegistrationModalProps {
@@ -33,16 +37,87 @@ interface RegistrationModalProps {
   prefill?: BookingPrefill
 }
 
+interface BookingOption {
+  id: string
+  label: { ar: string; en: string }
+  group: 'courses' | 'packages' | 'other'
+  price?: number
+}
+
+const BOOKING_OPTIONS: BookingOption[] = [
+  ...ACADEMY_COURSES.map((course) => ({
+    id: course.id,
+    label: course.title,
+    group: 'courses' as const,
+    price: course.price,
+  })),
+  ...SUBSCRIPTION_PACKAGES.map((pkg) => ({
+    id: `package-${pkg.id}`,
+    label: pkg.name,
+    group: 'packages' as const,
+    price: pkg.priceAfter,
+  })),
+  {
+    id: 'championship-qualified',
+    label: {
+      ar: 'بطولة توب بيوتي ٢٠٢٦ — للمشتركات المؤهلات',
+      en: 'Top Beauty Championship 2026 — Qualified Trainees',
+    },
+    group: 'other',
+  },
+  {
+    id: 'championship-non-qualified',
+    label: {
+      ar: 'بطولة توب بيوتي ٢٠٢٦ — للمشتركات غير المؤهلات',
+      en: 'Top Beauty Championship 2026 — Non-Qualifying Trainees',
+    },
+    group: 'other',
+  },
+  {
+    id: 'championship-external',
+    label: {
+      ar: 'بطولة توب بيوتي ٢٠٢٦ — تسجيل خارجي',
+      en: 'Top Beauty Championship 2026 — External Entry',
+    },
+    group: 'other',
+  },
+  {
+    id: 'diploma-2027',
+    label: PROGRAM_2027_ROADMAP.title,
+    group: 'other',
+  },
+]
+
 const INQUIRY_TYPES: Array<{
-  id: InquiryType
+  id: Exclude<InquiryType, 'general' | 'course'>
   label: { ar: string; en: string }
   icon: typeof Award
 }> = [
-  { id: 'course', label: { ar: 'باقات الدورات والبطولة', en: 'Courses & Packages' }, icon: Award },
   { id: 'corporate', label: { ar: 'دورات خاصة للصالونات', en: 'Private Salon Courses' }, icon: Users },
-  { id: 'affiliate', label: { ar: 'شريكات النجاح (٢٠٪)', en: 'Success Partner (20%)' }, icon: Sparkles },
+  { id: 'affiliate', label: { ar: 'شريكات النجاح', en: 'Success Partners' }, icon: Sparkles },
   { id: 'partnership', label: { ar: 'رعاية وشراكة تجارية', en: 'Brand Sponsorship' }, icon: Building2 },
 ]
+
+function getInitialProgramId(prefill?: BookingPrefill) {
+  const preferredId = [prefill?.programId, prefill?.courseId].find(
+    (id) => id && BOOKING_OPTIONS.some((option) => option.id === id)
+  )
+  if (preferredId) return preferredId
+
+  const service = prefill?.service?.trim()
+  if (service) {
+    const matchingOption = BOOKING_OPTIONS.find(
+      (option) =>
+        service === option.label.ar ||
+        service === option.label.en ||
+        service.startsWith(`${option.label.ar} —`) ||
+        service.startsWith(`${option.label.en} —`)
+    )
+    if (matchingOption) return matchingOption.id
+  }
+
+  return ''
+}
 
 export function RegistrationModal({
   open,
@@ -51,71 +126,135 @@ export function RegistrationModal({
   prefill,
 }: RegistrationModalProps) {
   const [inquiryType, setInquiryType] = useState<InquiryType>('course')
-  const [selectedProgram, setSelectedProgram] = useState<string>('')
+  const [programId, setProgramId] = useState('')
+  const [cityId, setCityId] = useState<TrainingCityId | ''>('')
+  const [step, setStep] = useState<'select' | 'review' | 'inquiry-ready'>('select')
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [email, setEmail] = useState('')
   const [organization, setOrganization] = useState('')
-  const [city, setCity] = useState('')
   const [notes, setNotes] = useState('')
-  const [submitted, setSubmitted] = useState(false)
-
-  const defaultPackageLabel =
-    locale === 'ar'
-      ? `${SUBSCRIPTION_PACKAGES[0].name.ar} — ${formatSAR(SUBSCRIPTION_PACKAGES[0].priceAfter, 'ar')}`
-      : `${SUBSCRIPTION_PACKAGES[0].name.en} — ${formatSAR(SUBSCRIPTION_PACKAGES[0].priceAfter, 'en')}`
 
   useEffect(() => {
-    if (open) {
-      setSubmitted(false)
-      setInquiryType(prefill?.type || 'course')
-      setSelectedProgram(prefill?.service || defaultPackageLabel)
-    }
-  }, [open, prefill, defaultPackageLabel])
+    if (!open) return
+    setStep('select')
+    setInquiryType(prefill?.type && prefill.type !== 'general' ? prefill.type : 'course')
+    setProgramId(getInitialProgramId(prefill))
+    setCityId(prefill?.cityId || '')
+    setName('')
+    setPhone('')
+    setEmail('')
+    setOrganization('')
+    setNotes('')
+  }, [open, prefill])
 
-  const buildLeadPayload = () => ({
-    source: 'registration-modal' as const,
-    inquiryType:
-      INQUIRY_TYPES.find((t) => t.id === inquiryType)?.label[locale] || inquiryType,
-    program: selectedProgram,
-    name,
-    phone,
-    email: email || undefined,
-    city: city || undefined,
-    organization: organization || undefined,
-    notes: notes || undefined,
-  })
+  const selectedProgram = BOOKING_OPTIONS.find((option) => option.id === programId)
+  const selectedCourse = ACADEMY_COURSES.find((course) => course.id === programId)
+  const selectedCity = TRAINING_CITIES.find((city) => city.id === cityId)
+  const ticketUrl = selectedCity ? getTicketCheckoutUrl(programId, selectedCity.id) : ''
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!name.trim() || !phone.trim()) {
+  const discountWhatsappUrl = selectedCity
+    ? `${BRAND_CONTACT.whatsappUrl}?text=${encodeURIComponent(
+        locale === 'ar'
+          ? `مرحباً، أود طلب كود الخصم لحجز ${selectedProgram?.label.ar || ''} في مدينة ${selectedCity.label.ar}.`
+          : `Hello, I would like to request the discount code for ${selectedProgram?.label.en || ''} in ${selectedCity.label.en}.`
+      )}`
+    : BRAND_CONTACT.whatsappUrl
+
+  const inquiryWhatsappUrl = (() => {
+    const typeLabel = INQUIRY_TYPES.find((type) => type.id === inquiryType)?.label[locale]
+    const message =
+      locale === 'ar'
+        ? `مرحباً أكاديمية توب بيوتي، أود الاستفسار عن ${typeLabel}.\nالاسم: ${name}\nرقم التواصل: ${phone}\n${organization ? `الجهة: ${organization}\n` : ''}${email ? `البريد الإلكتروني: ${email}\n` : ''}${notes ? `التفاصيل: ${notes}` : ''}`
+        : `Hello Top Beauty Academy, I would like to ask about ${typeLabel}.\nName: ${name}\nPhone: ${phone}\n${organization ? `Organization: ${organization}\n` : ''}${email ? `Email: ${email}\n` : ''}${notes ? `Details: ${notes}` : ''}`
+    return `${BRAND_CONTACT.whatsappUrl}?text=${encodeURIComponent(message)}`
+  })()
+
+  const inputClass =
+    'w-full rounded-xl border border-[#E2D5EA] bg-[#FCF9FD] px-4 py-3 text-base sm:text-sm text-[#221229] outline-none transition-colors focus:border-[#7B1E7A] focus:bg-white'
+
+  const handleCourseContinue = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    if (!selectedProgram || !selectedCity) {
       toast.error(
         locale === 'ar'
-          ? 'يرجى إدخال الاسم الكامل ورقم الجوال / الواتساب للمتابعة'
-          : 'Please enter your full name and mobile / WhatsApp number'
+          ? 'اختاري الدورة والمدينة للمتابعة.'
+          : 'Choose a course and city to continue.'
       )
       return
     }
-    const payload = buildLeadPayload()
-    // Synchronous user-gesture window: open WhatsApp first, then log the lead.
-    openWhatsAppLead(payload, locale, BRAND_CONTACT.whatsappUrl)
-    logLeadToSheet(payload)
-    setSubmitted(true)
-    toast.success(
-      locale === 'ar'
-        ? 'تم استلام طلبك بنجاح! سيتواصل معك فريق توب بيوتي قريباً'
-        : 'Request received! The Top Beauty team will contact you shortly'
-    )
+    setStep('review')
   }
 
-  const whatsappDirectHref = buildWhatsAppLeadHref(
-    buildLeadPayload(),
-    locale,
-    BRAND_CONTACT.whatsappUrl
-  )
+  const handleInquirySubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    if (!name.trim() || !phone.trim()) {
+      toast.error(
+        locale === 'ar'
+          ? 'أدخلي الاسم ورقم الجوال للمتابعة.'
+          : 'Please enter your name and mobile number to continue.'
+      )
+      return
+    }
+    logLeadToSheet({
+      source: 'registration-modal',
+      inquiryType:
+        INQUIRY_TYPES.find((t) => t.id === inquiryType)?.label[locale] || inquiryType,
+      name,
+      phone,
+      email: email || undefined,
+      organization: organization || undefined,
+      notes: notes || undefined,
+    })
+    setStep('inquiry-ready')
+  }
 
-  const inputBaseClass =
-    'w-full rounded-xl border border-[#E2D5EA] bg-[#FCF9FD] py-3 text-base sm:text-sm text-[#221229] placeholder:text-[#9888A1] outline-none focus:border-[#7B1E7A] focus:bg-white transition-colors'
+  const handleTypeChange = (type: InquiryType) => {
+    setInquiryType(type)
+    setStep('select')
+  }
+
+  const modalTitle =
+    step === 'review'
+      ? locale === 'ar'
+        ? 'راجعي تفاصيل الحجز'
+        : 'Review Your Booking'
+      : step === 'inquiry-ready'
+        ? locale === 'ar'
+          ? 'استفسارك جاهز للإرسال'
+          : 'Your Inquiry Is Ready'
+        : inquiryType === 'affiliate'
+          ? locale === 'ar'
+            ? 'الانضمام لبرنامج شريكات النجاح'
+            : 'Become a Success Partner'
+          : inquiryType === 'corporate'
+            ? locale === 'ar'
+              ? 'طلب دورة خاصة للصالون'
+              : 'Private Salon Course Inquiry'
+            : inquiryType === 'partnership'
+              ? locale === 'ar'
+                ? 'طلب شراكة ورعاية تجارية'
+                : 'Brand Partnership & Sponsorship'
+              : locale === 'ar'
+                ? 'اختاري دورتك ومدينتك'
+                : 'Choose a Course and City'
+
+  const modalDescription =
+    step === 'review'
+      ? locale === 'ar'
+        ? 'تأكدي من الدورة والمدينة. بعد ذلك انتقلي إلى منصة التذاكر الخارجية لإتمام الحجز والدفع.'
+        : 'Confirm the course and city, then continue to the external ticket platform to complete registration and payment.'
+      : step === 'inquiry-ready'
+        ? locale === 'ar'
+          ? 'سجّلنا طلبك لدى فريق توب بيوتي للمتابعة، وجهّزنا رسالة واتساب لتراجعيها وترسليها بنفسك.'
+          : 'Your request has been logged for the Top Beauty team, and a WhatsApp draft is ready for you to review and send yourself.'
+        : inquiryType === 'course'
+          ? locale === 'ar'
+            ? 'اختاري أحد المسارات الأربعة والمدينة المناسبة، ثم راجعي التفاصيل قبل الانتقال للتذاكر.'
+            : 'Select one of the four learning paths and a city, then review before opening ticket checkout.'
+          : locale === 'ar'
+            ? 'أكملي بيانات الاستفسار، ثم راجعي الرسالة الجاهزة لإرسالها إلى فريق توب بيوتي على واتساب.'
+            : 'Share your inquiry details, then open a prepared WhatsApp message to send to the Top Beauty team.'
 
   return (
     <AcademyModalShell
@@ -124,341 +263,417 @@ export function RegistrationModal({
       locale={locale}
       badge={
         locale === 'ar'
-          ? 'Top Beauty · استشارة وتسجيل معتمد'
-          : 'Top Beauty · Consultation & Enrollment'
+          ? 'Top Beauty · تسجيل وتذاكر'
+          : 'Top Beauty · Registration & Tickets'
       }
-      title={
-        submitted
-          ? locale === 'ar'
-            ? 'تم تأكيد استلام طلبك بنجاح'
-            : 'Your Request Has Been Received'
-          : inquiryType === 'affiliate'
-            ? locale === 'ar'
-              ? 'الانضمام لبرنامج شريكات النجاح'
-              : 'Become a Top Beauty Success Partner'
-            : inquiryType === 'corporate'
-              ? locale === 'ar'
-                ? 'طلب دورة خاصة لدى مقر الصالون'
-                : 'Private On-Site Salon Course Inquiry'
-              : inquiryType === 'partnership'
-                ? locale === 'ar'
-                  ? 'طلب شراكة ورعاية تجارية'
-                  : 'Brand Partnership & Sponsorship'
-                : locale === 'ar'
-                  ? 'ابدئي رحلتك واحجزي استشارتك'
-                  : 'Start Your Journey & Book a Consultation'
-      }
-      description={
-        submitted
-          ? undefined
-          : locale === 'ar'
-            ? 'أدخلي بياناتك وسيتواصل معك فريق القبول في توب بيوتي لتنسيق الباقة والموعد المناسب لكِ.'
-            : 'Share your details and our admissions mentors will guide you through packages and dates.'
-      }
+      title={modalTitle}
+      description={modalDescription}
+      maxWidthClass="max-w-2xl"
     >
-      {!submitted ? (
-        <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
-          {/* Inquiry Type Selector */}
-          <div>
-            <label className="mb-2 block text-xs font-bold text-[#4A3954]">
-              {locale === 'ar' ? 'نوع الطلب' : 'Inquiry Type'}
-            </label>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              {INQUIRY_TYPES.map((item) => {
-                const Icon = item.icon
-                const active = inquiryType === item.id
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setInquiryType(item.id)}
-                    className={cn(
-                      'flex flex-col items-center justify-center gap-1.5 rounded-2xl border p-2.5 sm:p-3 text-center text-[11px] sm:text-xs font-bold transition-all cursor-pointer',
-                      active
-                        ? 'border-[#7B1E7A] bg-[#7B1E7A] text-white shadow-sm'
-                        : 'border-[#EAE0EF] bg-[#FCF9FD] text-[#4E3D58] hover:border-[#7B1E7A]/50 hover:bg-white'
-                    )}
-                  >
-                    <Icon className={cn('h-4 w-4', active ? 'text-[#F5DDF7]' : 'text-[#7B1E7A]')} />
-                    <span>{item.label[locale]}</span>
-                  </button>
-                )
-              })}
+      {step === 'review' && selectedProgram && selectedCity ? (
+        <div className="space-y-5">
+          <div className="rounded-2xl border border-[#E8DDED] bg-[#FCF9FD] p-4 sm:p-5">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="flex items-start gap-3">
+                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#7B1E7A]">
+                  <Award className="h-4 w-4" />
+                </span>
+                <div>
+                  <div className="text-[11px] font-semibold text-[#806F89]">
+                    {locale === 'ar' ? 'الدورة / البرنامج' : 'Course / Program'}
+                  </div>
+                  <div className="mt-0.5 text-sm font-bold text-[#221229]">
+                    {selectedProgram.label[locale]}
+                  </div>
+                  {selectedProgram.price != null && (
+                    <div className="mt-1 font-mono-num text-xs font-semibold text-[#7B1E7A]">
+                      {locale === 'ar' ? 'السعر الحالي على الموقع: ' : 'Current website price: '}
+                      {formatSAR(selectedProgram.price, locale)}
+                    </div>
+                  )}
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#7B1E7A]">
+                  <MapPin className="h-4 w-4" />
+                </span>
+                <div>
+                  <div className="text-[11px] font-semibold text-[#806F89]">
+                    {locale === 'ar' ? 'مدينة التدريب' : 'Training City'}
+                  </div>
+                  <div className="mt-0.5 text-sm font-bold text-[#221229]">
+                    {selectedCity.label[locale]}
+                  </div>
+                </div>
+              </div>
             </div>
-          </div>
 
-          {inquiryType === 'course' && (
-            <div>
-              <label className="mb-2 block text-xs font-bold text-[#4A3954]">
-                {locale === 'ar' ? 'الباقة أو البرنامج المطلوب' : 'Selected Package or Track'}
-              </label>
-              <select
-                value={selectedProgram}
-                onChange={(e) => setSelectedProgram(e.target.value)}
-                className={cn(inputBaseClass, 'px-4 font-medium')}
-              >
-                {prefill?.service && (
-                  <option value={prefill.service}>{prefill.service}</option>
-                )}
-                <optgroup label={locale === 'ar' ? 'باقات الاشتراك المعتمدة (تشمل 5 نقاط توب نقاطي)' : 'Accredited Subscription Packages'}>
-                  {SUBSCRIPTION_PACKAGES.map((pkg) => {
-                    const label = `${pkg.name[locale]} — ${formatSAR(pkg.priceAfter, locale)}`
-                    return (
-                      <option key={pkg.id} value={label}>
-                        {pkg.name[locale]} ({formatSAR(pkg.priceAfter, locale)}{' '}
-                        {locale === 'ar' ? `بدلاً من ${pkg.priceBefore}` : `was ${pkg.priceBefore}`})
-                      </option>
-                    )
-                  })}
-                </optgroup>
-                <optgroup label={locale === 'ar' ? 'بطولة توب بيوتي ٢٠٢٦' : 'Top Beauty Championship 2026'}>
-                  <option
-                    value={
-                      locale === 'ar'
-                        ? 'الاشتراك في بطولة توب بيوتي ٢٠٢٦ (للمشتركات المؤهلات خصم ٣٥٪)'
-                        : 'Top Beauty Championship 2026 (Qualified Trainees 35% Off)'
-                    }
-                  >
-                    {locale === 'ar'
-                      ? 'بطولة توب بيوتي ٢٠٢٦ — للمؤهلات (خصم ٣٥٪ · 3,250 ر.س)'
-                      : 'Championship 2026 — Qualified Trainees (35% Off · 3,250 SAR)'}
-                  </option>
-                  <option
-                    value={
-                      locale === 'ar'
-                        ? 'الاشتراك في بطولة توب بيوتي ٢٠٢٦ — لغير المشتركات (7,500 ر.س)'
-                        : 'Top Beauty Championship 2026 — External Entry (7,500 SAR)'
-                    }
-                  >
-                    {locale === 'ar'
-                      ? 'بطولة توب بيوتي ٢٠٢٦ — لغير المشتركات بالدورات (7,500 ر.س)'
-                      : 'Championship 2026 — Non-Subscribers Entry (7,500 SAR)'}
-                  </option>
-                </optgroup>
-                <optgroup label={locale === 'ar' ? 'الدورات التخصصية وبرنامج ٢٠٢٧' : 'Courses & 2027 Diplomas'}>
-                  {ACADEMY_COURSES.map((c) => (
-                    <option key={c.id} value={c.title[locale]}>
-                      {c.title[locale]} ({formatSAR(c.price, locale)})
-                    </option>
-                  ))}
-                  <option
-                    value={
-                      locale === 'ar'
-                        ? 'استفسار عن دبلومات برنامج ٢٠٢٧ (٣ / ٦ / ١٢ شهراً)'
-                        : '2027 Diploma Tracks Inquiry (3 / 6 / 12 Months)'
-                    }
-                  >
-                    {locale === 'ar'
-                      ? 'دبلومات برنامج ٢٠٢٧ (٣ شهور / ٦ شهور / ١٢ شهراً)'
-                      : '2027 Accredited Diplomas (3 / 6 / 12 Months)'}
-                  </option>
-                </optgroup>
-              </select>
-
-              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E7DAEC] bg-[#FAF4FC] px-3.5 py-2.5 text-[11px] text-[#5B4566]">
-                <span className="font-semibold">
-                  {locale === 'ar'
-                    ? '✦ يشمل ٤ شهادات دولية + شهادة TVTC + ٥٠٠ ر.س رصيد ترحيبي في «توب نقاطي»'
-                    : '✦ Includes 4 International Certs + TVTC + 500 SAR Top Niqati welcome credit'}
+            {(selectedCourse?.schedule || selectedCourse?.duration) && (
+              <div className="mt-4 flex items-start gap-2 border-t border-[#E8DDED] pt-3 text-xs text-[#5E4E68]">
+                <CalendarDays className="mt-0.5 h-4 w-4 shrink-0 text-[#9A784C]" />
+                <span>
+                  {selectedCourse.schedule
+                    ? selectedCourse.schedule[locale]
+                    : selectedCourse.duration[locale]}
                 </span>
               </div>
-            </div>
-          )}
+            )}
+          </div>
 
-          {(inquiryType === 'partnership' || inquiryType === 'corporate') && (
-            <div>
-              <label className="mb-1.5 block text-xs font-bold text-[#4A3954]">
-                {locale === 'ar' ? 'اسم الصالون / المشغل / العلامة التجارية' : 'Salon / Brand Name'}
-              </label>
-              <input
-                type="text"
-                value={organization}
-                onChange={(e) => setOrganization(e.target.value)}
-                placeholder={
-                  locale === 'ar'
-                    ? 'مثال: صالون أو مركز تجميل بالرياض'
-                    : 'e.g. Salon Group or Beauty Brand'
-                }
-                className={cn(inputBaseClass, 'px-4')}
-              />
-            </div>
-          )}
-
-          {/* Contact Fields */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div>
-              <label className="mb-1.5 block text-xs font-bold text-[#4A3954]">
-                {locale === 'ar' ? 'الاسم الكامل *' : 'Full Name *'}
-              </label>
-              <div className="relative">
-                <User
-                  className={cn(
-                    'pointer-events-none absolute top-3.5 h-4 w-4 text-[#8D7A97]',
-                    locale === 'ar' ? 'right-3.5' : 'left-3.5'
-                  )}
-                />
-                <input
-                  type="text"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder={locale === 'ar' ? 'اكتبي اسمك الكامل' : 'Your full name'}
-                  className={cn(
-                    inputBaseClass,
-                    locale === 'ar' ? 'pr-10 pl-3.5' : 'pl-10 pr-3.5'
-                  )}
-                />
+          <div className="rounded-2xl border border-[#E8D6BD] bg-[#FFFBF5] p-4 sm:p-5">
+            <div className="flex items-start gap-3">
+              <Ticket className="mt-0.5 h-5 w-5 shrink-0 text-[#9A784C]" />
+              <div className="space-y-1">
+                <h3 className="text-sm font-bold text-[#493A2B]">
+                  {locale === 'ar' ? 'قبل إتمام الدفع' : 'Before You Pay'}
+                </h3>
+                <p className="text-xs leading-relaxed text-[#665645]">
+                  {locale === 'ar'
+                    ? 'اطلبي كود الخصم على واتساب أولاً. السعر المعروض هو السعر الحالي على الموقع، وتظهر تفاصيل التذكرة والمبلغ النهائي بعد الخصم في منصة التذاكر.'
+                    : 'Request your discount code on WhatsApp first. The price shown is the current website price; final ticket details and any discount are confirmed on the ticket platform.'}
+                </p>
               </div>
-            </div>
-
-            <div>
-              <label className="mb-1.5 block text-xs font-bold text-[#4A3954]">
-                {locale === 'ar' ? 'رقم الجوال / واتساب *' : 'Mobile / WhatsApp *'}
-              </label>
-              <div className="relative">
-                <Phone
-                  className={cn(
-                    'pointer-events-none absolute top-3.5 h-4 w-4 text-[#8D7A97]',
-                    locale === 'ar' ? 'right-3.5' : 'left-3.5'
-                  )}
-                />
-                <input
-                  type="tel"
-                  required
-                  dir="ltr"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  placeholder="+966 5X XXX XXXX"
-                  className={cn(
-                    inputBaseClass,
-                    'font-mono-num',
-                    locale === 'ar' ? 'pr-10 pl-3.5 text-right' : 'pl-10 pr-3.5'
-                  )}
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="mb-1.5 block text-xs font-bold text-[#4A3954]">
-                {locale === 'ar' ? 'البريد الإلكتروني (اختياري)' : 'Email Address (Optional)'}
-              </label>
-              <div className="relative">
-                <Mail
-                  className={cn(
-                    'pointer-events-none absolute top-3.5 h-4 w-4 text-[#8D7A97]',
-                    locale === 'ar' ? 'right-3.5' : 'left-3.5'
-                  )}
-                />
-                <input
-                  type="email"
-                  dir="ltr"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="name@example.com"
-                  className={cn(
-                    inputBaseClass,
-                    locale === 'ar' ? 'pr-10 pl-3.5 text-right' : 'pl-10 pr-3.5'
-                  )}
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="mb-1.5 block text-xs font-bold text-[#4A3954]">
-                {locale === 'ar' ? 'المدينة' : 'City'}
-              </label>
-              <input
-                type="text"
-                value={city}
-                onChange={(e) => setCity(e.target.value)}
-                placeholder={locale === 'ar' ? 'الرياض / جدة / الدمام ...' : 'Riyadh / Jeddah / Dubai...'}
-                className={cn(inputBaseClass, 'px-4')}
-              />
             </div>
           </div>
 
-          <div>
-            <label className="mb-1.5 block text-xs font-bold text-[#4A3954]">
-              {locale === 'ar' ? 'ملاحظات أو استفسارات إضافية' : 'Additional Notes or Questions'}
-            </label>
-            <textarea
-              rows={2}
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
-              placeholder={
-                locale === 'ar'
-                  ? 'أي استفسار حول الباقات، مواعيد الدورات، أو الدورات الخاصة للصالونات...'
-                  : 'Any questions regarding packages, schedules, or private salon training...'
-              }
-              className={cn(inputBaseClass, 'px-4 py-2.5 resize-none')}
-            />
-          </div>
-
-          {/* Footer Actions */}
-          <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-2.5 border-t border-[#EEE4F3] pt-4">
-            <a
-              href={whatsappDirectHref}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#DFCEE8] bg-[#FCF9FD] px-4 py-3 text-xs font-bold text-[#4B2054] hover:border-[#7B1E7A] hover:bg-white transition-colors"
+          {!ticketUrl && (
+            <div
+              role="status"
+              className="rounded-xl border border-[#E7DAEC] bg-[#FAF6FC] px-4 py-3 text-xs leading-relaxed text-[#5E4E68]"
             >
-              <MessageCircle className="h-4 w-4 text-[#7B1E7A]" />
-              <span>{locale === 'ar' ? 'متابعة مباشرة عبر واتساب' : 'Continue via WhatsApp'}</span>
-            </a>
+              {locale === 'ar'
+                ? `رابط التذاكر الرسمي لـ${selectedCity.label.ar} لم يُضف بعد. عند استلام الروابط سنربط كل دورة بالمدينة المناسبة.`
+                : `The official ticket link for ${selectedCity.label.en} has not been added yet. Each course will be connected to its matching city link once supplied.`}
+            </div>
+          )}
 
-            <div className="flex items-center gap-2.5">
-              <button
-                type="button"
-                onClick={() => onOpenChange(false)}
-                className="rounded-xl border border-[#E2D5EA] px-4 py-3 text-xs font-bold text-[#5D4C68] hover:bg-[#FAF6FC] transition-colors cursor-pointer"
+          <div className="flex flex-col-reverse gap-2.5 border-t border-[#EEE4F3] pt-4 sm:flex-row sm:items-center sm:justify-between">
+            <button
+              type="button"
+              onClick={() => setStep('select')}
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#DFCEE8] bg-white px-5 py-3 text-xs font-bold text-[#4C3B56] transition-colors hover:bg-[#FAF6FC]"
+            >
+              {locale === 'ar' ? <ArrowRight className="h-4 w-4" /> : <ArrowLeft className="h-4 w-4" />}
+              <span>{locale === 'ar' ? 'تعديل الاختيار' : 'Edit Selection'}</span>
+            </button>
+
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <a
+                href={discountWhatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#D6E9DE] bg-[#F7FCF9] px-5 py-3 text-xs font-bold text-[#286546] transition-colors hover:bg-[#EAF7EF]"
               >
-                {locale === 'ar' ? 'إلغاء' : 'Cancel'}
-              </button>
-              <button
-                type="submit"
-                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 rounded-xl bg-[#7B1E7A] px-6 py-3 text-sm font-bold text-white shadow-md hover:bg-[#631662] transition-all cursor-pointer"
-              >
-                <Send className="h-4 w-4" />
-                <span>{locale === 'ar' ? 'تأكيد وإرسال الطلب' : 'Submit Request'}</span>
-              </button>
+                <MessageCircle className="h-4 w-4" />
+                <span>{locale === 'ar' ? 'اطلبي كود الخصم على واتساب' : 'Request Discount Code on WhatsApp'}</span>
+              </a>
+              {ticketUrl ? (
+                <a
+                  href={ticketUrl}
+                  onClick={() =>
+                    logLeadToSheet({
+                      source: 'registration-modal',
+                      inquiryType:
+                        locale === 'ar' ? 'حجز دورة — تحويل للتذاكر' : 'Course booking — ticket checkout',
+                      program: selectedProgram.label[locale],
+                      city: selectedCity.label[locale],
+                    })
+                  }
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#7B1E7A] px-5 py-3 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#631662]"
+                >
+                  <ExternalLink className="h-4 w-4" />
+                  <span>{locale === 'ar' ? 'تأكيد والمتابعة للتذاكر' : 'Confirm & Continue to Tickets'}</span>
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  disabled
+                  className="inline-flex cursor-not-allowed items-center justify-center gap-2 rounded-xl bg-[#C9B9CC] px-5 py-3 text-xs font-bold text-white"
+                  title={locale === 'ar' ? 'سيُفعّل عند إضافة رابط التذاكر' : 'Enabled when the ticket URL is added'}
+                >
+                  <Ticket className="h-4 w-4" />
+                  <span>{locale === 'ar' ? 'رابط التذاكر قريباً' : 'Ticket Link Coming Soon'}</span>
+                </button>
+              )}
             </div>
           </div>
-        </form>
-      ) : (
-        <div className="py-6 text-center space-y-5">
+        </div>
+      ) : step === 'inquiry-ready' ? (
+        <div className="space-y-5 py-2 text-center">
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-[#E4D3EC] bg-[#FAF4FC] text-[#7B1E7A]">
             <CheckCircle2 className="h-8 w-8" />
           </div>
-          <div className="space-y-2">
-            <h3 className="text-2xl font-bold text-[#221229]">
-              {locale === 'ar' ? `نورتينا يا ${name}` : `Thank you, ${name}`}
+          <div>
+            <h3 className="text-xl font-bold text-[#221229]">
+              {locale === 'ar' ? `استفسارك جاهز يا ${name}` : `Your inquiry is ready, ${name}`}
             </h3>
-            <p className="mx-auto max-w-md text-sm leading-relaxed text-[#5F4E69]">
+            <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#5F4E69]">
               {locale === 'ar'
-                ? `تم تسجيل طلبك بخصوص «${selectedProgram}» بنجاح. سيتواصل معك فريق توب بيوتي على الرقم ${phone} قريباً.`
-                : `Your request regarding "${selectedProgram}" has been registered. Our team will reach out to ${phone} shortly.`}
+                ? 'الرسالة جاهزة، لكن لم تُرسل بعد. اضغطي الزر لفتح واتساب ثم أرسليها بنفسك.'
+                : 'Your message is prepared but not sent yet. Open WhatsApp and press send to share it with the team.'}
             </p>
           </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <div className="flex flex-col-reverse justify-center gap-2 sm:flex-row">
+            <button
+              type="button"
+              onClick={() => setStep('select')}
+              className="rounded-xl border border-[#DFCEE8] bg-white px-5 py-3 text-xs font-bold text-[#4C3B56] hover:bg-[#FAF6FC]"
+            >
+              {locale === 'ar' ? 'العودة للتعديل' : 'Edit Details'}
+            </button>
             <a
-              href={whatsappDirectHref}
+              href={inquiryWhatsappUrl}
               target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#7B1E7A] px-6 py-3 text-xs font-bold text-white shadow-sm hover:bg-[#631662] transition-all"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#7B1E7A] px-6 py-3 text-xs font-bold text-white hover:bg-[#631662]"
             >
               <MessageCircle className="h-4 w-4" />
-              <span>{locale === 'ar' ? 'إرسال نسخة عبر واتساب' : 'Send via WhatsApp'}</span>
+              <span>{locale === 'ar' ? 'فتح واتساب وإرسال الاستفسار' : 'Open WhatsApp to Send'}</span>
             </a>
+          </div>
+        </div>
+      ) : inquiryType === 'course' ? (
+        <form onSubmit={handleCourseContinue} className="space-y-5">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => handleTypeChange('course')}
+              className="inline-flex items-center gap-2 rounded-full bg-[#7B1E7A] px-4 py-2 text-xs font-bold text-white"
+            >
+              <Award className="h-3.5 w-3.5" />
+              <span>{locale === 'ar' ? 'الدورات والباقات' : 'Courses & Packages'}</span>
+            </button>
+            {INQUIRY_TYPES.map((type) => {
+              const Icon = type.icon
+              return (
+                <button
+                  key={type.id}
+                  type="button"
+                  onClick={() => handleTypeChange(type.id)}
+                  className="inline-flex items-center gap-2 rounded-full border border-[#E8DDED] bg-white px-4 py-2 text-xs font-bold text-[#5C4A66] transition-colors hover:border-[#7B1E7A] hover:text-[#7B1E7A]"
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                  <span>{type.label[locale]}</span>
+                </button>
+              )
+            })}
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label htmlFor="booking-program" className="mb-1.5 block text-xs font-bold text-[#4A3954]">
+                {locale === 'ar' ? 'الدورة أو البرنامج' : 'Course or Program'}
+              </label>
+              <select
+                id="booking-program"
+                required
+                value={programId}
+                onChange={(event) => setProgramId(event.target.value)}
+                className={cn(inputClass, 'font-semibold')}
+              >
+                <option value="" disabled>
+                  {locale === 'ar' ? 'اختاري الدورة أو البرنامج' : 'Select a course or program'}
+                </option>
+                <optgroup label={locale === 'ar' ? 'الدورات التدريبية الأربعة' : 'The Four Learning Paths'}>
+                  {BOOKING_OPTIONS.filter((option) => option.group === 'courses').map((option) => (
+                    <option key={option.id} value={option.id}>{option.label[locale]}{option.price != null ? ` · ${formatSAR(option.price, locale)}` : ''}</option>
+                  ))}
+                </optgroup>
+                <optgroup label={locale === 'ar' ? 'باقات الاشتراك' : 'Subscription Packages'}>
+                  {BOOKING_OPTIONS.filter((option) => option.group === 'packages').map((option) => (
+                    <option key={option.id} value={option.id}>{option.label[locale]}{option.price != null ? ` · ${formatSAR(option.price, locale)}` : ''}</option>
+                  ))}
+                </optgroup>
+                <optgroup label={locale === 'ar' ? 'برامج أخرى' : 'Other Programs'}>
+                  {BOOKING_OPTIONS.filter((option) => option.group === 'other').map((option) => (
+                    <option key={option.id} value={option.id}>{option.label[locale]}{option.price != null ? ` · ${formatSAR(option.price, locale)}` : ''}</option>
+                  ))}
+                </optgroup>
+              </select>
+            </div>
+
+            <div>
+              <label htmlFor="booking-city" className="mb-1.5 block text-xs font-bold text-[#4A3954]">
+                {locale === 'ar' ? 'مدينة التدريب' : 'Training City'}
+              </label>
+              <select
+                id="booking-city"
+                required
+                value={cityId}
+                onChange={(event) => setCityId(event.target.value as TrainingCityId | '')}
+                className={cn(inputClass, 'font-semibold')}
+              >
+                <option value="" disabled>
+                  {locale === 'ar' ? 'اختاري المدينة' : 'Select a city'}
+                </option>
+                {TRAINING_CITIES.map((city) => (
+                  <option key={city.id} value={city.id}>{city.label[locale]}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          {selectedCourse?.schedule && (
+            <div className="flex items-start gap-2 rounded-xl border border-[#EAE0EF] bg-[#FCF9FD] px-4 py-3 text-xs leading-relaxed text-[#5E4E68]">
+              <CalendarDays className="mt-0.5 h-4 w-4 shrink-0 text-[#9A784C]" />
+              <span>{selectedCourse.schedule[locale]}</span>
+            </div>
+          )}
+
+          <div className="rounded-xl border border-[#E7DAEC] bg-[#FAF6FC] px-4 py-3 text-xs leading-relaxed text-[#5E4E68]">
+            <div className="flex items-start gap-2">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#7B1E7A]" />
+              <span>
+                {locale === 'ar'
+                  ? 'المدن المتاحة: الرياض، الأحساء، الخبر، جدة. بيانات التسجيل والدفع تُستكمل داخل منصة التذاكر الخارجية.'
+                  : 'Cities: Riyadh, Al Ahsa, Al Khobar, and Jeddah. Registration details and payment are completed on the external ticket platform.'}
+              </span>
+            </div>
+          </div>
+
+          <div className="flex flex-col-reverse gap-2.5 border-t border-[#EEE4F3] pt-4 sm:flex-row sm:items-center sm:justify-end">
             <button
               type="button"
               onClick={() => onOpenChange(false)}
-              className="rounded-xl border border-[#DFD1E7] bg-white px-7 py-3 text-xs font-bold text-[#221229] hover:bg-[#FAF6FC] transition-colors cursor-pointer"
+              className="rounded-xl border border-[#E2D5EA] px-5 py-3 text-xs font-bold text-[#5D4C68] hover:bg-[#FAF6FC]"
             >
-              {locale === 'ar' ? 'إغلاق والعودة' : 'Close'}
+              {locale === 'ar' ? 'إغلاق' : 'Close'}
+            </button>
+            <button
+              type="submit"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#7B1E7A] px-6 py-3 text-sm font-bold text-white shadow-md transition-colors hover:bg-[#631662]"
+            >
+              <CheckCircle2 className="h-4 w-4" />
+              <span>{locale === 'ar' ? 'مراجعة تفاصيل الحجز' : 'Review Booking Details'}</span>
             </button>
           </div>
-        </div>
+        </form>
+      ) : (
+        <form onSubmit={handleInquirySubmit} className="space-y-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => handleTypeChange('course')}
+              className="inline-flex items-center gap-2 rounded-full border border-[#E8DDED] bg-white px-4 py-2 text-xs font-bold text-[#5C4A66] transition-colors hover:border-[#7B1E7A] hover:text-[#7B1E7A]"
+            >
+              <Award className="h-3.5 w-3.5" />
+              <span>{locale === 'ar' ? 'الدورات والباقات' : 'Courses & Packages'}</span>
+            </button>
+            {INQUIRY_TYPES.map((type) => {
+              const Icon = type.icon
+              const active = inquiryType === type.id
+              return (
+                <button
+                  key={type.id}
+                  type="button"
+                  onClick={() => handleTypeChange(type.id)}
+                  className={cn(
+                    'inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-bold transition-colors',
+                    active
+                      ? 'bg-[#7B1E7A] text-white'
+                      : 'border border-[#E8DDED] bg-white text-[#5C4A66] hover:border-[#7B1E7A] hover:text-[#7B1E7A]'
+                  )}
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                  <span>{type.label[locale]}</span>
+                </button>
+              )
+            })}
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <label className="block text-xs font-bold text-[#4A3954]">
+              <span className="mb-1.5 block">{locale === 'ar' ? 'الاسم الكامل *' : 'Full Name *'}</span>
+              <span className="relative block">
+                <User className={cn('pointer-events-none absolute top-3.5 h-4 w-4 text-[#8D7A97]', locale === 'ar' ? 'right-3.5' : 'left-3.5')} />
+                <input
+                  autoComplete="name"
+                  required
+                  value={name}
+                  onChange={(event) => setName(event.target.value)}
+                  placeholder={locale === 'ar' ? 'اكتبي اسمك' : 'Your full name'}
+                  className={cn(inputClass, locale === 'ar' ? 'pr-10' : 'pl-10')}
+                />
+              </span>
+            </label>
+            <label className="block text-xs font-bold text-[#4A3954]">
+              <span className="mb-1.5 block">{locale === 'ar' ? 'رقم الجوال / واتساب *' : 'Mobile / WhatsApp *'}</span>
+              <span className="relative block">
+                <Phone className={cn('pointer-events-none absolute top-3.5 h-4 w-4 text-[#8D7A97]', locale === 'ar' ? 'right-3.5' : 'left-3.5')} />
+                <input
+                  autoComplete="tel"
+                  type="tel"
+                  dir="ltr"
+                  required
+                  value={phone}
+                  onChange={(event) => setPhone(event.target.value)}
+                  placeholder="+966 5X XXX XXXX"
+                  className={cn(inputClass, 'font-mono-num', locale === 'ar' ? 'pr-10 text-right' : 'pl-10')}
+                />
+              </span>
+            </label>
+            <label className="block text-xs font-bold text-[#4A3954]">
+              <span className="mb-1.5 block">{locale === 'ar' ? 'البريد الإلكتروني (اختياري)' : 'Email (Optional)'}</span>
+              <span className="relative block">
+                <Mail className={cn('pointer-events-none absolute top-3.5 h-4 w-4 text-[#8D7A97]', locale === 'ar' ? 'right-3.5' : 'left-3.5')} />
+                <input
+                  autoComplete="email"
+                  type="email"
+                  dir="ltr"
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  placeholder="name@example.com"
+                  className={cn(inputClass, locale === 'ar' ? 'pr-10 text-right' : 'pl-10')}
+                />
+              </span>
+            </label>
+            {(inquiryType === 'corporate' || inquiryType === 'partnership') && (
+              <label className="block text-xs font-bold text-[#4A3954]">
+                <span className="mb-1.5 block">{locale === 'ar' ? 'اسم الصالون / العلامة التجارية' : 'Salon / Brand Name'}</span>
+                <input
+                  value={organization}
+                  onChange={(event) => setOrganization(event.target.value)}
+                  placeholder={locale === 'ar' ? 'اسم الجهة' : 'Organization name'}
+                  className={inputClass}
+                />
+              </label>
+            )}
+          </div>
+
+          <label className="block text-xs font-bold text-[#4A3954]">
+            <span className="mb-1.5 block">{locale === 'ar' ? 'تفاصيل الاستفسار' : 'Inquiry Details'}</span>
+            <textarea
+              rows={3}
+              value={notes}
+              onChange={(event) => setNotes(event.target.value)}
+              placeholder={locale === 'ar' ? 'اكتبي تفاصيل طلبك...' : 'Tell us a little about your request...'}
+              className={cn(inputClass, 'resize-y')}
+            />
+          </label>
+
+          <p className="text-[11px] leading-relaxed text-[#796887]">
+            {locale === 'ar'
+              ? 'يُسجَّل طلبك لدى أكاديمية توب بيوتي لمتابعته، وتُجهَّز رسالة واتساب لتراجعيها وترسليها بنفسك.'
+              : 'Your request is logged with Top Beauty Academy so the team can follow up, and a WhatsApp draft is prepared for you to review and send yourself.'}
+          </p>
+
+          <div className="flex flex-col-reverse gap-2.5 border-t border-[#EEE4F3] pt-4 sm:flex-row sm:items-center sm:justify-end">
+            <button
+              type="button"
+              onClick={() => onOpenChange(false)}
+              className="rounded-xl border border-[#E2D5EA] px-5 py-3 text-xs font-bold text-[#5D4C68] hover:bg-[#FAF6FC]"
+            >
+              {locale === 'ar' ? 'إغلاق' : 'Close'}
+            </button>
+            <button
+              type="submit"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#7B1E7A] px-6 py-3 text-sm font-bold text-white shadow-md transition-colors hover:bg-[#631662]"
+            >
+              <MessageCircle className="h-4 w-4" />
+              <span>{locale === 'ar' ? 'مراجعة وإعداد رسالة واتساب' : 'Prepare WhatsApp Inquiry'}</span>
+            </button>
+          </div>
+        </form>
       )}
     </AcademyModalShell>
   )

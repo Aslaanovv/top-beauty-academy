@@ -12,6 +12,7 @@ import {
 } from 'lucide-react'
 import { BrandLogo } from '../components/ui/BrandLogo'
 import { EditorialHeading } from '../components/ui/EditorialHeading'
+import { TrainerPortrait } from '../components/ui/TrainerPortrait'
 import {
   ABOUT_CONTENT,
   ACADEMY_TRAINERS,
@@ -441,6 +442,7 @@ export function HomePage({ locale, onOpenBooking }: HomePageProps) {
                     onOpenBooking({
                       type: 'course',
                       service: `${pkg.name[locale]} — ${formatSAR(pkg.priceAfter, locale)}`,
+                      programId: `package-${pkg.id}`,
                       price: pkg.priceAfter,
                     })
                   }
@@ -536,12 +538,10 @@ export function HomePage({ locale, onOpenBooking }: HomePageProps) {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-9 items-center">
               <div className="lg:col-span-4">
                 <div className="mx-auto max-w-[290px] overflow-hidden rounded-3xl border border-[#E8DCEF] bg-[#FAF6FC] p-2">
-                  <img
-                    src={leadTrainer.image}
-                    alt={leadTrainer.name[locale]}
-                    loading="lazy"
-                    decoding="async"
-                    className="aspect-[4/4.8] w-full rounded-2xl object-cover object-top"
+                  <TrainerPortrait
+                    trainer={leadTrainer}
+                    locale={locale}
+                    className="aspect-[4/4.8] w-full rounded-2xl object-cover"
                   />
                 </div>
               </div>
@@ -569,15 +569,17 @@ export function HomePage({ locale, onOpenBooking }: HomePageProps) {
                   {leadTrainer.teaserBio[locale]}
                 </p>
 
-                <blockquote
-                  className={cn(
-                    'rounded-2xl border-s-4 border-[#8B2386] bg-[#FCF9FD] p-4 sm:p-5 text-xs sm:text-sm leading-relaxed text-[#3D2748]',
-                    locale === 'en' && 'italic'
-                  )}
-                >
-                  <Quote className="h-4 w-4 text-[#8B2386] mb-1.5 opacity-60" />
-                  {leadTrainer.personalQuote[locale]}
-                </blockquote>
+                {leadTrainer.personalQuote && (
+                  <blockquote
+                    className={cn(
+                      'rounded-2xl border-s-4 border-[#8B2386] bg-[#FCF9FD] p-4 sm:p-5 text-xs sm:text-sm leading-relaxed text-[#3D2748]',
+                      locale === 'en' && 'italic'
+                    )}
+                  >
+                    <Quote className="h-4 w-4 text-[#8B2386] mb-1.5 opacity-60" />
+                    {leadTrainer.personalQuote[locale]}
+                  </blockquote>
+                )}
 
                 {leadTrainer.credentialsSummary && (
                   <p className="text-xs font-semibold text-[#6D5B77]">

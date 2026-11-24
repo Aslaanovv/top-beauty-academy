@@ -36,7 +36,7 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
   const { searchParams } = useRouter()
   const initialTrack = (searchParams.get('track') as CourseTrackId | null) || 'all'
   const [activeTrack, setActiveTrack] = useState<'all' | CourseTrackId>(
-    ['makeup', 'hair', 'skincare', 'non-surgical'].includes(initialTrack)
+    ['makeup', 'hair', 'skincare', 'spa'].includes(initialTrack)
       ? (initialTrack as CourseTrackId)
       : 'all'
   )
@@ -44,7 +44,7 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
 
   useEffect(() => {
     const qTrack = searchParams.get('track')
-    if (qTrack && ['makeup', 'hair', 'skincare', 'non-surgical'].includes(qTrack)) {
+    if (qTrack && ['makeup', 'hair', 'skincare', 'spa'].includes(qTrack)) {
       setActiveTrack(qTrack as CourseTrackId)
     } else {
       setActiveTrack('all')
@@ -64,8 +64,8 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
         splitHeadline={COURSES_COPY.headline}
         subtitle={
           locale === 'ar'
-            ? 'تدريب عملي معتمد بشهادة المؤسسة العامة للتدريب التقني والمهني (TVTC) + ٤ شهادات دولية + ٥ نقاط ترحيبية في برنامج «توب نقاطي» وفرصة التأهل لبطولة توب بيوتي ٢٠٢٦.'
-            : 'Accredited hands-on training including an official TVTC certificate + 4 international certificates + 5 Top Niqati welcome points and 2026 Championship eligibility.'
+            ? 'أربعة مسارات تدريبية تشمل المكياج، وتصفيف الشعر، والعناية بالبشرة والتجميل غير الجراحي، والسبا والباديكير والمانيكير.'
+            : 'Four learning paths: makeup, hair styling, skincare and non-surgical aesthetics, and spa, pedicure, and manicure.'
         }
         breadcrumbLabel={locale === 'ar' ? 'الدورات والباقات' : 'Courses & Packages'}
       />
@@ -148,6 +148,7 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
                     onOpenBooking({
                       type: 'course',
                       service: `${pkg.name[locale]} — ${formatSAR(pkg.priceAfter, locale)}`,
+                      programId: `package-${pkg.id}`,
                       price: pkg.priceAfter,
                     })
                   }
@@ -264,10 +265,12 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
                       className="h-full w-full object-cover"
                     />
                     <div className="absolute top-3.5 inset-x-3.5 flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1 rounded-full bg-white/95 border border-[#E6DAE9] px-3 py-1 text-[11px] font-bold text-[#7B1E7A] shadow-xs">
-                        <Award className="h-3 w-3 text-[#9A784C]" />
-                        {locale === 'ar' ? 'شهادة TVTC + ٤ دولية' : 'TVTC + 4 Global Certs'}
-                      </span>
+                      {course.accredited && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-white/95 border border-[#E6DAE9] px-3 py-1 text-[11px] font-bold text-[#7B1E7A] shadow-xs">
+                          <Award className="h-3 w-3 text-[#9A784C]" />
+                          {locale === 'ar' ? 'شهادة TVTC' : 'TVTC Certificate'}
+                        </span>
+                      )}
                       <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-white/95 font-mono-num text-[11px] font-bold text-[#221229]">
                         {course.badgeNumber}
                       </span>
@@ -307,15 +310,23 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
                 </div>
 
                 <div className="border-t border-[#F0E7F4] bg-[#FCF9FD] px-5 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    {course.originalPrice && (
-                      <div className="font-mono-num text-[11px] text-[#8D7B97] line-through">
-                        {formatSAR(course.originalPrice, locale)}
-                      </div>
+                  <div className="min-h-10 flex flex-col justify-center">
+                    {course.price != null ? (
+                      <>
+                        {course.originalPrice != null && (
+                          <div className="font-mono-num text-[11px] text-[#8D7B97] line-through">
+                            {formatSAR(course.originalPrice, locale)}
+                          </div>
+                        )}
+                        <div className="font-mono-num text-lg font-bold text-[#7B1E7A]">
+                          {formatSAR(course.price, locale)}
+                        </div>
+                      </>
+                    ) : (
+                      <span className="text-xs font-semibold text-[#786784]">
+                        {locale === 'ar' ? 'تفاصيل التسجيل قريباً' : 'Enrollment details coming soon'}
+                      </span>
                     )}
-                    <div className="font-mono-num text-lg font-bold text-[#7B1E7A]">
-                      {formatSAR(course.price, locale)}
-                    </div>
                   </div>
 
                   <div className="flex items-center gap-2">
@@ -333,6 +344,8 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
                         onOpenBooking({
                           type: 'course',
                           service: course.title[locale],
+                          programId: course.id,
+                          courseId: course.id,
                           price: course.price,
                         })
                       }
@@ -485,7 +498,15 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
           if (!open) setSelectedCourse(null)
         }}
         locale={locale}
-        badge={locale === 'ar' ? 'تفاصيل ومحاور الدورة المعتمدة' : 'Accredited Course Syllabus'}
+        badge={
+          selectedCourse?.accredited
+            ? locale === 'ar'
+              ? 'تفاصيل ومحاور الدورة المعتمدة'
+              : 'Accredited Course Syllabus'
+            : locale === 'ar'
+              ? 'تفاصيل ومحاور الدورة'
+              : 'Course Syllabus'
+        }
         title={selectedCourse ? selectedCourse.title[locale] : ''}
         description={selectedCourse ? selectedCourse.subtitle[locale] : ''}
       >
@@ -499,28 +520,38 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
               />
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div
+              className={cn(
+                'grid grid-cols-1 sm:grid-cols-2 gap-2.5',
+                selectedCourse.price != null ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
+              )}
+            >
               <div className="rounded-xl bg-[#FCF9FD] border border-[#EAE0EF] p-3">
                 <div className="text-[10px] text-[#7D6B88]">{locale === 'ar' ? 'النمط' : 'Mode'}</div>
                 <div className="mt-0.5 text-xs font-bold text-[#221229]">{selectedCourse.mode[locale]}</div>
               </div>
               <div className="rounded-xl bg-[#FCF9FD] border border-[#EAE0EF] p-3">
-                <div className="text-[10px] text-[#7D6B88]">{locale === 'ar' ? 'الساعات' : 'Hours'}</div>
-                <div className="mt-0.5 font-mono-num text-xs font-bold text-[#221229]">
-                  {selectedCourse.hours} {locale === 'ar' ? 'ساعة' : 'Hrs'}
-                </div>
+                <div className="text-[10px] text-[#7D6B88]">{locale === 'ar' ? 'المدة' : 'Duration'}</div>
+                <div className="mt-0.5 text-xs font-bold text-[#221229]">{selectedCourse.duration[locale]}</div>
               </div>
               <div className="rounded-xl bg-[#FCF9FD] border border-[#EAE0EF] p-3">
-                <div className="text-[10px] text-[#7D6B88]">{locale === 'ar' ? 'المقر' : 'Location'}</div>
+                <div className="text-[10px] text-[#7D6B88]">{locale === 'ar' ? 'المدن' : 'Cities'}</div>
                 <div className="mt-0.5 text-xs font-bold text-[#221229]">{selectedCourse.location[locale]}</div>
               </div>
-              <div className="rounded-xl bg-[#FAF2FC] border border-[#E4D2EC] p-3">
-                <div className="text-[10px] text-[#7B1E7A]">{locale === 'ar' ? 'الرسوم بعد الخصم' : 'Fee'}</div>
-                <div className="mt-0.5 font-mono-num text-xs font-bold text-[#7B1E7A]">
-                  {formatSAR(selectedCourse.price, locale)}
+              {selectedCourse.price != null && (
+                <div className="rounded-xl bg-[#FAF2FC] border border-[#E4D2EC] p-3">
+                  <div className="text-[10px] text-[#7B1E7A]">{locale === 'ar' ? 'السعر الحالي' : 'Current Price'}</div>
+                  <div className="mt-0.5 font-mono-num text-xs font-bold text-[#7B1E7A]">
+                    {formatSAR(selectedCourse.price, locale)}
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
+            {selectedCourse.schedule && (
+              <p className="rounded-xl border border-[#EAE0EF] bg-[#FCF9FD] px-4 py-3 text-xs text-[#5E4E68]">
+                {selectedCourse.schedule[locale]}
+              </p>
+            )}
 
             <div>
               <h4 className="text-sm font-bold text-[#221229] mb-2.5">
@@ -555,6 +586,8 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
                   onOpenBooking({
                     type: 'course',
                     service: c.title[locale],
+                    programId: c.id,
+                    courseId: c.id,
                     price: c.price,
                   })
                 }}

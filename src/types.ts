@@ -31,9 +31,14 @@ export interface BookingPrefill {
   track?: string
   price?: number
   specialist?: string
+  programId?: string
+  courseId?: string
+  cityId?: TrainingCityId
 }
 
-export type CourseTrackId = 'makeup' | 'hair' | 'skincare' | 'non-surgical'
+export type CourseTrackId = 'makeup' | 'hair' | 'skincare' | 'spa'
+
+export type TrainingCityId = 'riyadh' | 'al-ahsa' | 'khobar' | 'jeddah'
 
 export interface ServicePillar {
   id: CourseTrackId
@@ -63,13 +68,14 @@ export interface CourseItem {
   title: BilingualText
   subtitle: BilingualText
   duration: BilingualText
-  hours: number
+  schedule?: BilingualText
+  hours?: number
   mode: BilingualText
   location: BilingualText
   level: BilingualText
-  price: number
+  price?: number
   originalPrice?: number
-  accredited: boolean
+  accredited?: boolean
   featured?: boolean
   image: string
   modules: BilingualText[]
@@ -99,7 +105,7 @@ export interface TrainerItem {
   specialtiesLine: BilingualText
   origin: BilingualText
   experience: BilingualText
-  personalQuote: BilingualText
+  personalQuote?: BilingualText
   teaserBio: BilingualText
   bio: BilingualText
   credentialsSummary?: BilingualText
@@ -107,7 +113,8 @@ export interface TrainerItem {
   clinicalSpecialties?: BilingualText[]
   certificates?: TrainerCertificate[]
   socials?: TrainerSocialLinks
-  image: string
+  image?: string
+  imagePosition?: string
 }
 
 export interface GuestMasterItem {

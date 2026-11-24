@@ -3,7 +3,9 @@ import {
   ArrowUp,
   Award,
   FileDown,
+  Camera,
   Mail,
+  Music2,
   MapPin,
   MessageCircle,
   Phone,
@@ -139,6 +141,27 @@ export function Footer({ locale, onOpenBooking }: FooterProps) {
                   </div>
                 </div>
               </a>
+
+              <div className="flex flex-wrap gap-2">
+                <a
+                  href={BRAND_CONTACT.socialLinks.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#E6DAE9] bg-white px-3 py-2 text-[#3B2546] hover:border-[#7B1E7A] hover:text-[#7B1E7A] transition-colors"
+                >
+                  <Camera className="h-4 w-4" />
+                  <span>Instagram · @topbeauty.aca</span>
+                </a>
+                <a
+                  href={BRAND_CONTACT.socialLinks.tiktok}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#E6DAE9] bg-white px-3 py-2 text-[#3B2546] hover:border-[#7B1E7A] hover:text-[#7B1E7A] transition-colors"
+                >
+                  <Music2 className="h-4 w-4" />
+                  <span>TikTok · @topbeauty.aca</span>
+                </a>
+              </div>
 
               <div className="flex items-center gap-2.5 text-[#3B2546]">
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[#E6DAE9] bg-white text-[#8B2386]">

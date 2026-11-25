@@ -12,6 +12,7 @@ import {
   Users,
 } from 'lucide-react'
 import { AcademyModalShell } from '../components/ui/AcademyModalShell'
+import { CourseRegistrationAction } from '../components/ui/CourseRegistrationAction'
 import { EditorialHeading } from '../components/ui/EditorialHeading'
 import { PageHero } from '../components/ui/PageHero'
 import {
@@ -298,6 +299,13 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
                       {course.subtitle[locale]}
                     </p>
 
+                    <CourseRegistrationAction
+                      course={course}
+                      locale={locale}
+                      onOpenBooking={onOpenBooking}
+                      className="mt-4"
+                    />
+
                     <ul className="space-y-1.5 pt-1">
                       {course.modules.map((mod, idx) => (
                         <li key={idx} className="flex items-start gap-2 text-xs text-[#4C3B56]">
@@ -329,32 +337,14 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
                     )}
                   </div>
 
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedCourse(course)}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#DFCEE8] bg-white px-4 py-2.5 text-xs font-bold text-[#3B2546] hover:border-[#7B1E7A] cursor-pointer"
-                    >
-                      <BookOpen className="h-3.5 w-3.5" />
-                      <span>{locale === 'ar' ? 'التفاصيل' : 'Syllabus'}</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        onOpenBooking({
-                          type: 'course',
-                          service: course.title[locale],
-                          programId: course.id,
-                          courseId: course.id,
-                          price: course.price,
-                        })
-                      }
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#7B1E7A] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#631662] cursor-pointer"
-                    >
-                      <Sparkles className="h-3.5 w-3.5 text-[#F5DDF7]" />
-                      <span>{locale === 'ar' ? 'سجّلي الحين' : 'Enroll'}</span>
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedCourse(course)}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#DFCEE8] bg-white px-4 py-2.5 text-xs font-bold text-[#3B2546] hover:border-[#7B1E7A] cursor-pointer"
+                  >
+                    <BookOpen className="h-3.5 w-3.5" />
+                    <span>{locale === 'ar' ? 'تفاصيل البرنامج' : 'Program details'}</span>
+                  </button>
                 </div>
               </article>
             ))}

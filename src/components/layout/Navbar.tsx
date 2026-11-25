@@ -106,7 +106,7 @@ export function Navbar({ locale, onToggleLocale, onOpenBooking }: NavbarProps) {
           {/* Desktop Navigation */}
           <nav
             aria-label={locale === 'ar' ? 'القائمة الرئيسية' : 'Main Navigation'}
-            className="hidden xl:flex items-center gap-0.5 rounded-2xl border border-[#EDE4F1] bg-[#FCF9FD] p-1"
+            className="hidden 2xl:flex items-center gap-0.5 rounded-2xl border border-[#EDE4F1] bg-[#FCF9FD] p-1"
           >
             {NAV_ITEMS.map((item) => {
               const isActive = path === item.path
@@ -163,7 +163,7 @@ export function Navbar({ locale, onToggleLocale, onOpenBooking }: NavbarProps) {
               onClick={() => setMobileMenuOpen(true)}
               aria-expanded={mobileMenuOpen}
               aria-label={locale === 'ar' ? 'فتح القائمة الرئيسية' : 'Open main menu'}
-              className="xl:hidden inline-flex items-center gap-1.5 rounded-xl border border-[#DFD1E7] bg-[#FAF6FB] px-2.5 sm:px-3.5 py-2 sm:py-2.5 text-xs font-bold text-[#221229] hover:border-[#7B1E7A] hover:bg-[#F5ECF8] transition-colors cursor-pointer"
+              className="2xl:hidden inline-flex items-center gap-1.5 rounded-xl border border-[#DFD1E7] bg-[#FAF6FB] px-2.5 sm:px-3.5 py-2 sm:py-2.5 text-xs font-bold text-[#221229] hover:border-[#7B1E7A] hover:bg-[#F5ECF8] transition-colors cursor-pointer"
             >
               <Menu className="h-5 w-5 text-[#7B1E7A]" />
               <span className="hidden sm:inline">{locale === 'ar' ? 'القائمة' : 'Menu'}</span>
@@ -175,7 +175,7 @@ export function Navbar({ locale, onToggleLocale, onOpenBooking }: NavbarProps) {
       {/* PURE WHITE MOBILE & TABLET NAVIGATION DRAWER */}
       <AnimatePresence>
         {mobileMenuOpen && (
-          <div className="fixed inset-0 z-[95] xl:hidden">
+          <div className="fixed inset-0 z-[95] 2xl:hidden">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}

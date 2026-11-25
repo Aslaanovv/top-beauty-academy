@@ -23,7 +23,6 @@ import {
 import { useRouter } from '../lib/router'
 import { cn } from '../lib/utils'
 import type {
-  BookingPrefill,
   CourseTrackId,
   Locale,
   TrainerCertificate,
@@ -32,17 +31,9 @@ import type {
 
 interface TrainersPageProps {
   locale: Locale
-  onOpenBooking: (prefill?: BookingPrefill) => void
 }
 
-const TRAINER_COURSE_IDS: Record<CourseTrackId, string> = {
-  makeup: 'pro-makeup-diploma',
-  hair: 'hair-international-masterclass',
-  skincare: 'skincare-non-surgical-masterclass',
-  spa: 'spa-pedicure-manicure',
-}
-
-export function TrainersPage({ locale, onOpenBooking }: TrainersPageProps) {
+export function TrainersPage({ locale }: TrainersPageProps) {
   const { searchParams } = useRouter()
   const [filter, setFilter] = useState<'all' | CourseTrackId>('all')
   const [activeTrainer, setActiveTrainer] = useState<TrainerItem | null>(null)
@@ -76,7 +67,7 @@ export function TrainersPage({ locale, onOpenBooking }: TrainersPageProps) {
         sectionCode={TRAINERS_COPY.eyebrow[locale]}
         splitHeadline={TRAINERS_COPY.headline}
         subtitle={ABOUT_CONTENT.expertsStatement[locale]}
-        breadcrumbLabel={locale === 'ar' ? 'المدربون والخبراء' : 'Trainers & Experts'}
+        breadcrumbLabel={locale === 'ar' ? 'المدربون والمدربات' : 'Trainers & Experts'}
       />
 
       {/* FEATURED LEAD INTERNATIONAL EXPERT: MANSOURA BEN SOLTANA */}
@@ -193,25 +184,6 @@ export function TrainersPage({ locale, onOpenBooking }: TrainersPageProps) {
                     </span>
                   </button>
 
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onOpenBooking({
-                        type: 'course',
-                        service:
-                          locale === 'ar'
-                            ? 'التسجيل في مسار العناية بالبشرة والتجميل غير الجراحي مع أ. منصورة بن سلطانة'
-                            : 'Enroll in Skincare & Non-Surgical Track with Mansoura Ben Soltana',
-                        specialist: leadTrainer.name[locale],
-                        programId: 'skincare-non-surgical-masterclass',
-                        courseId: 'skincare-non-surgical-masterclass',
-                      })
-                    }
-                    className="inline-flex items-center gap-2 rounded-xl border border-[#DFCEE8] bg-white px-6 py-3.5 text-xs sm:text-sm font-bold text-[#3B2546] hover:border-[#7B1E7A] transition-colors cursor-pointer"
-                  >
-                    <Sparkles className="h-4 w-4 text-[#7B1E7A]" />
-                    <span>{locale === 'ar' ? 'احجزي مقعدك معها' : 'Book Your Seat'}</span>
-                  </button>
                 </div>
               </div>
             </div>
@@ -226,12 +198,12 @@ export function TrainersPage({ locale, onOpenBooking }: TrainersPageProps) {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 sm:mb-10">
             <div>
               <h2 className="text-xl sm:text-3xl font-bold text-[#221229]">
-                {locale === 'ar' ? 'نخبة المدربات والمدربين في البرنامج' : 'Current Program Trainers & Mentors'}
+                {locale === 'ar' ? 'المدربون والمدربات في البرنامج الحالي' : 'Current Program Trainers & Mentors'}
               </h2>
               <p className="mt-1 text-xs sm:text-sm text-[#6B5A75]">
                 {locale === 'ar'
-                  ? 'الأسماء والتخصصات وفق ملف المحتوى المحدّث؛ ستُضاف الصور الرسمية لكل مدرب عند استلامها.'
-                  : 'Names and specialties follow the updated content; official portraits will be added when supplied.'}
+                  ? 'تتضمن الملفات المرفقة أسماء المدربين والمدربات الحاليين وتخصصاتهم، لكن لم تُعتمد صور رسمية للنشر ولم تُؤكد بعد صلة كل مدرب أو مدربة بالدورات الحالية.'
+                  : 'The supplied content lists the current trainers and their specialties. Official portraits are not cleared for publication, and individual course assignments have not been confirmed.'}
               </p>
             </div>
 
@@ -312,10 +284,11 @@ export function TrainersPage({ locale, onOpenBooking }: TrainersPageProps) {
                     <p className="text-xs text-[#5E4E68] leading-relaxed">
                       {trainer.teaserBio[locale]}
                     </p>
+
                   </div>
                 </div>
 
-                <div className="border-t border-[#F0E7F4] bg-[#FCF9FD] px-5 sm:px-6 py-4 grid grid-cols-2 gap-2.5">
+                <div className="border-t border-[#F0E7F4] bg-[#FCF9FD] px-5 sm:px-6 py-4">
                   <button
                     type="button"
                     onClick={() => setActiveTrainer(trainer)}
@@ -333,25 +306,6 @@ export function TrainersPage({ locale, onOpenBooking }: TrainersPageProps) {
                     </span>
                   </button>
 
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onOpenBooking({
-                        type: 'course',
-                        service:
-                          locale === 'ar'
-                            ? `التسجيل في ورش ${trainer.name.ar}`
-                            : `Workshop Inquiry with ${trainer.name.en}`,
-                        specialist: trainer.name[locale],
-                        programId: TRAINER_COURSE_IDS[trainer.trackId],
-                        courseId: TRAINER_COURSE_IDS[trainer.trackId],
-                      })
-                    }
-                    className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#7B1E7A] py-2.5 text-xs font-bold text-white hover:bg-[#631662] cursor-pointer"
-                  >
-                    <Sparkles className="h-3.5 w-3.5 text-[#F6DDF8]" />
-                    <span>{locale === 'ar' ? 'احجزي مقعدك' : 'Book Seat'}</span>
-                  </button>
                 </div>
               </article>
               ))
@@ -360,11 +314,11 @@ export function TrainersPage({ locale, onOpenBooking }: TrainersPageProps) {
                 <p className="text-sm font-bold text-[#3B2546]">
                   {filter === 'skincare'
                     ? locale === 'ar'
-                      ? 'الخبيرة منصورة بن سلطانة موضّحة في القسم المميز أعلى الصفحة.'
-                      : 'Mansoura Ben Soltana is featured above for this path.'
+                      ? 'لا توجد ملفات أخرى ضمن هذا التخصص حالياً.'
+                      : 'No additional trainer profiles are listed in this specialty.'
                     : locale === 'ar'
-                      ? 'سيُعلن عن فريق تدريب هذا المسار قريباً.'
-                      : 'The instructor line-up for this path will be announced soon.'}
+                      ? 'لا تتوفر ملفات للمدربين والمدربات في هذا التخصص حالياً.'
+                      : 'No trainer profiles are listed in this specialty yet.'}
                 </p>
               </div>
             )}
@@ -383,7 +337,7 @@ export function TrainersPage({ locale, onOpenBooking }: TrainersPageProps) {
               </span>
             </div>
             <h2 className="text-xl sm:text-3xl font-bold text-[#221229]">
-              {locale === 'ar' ? 'من أبرز المدربين الدوليين في محطاتنا السابقة' : 'Distinguished Previous International Guest Trainers'}
+              {locale === 'ar' ? 'من أبرز المدربين والمدربات الدوليين في محطاتنا السابقة' : 'Distinguished Previous International Guest Trainers'}
             </h2>
           </div>
 
@@ -576,34 +530,13 @@ export function TrainersPage({ locale, onOpenBooking }: TrainersPageProps) {
               </div>
             )}
 
-            <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[#EFE6F4] pt-4">
+            <div className="flex justify-end border-t border-[#EFE6F4] pt-4">
               <button
                 type="button"
                 onClick={() => setActiveTrainer(null)}
                 className="rounded-xl border border-[#DFCEE8] px-5 py-2.5 text-xs font-bold text-[#4C3B56] hover:bg-[#FAF6FC] cursor-pointer"
               >
                 {locale === 'ar' ? 'إغلاق' : 'Close'}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  const t = activeTrainer
-                  setActiveTrainer(null)
-                  onOpenBooking({
-                    type: 'course',
-                    service:
-                      locale === 'ar'
-                        ? `حجز مقعد في ورش ${t.name.ar}`
-                        : `Workshop Inquiry with ${t.name.en}`,
-                    specialist: t.name[locale],
-                    programId: TRAINER_COURSE_IDS[t.trackId],
-                    courseId: TRAINER_COURSE_IDS[t.trackId],
-                  })
-                }}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#7B1E7A] px-6 py-2.5 text-xs font-bold text-white hover:bg-[#631662] cursor-pointer"
-              >
-                <Sparkles className="h-4 w-4" />
-                <span>{locale === 'ar' ? 'احجزي مقعدك في دورات المدربة' : 'Reserve Workshop Seat'}</span>
               </button>
             </div>
           </div>

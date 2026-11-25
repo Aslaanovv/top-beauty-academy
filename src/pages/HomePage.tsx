@@ -5,17 +5,16 @@ import {
   Award,
   CheckCircle2,
   Gift,
-  Quote,
   Sparkles,
   Trophy,
   Users,
 } from 'lucide-react'
 import { BrandLogo } from '../components/ui/BrandLogo'
 import { EditorialHeading } from '../components/ui/EditorialHeading'
-import { TrainerPortrait } from '../components/ui/TrainerPortrait'
+import { CourseRegistrationAction } from '../components/ui/CourseRegistrationAction'
 import {
   ABOUT_CONTENT,
-  ACADEMY_TRAINERS,
+  ACADEMY_COURSES,
   BLOG_COPY,
   BLOG_POSTS,
   BRAND_CONTACT,
@@ -26,7 +25,6 @@ import {
   SERVICE_PILLARS,
   SUBSCRIPTION_PACKAGES,
   SUCCESS_PARTNERS_COPY,
-  TRAINERS_COPY,
 } from '../data/academyData'
 import { AppLink } from '../lib/router'
 import { cn, formatSAR } from '../lib/utils'
@@ -41,7 +39,6 @@ export function HomePage({ locale, onOpenBooking }: HomePageProps) {
   const ArrowDir = locale === 'ar' ? ArrowLeft : ArrowRight
   const arrowHoverClass =
     locale === 'ar' ? 'group-hover:-translate-x-1' : 'group-hover:translate-x-1'
-  const leadTrainer = ACADEMY_TRAINERS[0]
 
   return (
     <div className="bg-white text-[#221229]">
@@ -144,20 +141,22 @@ export function HomePage({ locale, onOpenBooking }: HomePageProps) {
               className="lg:col-span-5 space-y-3.5"
             >
               <div className="relative overflow-hidden rounded-3xl border border-[#E6DAE9] bg-white p-2.5 shadow-[0_18px_50px_rgba(34,18,41,0.07)]">
-                <div className="relative overflow-hidden rounded-2xl">
+                <div className="overflow-hidden rounded-2xl bg-[#F6F0F8]">
                   <img
-                    src="/images/academy-hero-stage.jpg"
-                    alt="Top Beauty Academy Riyadh"
+                    src="/images/academy-international-experts.jpeg"
+                    alt={locale === 'ar'
+                      ? 'مجموعة من الخبراء والخبيرات والمدربين والمدربات الدوليين في أكاديمية توب بيوتي'
+                      : 'A group of international beauty experts at Top Beauty Academy'}
                     fetchPriority="high"
                     decoding="async"
-                    className="aspect-[4/3.2] w-full object-cover"
+                    className="aspect-[3/2] w-full object-contain"
                   />
                 </div>
                 <div className="mt-2.5 flex items-center justify-between gap-3 rounded-2xl bg-[#FCF9FD] border border-[#F0E7F4] px-4 py-3">
                   <BrandLogo variant="light" size="sm" />
                   <div className="text-end">
                     <div className="text-xs font-bold text-[#221229]">
-                      {locale === 'ar' ? 'الرياض · خبراء دوليون' : 'Riyadh · Global Experts'}
+                      {locale === 'ar' ? 'الرياض · خبراء وخبيرات من شرق آسيا وأوروبا' : 'Riyadh · Experts from East Asia & Europe'}
                     </div>
                     <div className="text-[10px] font-semibold text-[#9A784C]">
                       BEAUTY • EDUCATION • EXPERTISE
@@ -334,7 +333,7 @@ export function HomePage({ locale, onOpenBooking }: HomePageProps) {
                     {COURSES_COPY.fifthCardLearnFromExperts.desc[locale]}
                   </p>
                   <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#7B1E7A] pt-1">
-                    <span>{locale === 'ar' ? 'تعرفي على مدرباتك والخبراء الدوليين' : 'Meet your trainers & global experts'}</span>
+                    <span>{locale === 'ar' ? 'التعرّف على المدربين والمدربات والخبراء والخبيرات الدوليين' : 'Meet your trainers & global experts'}</span>
                     <ArrowDir className={cn('h-4 w-4 transition-transform', arrowHoverClass)} />
                   </div>
                 </div>
@@ -508,19 +507,19 @@ export function HomePage({ locale, onOpenBooking }: HomePageProps) {
         </div>
       </section>
 
-      {/* 5. TRAINERS SPOTLIGHT — FEATURING MANSOURA BEN SOLTANA (COPYWRITER SECTION 4) */}
+      {/* 5. CURRENT COURSES & REGISTRATION */}
       <section className="bg-[#FAF7FC] py-16 sm:py-22 border-b border-[#EFE8F3]">
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10 sm:mb-12">
             <div className="max-w-3xl">
               <div className="text-xs font-bold text-[#8B2386] mb-3">
-                {TRAINERS_COPY.eyebrow[locale]}
+                {locale === 'ar' ? 'الدورات التدريبية الحالية' : 'Current Courses'}
               </div>
               <EditorialHeading
                 locale={locale}
                 as="h2"
-                before={TRAINERS_COPY.headline.before[locale]}
-                accent={TRAINERS_COPY.headline.accent[locale]}
+                before={locale === 'ar' ? 'اختاري دورتك في ' : 'Explore our '}
+                accent={locale === 'ar' ? 'مجالات الجمال،' : 'beauty courses,'}
                 className="text-2xl sm:text-[34px]"
               />
             </div>
@@ -528,81 +527,54 @@ export function HomePage({ locale, onOpenBooking }: HomePageProps) {
               to="/trainers"
               className="group inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#7B1E7A] hover:text-[#5B145A]"
             >
-              <span>{locale === 'ar' ? 'تصفّحي جميع المدربات والخبراء' : 'Meet All Trainers'}</span>
+              <span>{locale === 'ar' ? 'استعراض فريق المدربين والمدربات والخبراء والخبيرات' : 'Meet All Trainers & Experts'}</span>
               <ArrowDir className={cn('h-4 w-4 transition-transform', arrowHoverClass)} />
             </AppLink>
           </div>
 
-          {/* Featured Lead Mentor Card: Mansoura Ben Soltana */}
-          <div className="rounded-3xl border border-[#E5D7EC] bg-white p-6 sm:p-9 shadow-[0_14px_40px_rgba(34,18,41,0.05)]">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-9 items-center">
-              <div className="lg:col-span-4">
-                <div className="mx-auto max-w-[290px] overflow-hidden rounded-3xl border border-[#E8DCEF] bg-[#FAF6FC] p-2">
-                  <TrainerPortrait
-                    trainer={leadTrainer}
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+            {ACADEMY_COURSES.map((course) => (
+              <article
+                key={course.id}
+                className="flex flex-col overflow-hidden rounded-3xl border border-[#EAE0EF] bg-white shadow-2xs transition-all hover:-translate-y-0.5 hover:shadow-lg"
+              >
+                <div className="relative aspect-[16/10] overflow-hidden bg-[#F5EEF8]">
+                  <img
+                    src={course.image}
+                    alt={course.title[locale]}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover"
+                  />
+                  <span className="absolute top-3 start-3 inline-flex h-8 min-w-8 items-center justify-center rounded-lg bg-white/95 px-2 font-mono-num text-xs font-bold text-[#221229] shadow-sm">
+                    {course.badgeNumber}
+                  </span>
+                </div>
+
+                <div className="flex flex-1 flex-col gap-3 p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-bold text-[#7B1E7A]">
+                    <span>{SERVICE_PILLARS.find((pillar) => pillar.id === course.trackId)?.title[locale]}</span>
+                    <span className="font-mono-num">{course.duration[locale]}</span>
+                    <span>{course.location[locale]}</span>
+                    {course.price != null && (
+                      <span className="font-mono-num">{formatSAR(course.price, locale)}</span>
+                    )}
+                  </div>
+                  <h3 className="text-base font-bold leading-relaxed text-[#221229]">
+                    {course.title[locale]}
+                  </h3>
+                  <p className="text-xs leading-relaxed text-[#5E4E68]">
+                    {course.subtitle[locale]}
+                  </p>
+                  <CourseRegistrationAction
+                    course={course}
                     locale={locale}
-                    className="aspect-[4/4.8] w-full rounded-2xl object-cover"
+                    onOpenBooking={onOpenBooking}
+                    className="mt-auto"
                   />
                 </div>
-              </div>
-
-              <div className="lg:col-span-8 space-y-4">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full bg-[#FAF2FC] border border-[#E5D2EC] px-3.5 py-1 text-xs font-bold text-[#7B1E7A]">
-                    {leadTrainer.specialtiesLine[locale]}
-                  </span>
-                  <span className="rounded-full bg-[#FCF8F2] border border-[#EBE0CE] px-3.5 py-1 text-xs font-semibold text-[#9A784C]">
-                    {leadTrainer.experience[locale]}
-                  </span>
-                </div>
-
-                <div>
-                  <h3 className="text-2xl sm:text-3xl font-bold text-[#221229]">
-                    {leadTrainer.name[locale]}
-                  </h3>
-                  <p className="mt-1 text-sm font-semibold text-[#7B1E7A]">
-                    {leadTrainer.role[locale]}
-                  </p>
-                </div>
-
-                <p className="text-sm sm:text-base leading-relaxed text-[#5A4A63]">
-                  {leadTrainer.teaserBio[locale]}
-                </p>
-
-                {leadTrainer.personalQuote && (
-                  <blockquote
-                    className={cn(
-                      'rounded-2xl border-s-4 border-[#8B2386] bg-[#FCF9FD] p-4 sm:p-5 text-xs sm:text-sm leading-relaxed text-[#3D2748]',
-                      locale === 'en' && 'italic'
-                    )}
-                  >
-                    <Quote className="h-4 w-4 text-[#8B2386] mb-1.5 opacity-60" />
-                    {leadTrainer.personalQuote[locale]}
-                  </blockquote>
-                )}
-
-                {leadTrainer.credentialsSummary && (
-                  <p className="text-xs font-semibold text-[#6D5B77]">
-                    ✦ {leadTrainer.credentialsSummary[locale]}
-                  </p>
-                )}
-
-                <div className="flex flex-wrap items-center gap-3 pt-1">
-                  <AppLink
-                    to="/trainers"
-                    query={{ trainer: leadTrainer.id }}
-                    className="group inline-flex items-center gap-2 rounded-xl bg-[#7B1E7A] px-6 py-3 text-xs sm:text-sm font-bold text-white hover:bg-[#631662] transition-all"
-                  >
-                    <span>
-                      {locale === 'ar'
-                        ? 'اكتشفي القصة الكاملة ومسيرتها الدولية والشهادات'
-                        : 'Explore Her Full Story & Verified Certificates'}
-                    </span>
-                    <ArrowDir className={cn('h-4 w-4 transition-transform', arrowHoverClass)} />
-                  </AppLink>
-                </div>
-              </div>
-            </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>

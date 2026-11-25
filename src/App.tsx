@@ -65,7 +65,11 @@ function AcademyShell() {
 
   useEffect(() => {
     const activeNav = NAV_ITEMS.find((n) => n.path === path)
-    const pageLabel = activeNav ? activeNav.label[locale] : ''
+    const pageLabel = activeNav
+      ? activeNav.label[locale]
+      : path === '/blog'
+        ? locale === 'ar' ? 'المدونة' : 'Blog'
+        : ''
     document.title =
       locale === 'ar'
         ? `توب بيوتي | ${pageLabel || 'أكاديمية تدريبية معتمدة'}`
@@ -95,7 +99,7 @@ function AcademyShell() {
       case '/courses':
         return <CoursesPage locale={locale} onOpenBooking={handleOpenBooking} />
       case '/trainers':
-        return <TrainersPage locale={locale} onOpenBooking={handleOpenBooking} />
+        return <TrainersPage locale={locale} />
       case '/portfolio':
         return <PortfolioPage locale={locale} onOpenBooking={handleOpenBooking} />
       case '/accreditations':

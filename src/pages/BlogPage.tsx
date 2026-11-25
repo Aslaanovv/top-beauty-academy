@@ -46,7 +46,7 @@ export function BlogPage({ locale, onOpenBooking }: BlogPageProps) {
         splitHeadline={BLOG_COPY.headline}
         subtitle={
           locale === 'ar'
-            ? 'مقالات وتجارب صادقة كتبتها مدرباتنا لترافقكِ من أول يوم في القاعة حتى بناء اسم يثق فيه الجميع، إلى جانب قسم خاص بمحتوى العميلات والعناية المحلية.'
+            ? 'مقالات وتجارب صادقة يشاركها مدربونا ومدرباتنا، لترافقكِ من أول يوم في القاعة حتى بناء اسم يثق فيه الجميع، إلى جانب قسم خاص بمحتوى العميلات والعناية المحلية.'
             : 'Authentic guidance written by our mentors to walk beside you from your first day in class to building a trusted career—plus dedicated beauty care insights for clients.'
         }
         breadcrumbLabel={locale === 'ar' ? 'المدونة' : 'Blog'}

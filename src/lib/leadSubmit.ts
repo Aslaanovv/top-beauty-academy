@@ -18,6 +18,8 @@ export interface LeadPayload {
   inquiryType: string
   /** Selected package / program / subject line */
   program?: string
+  /** Preferred trainer, when the visitor picked one on a course card */
+  specialist?: string
   /** Anonymous intent rows (e.g. ticket-checkout clicks) may omit these */
   name?: string
   phone?: string

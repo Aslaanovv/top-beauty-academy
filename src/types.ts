@@ -30,6 +30,8 @@ export interface BookingPrefill {
   service?: string
   track?: string
   price?: number
+  /** Preferred trainer name, chosen on a course card */
+  specialist?: string
   programId?: string
   courseId?: string
   cityId?: TrainingCityId

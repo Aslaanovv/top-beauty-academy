@@ -17,6 +17,7 @@ import { EditorialHeading } from '../components/ui/EditorialHeading'
 import { PageHero } from '../components/ui/PageHero'
 import {
   ACADEMY_COURSES,
+  ACADEMY_TRAINERS,
   CHAMPIONSHIP_2026,
   COURSES_COPY,
   PRIVATE_SALON_COURSES,
@@ -71,105 +72,8 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
         breadcrumbLabel={locale === 'ar' ? 'الدورات والباقات' : 'Courses & Packages'}
       />
 
-      {/* 1. SUBSCRIPTION PACKAGES & TOP NIQATI LOYALTY (محتو اضافي.pdf PAGE 1 & 2) */}
+      {/* 1. LEARNING PATHS + FILTERABLE COURSES CATALOG */}
       <section className="bg-white py-14 sm:py-18 border-b border-[#EFE8F3]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-8">
-          <div className="max-w-3xl mb-9 sm:mb-11">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#8B2386] mb-3">
-              <Gift className="h-4 w-4" />
-              <span>
-                {locale === 'ar' ? 'باقات الاشتراك الحصرية وبرنامج توب نقاطي' : 'Subscription Packages & Top Niqati'}
-              </span>
-            </div>
-            <EditorialHeading
-              locale={locale}
-              as="h2"
-              before={locale === 'ar' ? 'اختاري الباقة المناسبة لكِ واستمتعي ' : 'Choose your package & unlock '}
-              accent={locale === 'ar' ? 'برصيد ترحيبي ٥٠٠ ريال' : '500 SAR welcome credit'}
-              className="text-2xl sm:text-[34px]"
-            />
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {SUBSCRIPTION_PACKAGES.map((pkg) => (
-              <div
-                key={pkg.id}
-                className={cn(
-                  'flex flex-col justify-between rounded-3xl border p-6 sm:p-8 transition-all',
-                  pkg.featured
-                    ? 'border-[#C9A3D6] bg-gradient-to-b from-[#FCF8FD] to-white shadow-[0_16px_45px_rgba(123,30,122,0.08)]'
-                    : 'border-[#EAE0EF] bg-[#FCF9FD]'
-                )}
-              >
-                <div className="space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span
-                      className={cn(
-                        'rounded-full px-3.5 py-1 text-xs font-bold',
-                        pkg.featured ? 'bg-[#7B1E7A] text-white' : 'bg-white border border-[#E4D5EA] text-[#7B1E7A]'
-                      )}
-                    >
-                      {pkg.badge[locale]}
-                    </span>
-                    <span className="text-xs font-bold text-[#9A784C]">
-                      {locale === 'ar' ? '+٥ نقاط ترحيبية (توب نقاطي)' : '+5 Top Niqati Points'}
-                    </span>
-                  </div>
-
-                  <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#EDE3F2] pb-4">
-                    <div>
-                      <h3 className="text-2xl font-bold text-[#221229]">{pkg.name[locale]}</h3>
-                      <p className="mt-1 text-xs sm:text-sm text-[#5A4A63] max-w-md">
-                        {pkg.summary[locale]}
-                      </p>
-                    </div>
-                    <div className="text-end">
-                      <div className="font-mono-num text-xs text-[#8D7B97] line-through">
-                        {formatSAR(pkg.priceBefore, locale)}
-                      </div>
-                      <div className="font-mono-num text-3xl font-bold text-[#7B1E7A]">
-                        {formatSAR(pkg.priceAfter, locale)}
-                      </div>
-                    </div>
-                  </div>
-
-                  <ul className="space-y-2.5 pt-1">
-                    {pkg.perks.map((perk, idx) => (
-                      <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#35213E]">
-                        <CheckCircle2 className="h-4 w-4 shrink-0 text-[#7B1E7A] mt-0.5" />
-                        <span>{perk[locale]}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() =>
-                    onOpenBooking({
-                      type: 'course',
-                      service: `${pkg.name[locale]} — ${formatSAR(pkg.priceAfter, locale)}`,
-                      programId: `package-${pkg.id}`,
-                      price: pkg.priceAfter,
-                    })
-                  }
-                  className={cn(
-                    'mt-7 w-full rounded-xl py-3.5 text-sm font-bold transition-all cursor-pointer',
-                    pkg.featured
-                      ? 'bg-[#7B1E7A] text-white hover:bg-[#631662] shadow-sm'
-                      : 'border border-[#D6C2E0] bg-white text-[#3B2546] hover:border-[#7B1E7A] hover:bg-[#7B1E7A] hover:text-white'
-                  )}
-                >
-                  {locale === 'ar' ? `احجزي مقعدك في ${pkg.name.ar}` : `Enroll in ${pkg.name.en}`}
-                </button>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 2. LEARNING PATHS + FILTERABLE COURSES CATALOG */}
-      <section className="bg-[#FAF7FC] py-14 sm:py-18 border-b border-[#EFE8F3]">
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 mb-10">
             {SERVICE_PILLARS.map((pillar) => {
@@ -347,6 +251,103 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
                   </button>
                 </div>
               </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 2. SUBSCRIPTION PACKAGES & TOP NIQATI LOYALTY (محتو اضافي.pdf PAGE 1 & 2) */}
+      <section className="bg-[#FAF7FC] py-14 sm:py-18 border-b border-[#EFE8F3]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+          <div className="max-w-3xl mb-9 sm:mb-11">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#8B2386] mb-3">
+              <Gift className="h-4 w-4" />
+              <span>
+                {locale === 'ar' ? 'باقات الاشتراك الحصرية وبرنامج توب نقاطي' : 'Subscription Packages & Top Niqati'}
+              </span>
+            </div>
+            <EditorialHeading
+              locale={locale}
+              as="h2"
+              before={locale === 'ar' ? 'اختاري الباقة المناسبة لكِ واستمتعي ' : 'Choose your package & unlock '}
+              accent={locale === 'ar' ? 'برصيد ترحيبي ٥٠٠ ريال' : '500 SAR welcome credit'}
+              className="text-2xl sm:text-[34px]"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {SUBSCRIPTION_PACKAGES.map((pkg) => (
+              <div
+                key={pkg.id}
+                className={cn(
+                  'flex flex-col justify-between rounded-3xl border p-6 sm:p-8 transition-all',
+                  pkg.featured
+                    ? 'border-[#C9A3D6] bg-gradient-to-b from-[#FCF8FD] to-white shadow-[0_16px_45px_rgba(123,30,122,0.08)]'
+                    : 'border-[#EAE0EF] bg-[#FCF9FD]'
+                )}
+              >
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span
+                      className={cn(
+                        'rounded-full px-3.5 py-1 text-xs font-bold',
+                        pkg.featured ? 'bg-[#7B1E7A] text-white' : 'bg-white border border-[#E4D5EA] text-[#7B1E7A]'
+                      )}
+                    >
+                      {pkg.badge[locale]}
+                    </span>
+                    <span className="text-xs font-bold text-[#9A784C]">
+                      {locale === 'ar' ? '+٥ نقاط ترحيبية (توب نقاطي)' : '+5 Top Niqati Points'}
+                    </span>
+                  </div>
+
+                  <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#EDE3F2] pb-4">
+                    <div>
+                      <h3 className="text-2xl font-bold text-[#221229]">{pkg.name[locale]}</h3>
+                      <p className="mt-1 text-xs sm:text-sm text-[#5A4A63] max-w-md">
+                        {pkg.summary[locale]}
+                      </p>
+                    </div>
+                    <div className="text-end">
+                      <div className="font-mono-num text-xs text-[#8D7B97] line-through">
+                        {formatSAR(pkg.priceBefore, locale)}
+                      </div>
+                      <div className="font-mono-num text-3xl font-bold text-[#7B1E7A]">
+                        {formatSAR(pkg.priceAfter, locale)}
+                      </div>
+                    </div>
+                  </div>
+
+                  <ul className="space-y-2.5 pt-1">
+                    {pkg.perks.map((perk, idx) => (
+                      <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#35213E]">
+                        <CheckCircle2 className="h-4 w-4 shrink-0 text-[#7B1E7A] mt-0.5" />
+                        <span>{perk[locale]}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    onOpenBooking({
+                      type: 'course',
+                      service: `${pkg.name[locale]} — ${formatSAR(pkg.priceAfter, locale)}`,
+                      programId: `package-${pkg.id}`,
+                      price: pkg.priceAfter,
+                    })
+                  }
+                  className={cn(
+                    'mt-7 w-full rounded-xl py-3.5 text-sm font-bold transition-all cursor-pointer',
+                    pkg.featured
+                      ? 'bg-[#7B1E7A] text-white hover:bg-[#631662] shadow-sm'
+                      : 'border border-[#D6C2E0] bg-white text-[#3B2546] hover:border-[#7B1E7A] hover:bg-[#7B1E7A] hover:text-white'
+                  )}
+                >
+                  {locale === 'ar' ? `احجزي مقعدك في ${pkg.name.ar}` : `Enroll in ${pkg.name.en}`}
+                </button>
+              </div>
             ))}
           </div>
         </div>
@@ -541,6 +542,29 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
               <p className="rounded-xl border border-[#EAE0EF] bg-[#FCF9FD] px-4 py-3 text-xs text-[#5E4E68]">
                 {selectedCourse.schedule[locale]}
               </p>
+            )}
+
+            {ACADEMY_TRAINERS.filter((trainer) => trainer.trackId === selectedCourse.trackId).length > 0 && (
+              <div className="rounded-2xl border border-[#EAE0EF] bg-[#FCF9FD] p-4">
+                <h4 className="text-sm font-bold text-[#221229]">
+                  {locale === 'ar' ? 'مدربو هذا المسار:' : 'Trainers for this track:'}
+                </h4>
+                <div className="mt-2.5 space-y-2">
+                  {ACADEMY_TRAINERS.filter((trainer) => trainer.trackId === selectedCourse.trackId).map(
+                    (trainer) => (
+                      <div key={trainer.id} className="flex items-center justify-between gap-3 text-xs">
+                        <div>
+                          <span className="font-bold text-[#3B2546]">{trainer.name[locale]}</span>
+                          <span className="text-[#74627D]"> — {trainer.specialtiesLine[locale]}</span>
+                        </div>
+                        <span className="shrink-0 rounded-full border border-[#E4D5EA] bg-white px-2.5 py-0.5 text-[10px] font-semibold text-[#7B1E7A]">
+                          {trainer.experience[locale]}
+                        </span>
+                      </div>
+                    )
+                  )}
+                </div>
+              </div>
             )}
 
             <div>

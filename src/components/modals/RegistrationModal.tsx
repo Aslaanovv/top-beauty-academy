@@ -134,6 +134,7 @@ export function RegistrationModal({
   const [email, setEmail] = useState('')
   const [organization, setOrganization] = useState('')
   const [notes, setNotes] = useState('')
+  const [specialist, setSpecialist] = useState('')
 
   useEffect(() => {
     if (!open) return
@@ -146,6 +147,7 @@ export function RegistrationModal({
     setEmail('')
     setOrganization('')
     setNotes('')
+    setSpecialist(prefill?.specialist?.trim() || '')
   }, [open, prefill])
 
   const selectedProgram = BOOKING_OPTIONS.find((option) => option.id === programId)
@@ -153,16 +155,21 @@ export function RegistrationModal({
   const selectedCity = TRAINING_CITIES.find((city) => city.id === cityId)
   const ticketUrl = selectedCity ? getTicketCheckoutUrl(programId, selectedCity.id) : ''
   const isUnpricedCourse = Boolean(selectedCourse && selectedCourse.price == null)
+  const specialistLine = specialist
+    ? locale === 'ar'
+      ? `\nأفضّل التدريب مع: ${specialist}`
+      : `\nPreferred trainer: ${specialist}`
+    : ''
 
   const discountWhatsappUrl = selectedCity
     ? `${BRAND_CONTACT.whatsappUrl}?text=${encodeURIComponent(
         isUnpricedCourse
           ? locale === 'ar'
-            ? `مرحباً، أود الاستفسار عن جدول وتفاصيل التسجيل في ${selectedProgram?.label.ar || ''} في مدينة ${selectedCity.label.ar}.`
-            : `Hello, I would like to ask about the schedule and enrollment details for ${selectedProgram?.label.en || ''} in ${selectedCity.label.en}.`
+            ? `مرحباً، أود الاستفسار عن جدول وتفاصيل التسجيل في ${selectedProgram?.label.ar || ''} في مدينة ${selectedCity.label.ar}.${specialistLine}`
+            : `Hello, I would like to ask about the schedule and enrollment details for ${selectedProgram?.label.en || ''} in ${selectedCity.label.en}.${specialistLine}`
           : locale === 'ar'
-            ? `مرحباً، أود طلب كود الخصم لحجز ${selectedProgram?.label.ar || ''} في مدينة ${selectedCity.label.ar}.`
-            : `Hello, I would like to request the discount code for ${selectedProgram?.label.en || ''} in ${selectedCity.label.en}.`
+            ? `مرحباً، أود طلب كود الخصم لحجز ${selectedProgram?.label.ar || ''} في مدينة ${selectedCity.label.ar}.${specialistLine}`
+            : `Hello, I would like to request the discount code for ${selectedProgram?.label.en || ''} in ${selectedCity.label.en}.${specialistLine}`
       )}`
     : BRAND_CONTACT.whatsappUrl
 
@@ -319,6 +326,19 @@ export function RegistrationModal({
                   </div>
                 </div>
               </div>
+              {specialist && (
+                <div className="flex items-start gap-3">
+                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[#7B1E7A]">
+                    <User className="h-4 w-4" />
+                  </span>
+                  <div>
+                    <div className="text-[11px] font-semibold text-[#806F89]">
+                      {locale === 'ar' ? 'المدرب/المدربة المفضّلة' : 'Preferred trainer'}
+                    </div>
+                    <div className="mt-0.5 text-sm font-bold text-[#221229]">{specialist}</div>
+                  </div>
+                </div>
+              )}
             </div>
 
             {(selectedCourse?.schedule || selectedCourse?.duration) && (
@@ -404,6 +424,7 @@ export function RegistrationModal({
                         locale === 'ar' ? 'حجز دورة — تحويل للتذاكر' : 'Course booking — ticket checkout',
                       program: selectedProgram.label[locale],
                       city: selectedCity.label[locale],
+                      specialist: specialist || undefined,
                     })
                   }
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#7B1E7A] px-5 py-3 text-xs font-bold text-white shadow-sm transition-colors hover:bg-[#631662]"

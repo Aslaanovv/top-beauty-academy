@@ -34,6 +34,8 @@ export interface BookingPrefill {
   specialist?: string
   programId?: string
   courseId?: string
+  trainerId?: string
+  offeringId?: string
   cityId?: TrainingCityId
 }
 
@@ -81,6 +83,31 @@ export interface CourseItem {
   image: string
   modules: BilingualText[]
   whoIsItFor: BilingualText
+}
+
+export type TrainingOfferingKind = 'course' | 'masterclass' | 'festival'
+
+export interface TrainingOffering {
+  id: string
+  kind: TrainingOfferingKind
+  trackId?: CourseTrackId
+  trainerId?: string
+  /** Use for a group of presenters when individual names are not confirmed. */
+  presenterLabel?: BilingualText
+  title: BilingualText
+  date: BilingualText
+  time: BilingualText
+  duration: BilingualText
+  location: BilingualText
+  description: BilingualText
+  /** Omit until an offering-specific fee is approved. */
+  price?: number | null
+}
+
+export interface ProgramTimelineItem {
+  date: BilingualText
+  label: BilingualText
+  kind: 'training' | 'rest' | 'masterclass' | 'competition'
 }
 
 export interface TrainerCertificate {

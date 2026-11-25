@@ -10,8 +10,9 @@ import {
   Users,
 } from 'lucide-react'
 import { BrandLogo } from '../components/ui/BrandLogo'
-import { EditorialHeading } from '../components/ui/EditorialHeading'
 import { CourseRegistrationAction } from '../components/ui/CourseRegistrationAction'
+import { EditorialHeading } from '../components/ui/EditorialHeading'
+import { DecemberProgramSection } from '../components/ui/DecemberProgramSection'
 import {
   ABOUT_CONTENT,
   ACADEMY_COURSES,
@@ -350,7 +351,12 @@ export function HomePage({ locale, onOpenBooking }: HomePageProps) {
         </div>
       </section>
 
-      {/* 4. CURRENT COURSES & REGISTRATION */}
+      {/* 4. DATED DECEMBER PROGRAM & TRAINER SELECTION */}
+      <div className="bg-[#FAF7FC] border-b border-[#EFE8F3]">
+        <DecemberProgramSection locale={locale} onOpenBooking={onOpenBooking} />
+      </div>
+
+      {/* 5. CURRENT COURSES & REGISTRATION */}
       <section className="bg-white py-16 sm:py-22 border-b border-[#EFE8F3]">
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10 sm:mb-12">
@@ -422,7 +428,7 @@ export function HomePage({ locale, onOpenBooking }: HomePageProps) {
         </div>
       </section>
 
-      {/* 5. SUBSCRIPTION PACKAGES + TOP NIQATI + CHAMPIONSHIP 2026 (محتو اضافي.pdf) */}
+      {/* 6. SUBSCRIPTION PACKAGES + TOP NIQATI + CHAMPIONSHIP 2026 (محتو اضافي.pdf) */}
       <section className="bg-[#FAF7FC] py-16 sm:py-22 border-b border-[#EFE8F3]">
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
@@ -577,7 +583,7 @@ export function HomePage({ locale, onOpenBooking }: HomePageProps) {
         </div>
       </section>
 
-      {/* 6. BLOG PREVIEW (COPYWRITER SECTION 5) + SUCCESS PARTNERS (SECTION 6) */}
+      {/* 7. BLOG PREVIEW (COPYWRITER SECTION 5) + SUCCESS PARTNERS (SECTION 6) */}
       <section className="bg-white py-16 sm:py-22 border-b border-[#EFE8F3]">
         <div className="mx-auto max-w-7xl px-4 sm:px-8 space-y-16">
           {/* Blog Preview */}

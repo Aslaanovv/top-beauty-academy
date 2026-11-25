@@ -3,6 +3,8 @@ import type {
   BlogPostItem,
   CourseItem,
   GuestMasterItem,
+  ProgramTimelineItem,
+  TrainingOffering,
   PagePath,
   PartnerItem,
   PortfolioProject,
@@ -493,8 +495,8 @@ const RIYADH_LOCATION: BilingualText = {
 }
 
 const CURRENT_COHORT_SCHEDULE: BilingualText = {
-  ar: '٣ أيام تدريبية في الرياض خلال ديسمبر ٢٠٢٦؛ يُعلن عن الموعد الدقيق عند تأكيد الجدول.',
-  en: '3 training days in Riyadh during December 2026; exact dates will be shared once the schedule is confirmed.',
+  ar: '٣ أيام تدريبية؛ تُحدَّد مواعيد كل دفعة عند التسجيل.',
+  en: '3 training days; dates are confirmed separately for each cohort at enrollment.',
 }
 
 // Trainer-to-course assignments remain unlisted until the academy confirms them.
@@ -848,6 +850,205 @@ export const ACADEMY_TRAINERS: TrainerItem[] = [
       { ar: 'أساليب عصرية في تصفيف الشعر.', en: 'Contemporary hair-styling techniques.' },
       { ar: 'تصميم التسريحات الاحترافية بلمسات إبداعية.', en: 'Creative mastery in professional styling.' },
     ],
+  },
+]
+
+export const DECEMBER_PROGRAM_COPY = {
+  eyebrow: { ar: 'برنامج ديسمبر · الرياض', en: 'December Program · Riyadh' },
+  title: {
+    ar: 'اختاري دورتك أو الماستر كلاس',
+    en: 'Choose a Course or Masterclass',
+  },
+  description: {
+    ar: 'تصفّحي البرنامج حسب التخصص، واطّلعي على تفاصيل المدرب أو المدربة أو مجموعة الخبراء قبل إرسال استفسارك عن العرض الذي يناسبك.',
+    en: 'Browse by specialty and review the named trainer or expert group for each offering before asking about the one that suits you.',
+  },
+  confirmationNote: {
+    ar: 'التواريخ معروضة كما وردت. سنة البرنامج والعنوان الدقيق للمقر قيد التأكيد؛ لا يوجد سعر منشور لهذه العروض بعد.',
+    en: 'Dates are shown as supplied. The program year and exact venue address are still to be confirmed; prices for these offerings have not been published.',
+  },
+  allFilter: { ar: 'كل العروض', en: 'All Offerings' },
+  filterLabel: { ar: 'اختاري التخصص', en: 'Choose a specialty' },
+  festivalFilter: { ar: 'مهرجان الخبراء', en: 'Expert Festival' },
+  courseKind: { ar: 'دورة تدريبية · ٣ أيام', en: 'Training Course · 3 Days' },
+  masterclassKind: { ar: 'ماستر كلاس · يوم واحد', en: 'Masterclass · 1 Day' },
+  festivalKind: { ar: 'مهرجان ماستر كلاس · يوم واحد', en: 'Masterclass Festival · 1 Day' },
+  trainerLabel: { ar: 'المدرب أو المدربة', en: 'Trainer' },
+  trainerDetailsLabel: { ar: 'نبذة المدرب أو المدربة', en: 'About the trainer' },
+  presenterLabel: { ar: 'المتحدثون', en: 'Presenters' },
+  dateLabel: { ar: 'التاريخ', en: 'Date' },
+  timeLabel: { ar: 'الوقت', en: 'Time' },
+  durationLabel: { ar: 'المدة', en: 'Duration' },
+  locationLabel: { ar: 'المدينة', en: 'City' },
+  pricePending: { ar: 'السعر عند الاستفسار', en: 'Ask for pricing' },
+  bookingLabel: { ar: 'استفسري عن هذا العرض', en: 'Ask About This Offering' },
+  noMatchingOfferings: {
+    ar: 'لا توجد عروض مدرجة لهذا التخصص ضمن برنامج ديسمبر حالياً.',
+    en: 'No offerings are currently listed for this specialty in the December program.',
+  },
+  timeline: [
+    {
+      date: { ar: '١٥–١٧ ديسمبر', en: 'Dec 15–17' },
+      label: { ar: 'الدورات التدريبية', en: 'Training courses' },
+      kind: 'training',
+    },
+    {
+      date: { ar: '١٨ ديسمبر', en: 'Dec 18' },
+      label: { ar: 'يوم راحة', en: 'Rest day' },
+      kind: 'rest',
+    },
+    {
+      date: { ar: '١٩–٢١ ديسمبر', en: 'Dec 19–21' },
+      label: { ar: 'الماستر كلاس', en: 'Masterclasses' },
+      kind: 'masterclass',
+    },
+    {
+      date: { ar: '٢٢ ديسمبر', en: 'Dec 22' },
+      label: { ar: 'يوم راحة', en: 'Rest day' },
+      kind: 'rest',
+    },
+    {
+      date: { ar: '٢٣ ديسمبر', en: 'Dec 23' },
+      label: { ar: 'المسابقة', en: 'Competition' },
+      kind: 'competition',
+    },
+  ] satisfies ProgramTimelineItem[],
+}
+
+export const DECEMBER_PROGRAM_OFFERINGS: TrainingOffering[] = [
+  {
+    id: 'december-training-hair-hatamov',
+    kind: 'course',
+    trackId: 'hair',
+    trainerId: 'hatamov-tuksir',
+    title: { ar: 'دورة تصفيف الشعر', en: 'Hair Styling Training Course' },
+    date: { ar: '١٥–١٧ ديسمبر', en: 'December 15–17' },
+    time: { ar: '٩:٠٠ ص – ٣:٠٠ م', en: '9:00 AM–3:00 PM' },
+    duration: { ar: '٣ أيام', en: '3 days' },
+    location: RIYADH_LOCATION,
+    description: {
+      ar: 'تدريب لثلاثة أيام يجمع التقنيات النظرية والتطبيقية في تصفيف الشعر.',
+      en: 'Three days of training combining theoretical and practical hair-styling techniques.',
+    },
+  },
+  {
+    id: 'december-training-skincare-mansoura',
+    kind: 'course',
+    trackId: 'skincare',
+    trainerId: 'mansoura-ben-soltana',
+    title: { ar: 'دورة العناية بالبشرة والتجميل غير الجراحي', en: 'Skincare & Non-Surgical Aesthetics Course' },
+    date: { ar: '١٥–١٧ ديسمبر', en: 'December 15–17' },
+    time: { ar: '٤:٠٠ م – ١١:٠٠ م', en: '4:00 PM–11:00 PM' },
+    duration: { ar: '٣ أيام', en: '3 days' },
+    location: RIYADH_LOCATION,
+    description: {
+      ar: 'تدريب لثلاثة أيام يجمع التقنيات النظرية والتطبيقية في العناية بالبشرة والتجميل غير الجراحي.',
+      en: 'Three days of training combining theoretical and practical skincare and non-surgical aesthetics techniques.',
+    },
+  },
+  {
+    id: 'december-training-hair-amani',
+    kind: 'course',
+    trackId: 'hair',
+    trainerId: 'amani-hair-stylist',
+    title: { ar: 'دورة تصفيف الشعر', en: 'Hair Styling Training Course' },
+    date: { ar: '١٥–١٧ ديسمبر', en: 'December 15–17' },
+    time: { ar: '٩:٠٠ ص – ٣:٠٠ م', en: '9:00 AM–3:00 PM' },
+    duration: { ar: '٣ أيام', en: '3 days' },
+    location: RIYADH_LOCATION,
+    description: {
+      ar: 'تدريب لثلاثة أيام يجمع التقنيات النظرية والتطبيقية في تصفيف الشعر.',
+      en: 'Three days of training combining theoretical and practical hair-styling techniques.',
+    },
+  },
+  {
+    id: 'december-training-makeup-rira',
+    kind: 'course',
+    trackId: 'makeup',
+    trainerId: 'rira-beauty',
+    title: { ar: 'دورة فنون المكياج ومكياج المناسبات', en: 'Makeup Artistry & Occasion Makeup Course' },
+    date: { ar: '١٥–١٧ ديسمبر', en: 'December 15–17' },
+    time: { ar: '٤:٠٠ م – ١١:٠٠ م', en: '4:00 PM–11:00 PM' },
+    duration: { ar: '٣ أيام', en: '3 days' },
+    location: RIYADH_LOCATION,
+    description: {
+      ar: 'تدريب لثلاثة أيام يجمع التقنيات النظرية والتطبيقية في فنون المكياج ومكياج المناسبات.',
+      en: 'Three days of training combining theoretical and practical makeup artistry and occasion makeup techniques.',
+    },
+  },
+  {
+    id: 'december-masterclass-hair-hatamov',
+    kind: 'masterclass',
+    trackId: 'hair',
+    trainerId: 'hatamov-tuksir',
+    title: { ar: 'ماستر كلاس تصفيف الشعر', en: 'Hair Styling Masterclass' },
+    date: { ar: '١٩ ديسمبر', en: 'December 19' },
+    time: { ar: '٩:٠٠ ص – ٣:٠٠ م', en: '9:00 AM–3:00 PM' },
+    duration: { ar: 'يوم واحد', en: '1 day' },
+    location: RIYADH_LOCATION,
+    description: {
+      ar: 'ماستر كلاس ليوم واحد يركّز على تقنيات ومعايير تصفيف الشعر التي تؤكد عليها المسابقة ومعايير التحكيم المتوقعة.',
+      en: 'A one-day masterclass focused on hair-styling techniques and standards emphasized in the competition and expected judging criteria.',
+    },
+  },
+  {
+    id: 'december-masterclass-hair-amani',
+    kind: 'masterclass',
+    trackId: 'hair',
+    trainerId: 'amani-hair-stylist',
+    title: { ar: 'ماستر كلاس تصفيف الشعر', en: 'Hair Styling Masterclass' },
+    date: { ar: '١٩ ديسمبر', en: 'December 19' },
+    time: { ar: '٤:٠٠ م – ١١:٠٠ م', en: '4:00 PM–11:00 PM' },
+    duration: { ar: 'يوم واحد', en: '1 day' },
+    location: RIYADH_LOCATION,
+    description: {
+      ar: 'ماستر كلاس ليوم واحد يركّز على تقنيات ومعايير تصفيف الشعر التي تؤكد عليها المسابقة ومعايير التحكيم المتوقعة.',
+      en: 'A one-day masterclass focused on hair-styling techniques and standards emphasized in the competition and expected judging criteria.',
+    },
+  },
+  {
+    id: 'december-masterclass-skincare-mansoura',
+    kind: 'masterclass',
+    trackId: 'skincare',
+    trainerId: 'mansoura-ben-soltana',
+    title: { ar: 'ماستر كلاس العناية بالبشرة والتجميل غير الجراحي', en: 'Skincare & Non-Surgical Aesthetics Masterclass' },
+    date: { ar: '٢٠ ديسمبر', en: 'December 20' },
+    time: { ar: '٩:٠٠ ص – ٣:٠٠ م', en: '9:00 AM–3:00 PM' },
+    duration: { ar: 'يوم واحد', en: '1 day' },
+    location: RIYADH_LOCATION,
+    description: {
+      ar: 'ماستر كلاس ليوم واحد يركّز على تقنيات ومعايير العناية بالبشرة والتجميل غير الجراحي التي تؤكد عليها المسابقة ومعايير التحكيم المتوقعة.',
+      en: 'A one-day masterclass focused on skincare and non-surgical aesthetics techniques and standards emphasized in the competition and expected judging criteria.',
+    },
+  },
+  {
+    id: 'december-masterclass-makeup-rira',
+    kind: 'masterclass',
+    trackId: 'makeup',
+    trainerId: 'rira-beauty',
+    title: { ar: 'ماستر كلاس المكياج', en: 'Makeup Masterclass' },
+    date: { ar: '٢٠ ديسمبر', en: 'December 20' },
+    time: { ar: '٤:٠٠ م – ١١:٠٠ م', en: '4:00 PM–11:00 PM' },
+    duration: { ar: 'يوم واحد', en: '1 day' },
+    location: RIYADH_LOCATION,
+    description: {
+      ar: 'ماستر كلاس ليوم واحد يركّز على تقنيات ومعايير المكياج التي تؤكد عليها المسابقة ومعايير التحكيم المتوقعة.',
+      en: 'A one-day masterclass focused on makeup techniques and standards emphasized in the competition and expected judging criteria.',
+    },
+  },
+  {
+    id: 'december-masterclass-festival',
+    kind: 'festival',
+    presenterLabel: { ar: 'مجموعة من خبراء التجميل الدوليين', en: 'A group of international beauty experts' },
+    title: { ar: 'مهرجان الماستر كلاس الدولي', en: 'International Masterclass Festival' },
+    date: { ar: '٢١ ديسمبر', en: 'December 21' },
+    time: { ar: '٩:٠٠ ص – ٨:٠٠ م', en: '9:00 AM–8:00 PM' },
+    duration: { ar: 'يوم واحد', en: '1 day' },
+    location: RIYADH_LOCATION,
+    description: {
+      ar: 'مهرجان مع مجموعة من خبراء التجميل الدوليين، يركّز على التقنيات والمعايير التي تؤكد عليها المسابقة ومعايير التحكيم المتوقعة.',
+      en: 'A festival with a group of international beauty experts, focused on techniques and standards emphasized in the competition and expected judging criteria.',
+    },
   },
 ]
 

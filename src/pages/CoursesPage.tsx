@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import { AcademyModalShell } from '../components/ui/AcademyModalShell'
 import { CourseRegistrationAction } from '../components/ui/CourseRegistrationAction'
+import { DecemberProgramSection } from '../components/ui/DecemberProgramSection'
 import { EditorialHeading } from '../components/ui/EditorialHeading'
 import { PageHero } from '../components/ui/PageHero'
 import {
@@ -72,7 +73,13 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
         breadcrumbLabel={locale === 'ar' ? 'الدورات والباقات' : 'Courses & Packages'}
       />
 
-      {/* 1. LEARNING PATHS + FILTERABLE COURSES CATALOG */}
+      <DecemberProgramSection
+        locale={locale}
+        onOpenBooking={onOpenBooking}
+        initialFilter={activeTrack}
+      />
+
+      {/* 2. LEARNING PATHS + FILTERABLE COURSES CATALOG */}
       <section className="bg-white py-14 sm:py-18 border-b border-[#EFE8F3]">
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 mb-10">
@@ -119,6 +126,12 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
               )
             })}
           </div>
+
+          <p className="mb-6 rounded-xl border border-[#E8DDED] bg-white px-4 py-3 text-xs leading-relaxed text-[#6B5A75]">
+            {locale === 'ar'
+              ? 'مسارات الفهرس العام أدناه منفصلة عن عروض برنامج ديسمبر المؤرخة؛ الأسعار المعروضة في الفهرس لا تمثل رسوم تلك العروض.'
+              : 'The general course paths below are separate from the dated December offerings; catalog prices do not apply to those events.'}
+          </p>
 
           {/* Swipeable Filter Pills */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-8">
@@ -256,7 +269,7 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
         </div>
       </section>
 
-      {/* 2. SUBSCRIPTION PACKAGES & TOP NIQATI LOYALTY (محتو اضافي.pdf PAGE 1 & 2) */}
+      {/* 3. SUBSCRIPTION PACKAGES & TOP NIQATI LOYALTY (محتو اضافي.pdf PAGE 1 & 2) */}
       <section className="bg-[#FAF7FC] py-14 sm:py-18 border-b border-[#EFE8F3]">
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div className="max-w-3xl mb-9 sm:mb-11">
@@ -353,7 +366,7 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
         </div>
       </section>
 
-      {/* 3. TOP BEAUTY CHAMPIONSHIP 2026 FULL DETAILS (محتو اضافي.pdf PAGE 1 & 2) */}
+      {/* 4. TOP BEAUTY CHAMPIONSHIP 2026 FULL DETAILS (محتو اضافي.pdf PAGE 1 & 2) */}
       <section className="bg-white py-16 sm:py-20 border-b border-[#EFE8F3]">
         <div className="mx-auto max-w-7xl px-4 sm:px-8 space-y-10">
           <div className="max-w-3xl">
@@ -421,7 +434,7 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
         </div>
       </section>
 
-      {/* 4. 2027 PROGRAM ROADMAP + PRIVATE SALON COURSES (محتو اضافي.pdf PAGE 3 & 4) */}
+      {/* 5. 2027 PROGRAM ROADMAP + PRIVATE SALON COURSES (محتو اضافي.pdf PAGE 3 & 4) */}
       <section className="bg-[#FAF7FC] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-8 space-y-10">
           <div>

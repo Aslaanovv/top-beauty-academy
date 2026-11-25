@@ -20,7 +20,6 @@ export function CourseRegistrationAction({
   const [selectedTrainerId, setSelectedTrainerId] = useState<string | null>(null)
   const courseTrainers = ACADEMY_TRAINERS.filter((trainer) => trainer.trackId === course.trackId)
   const selectedTrainer = courseTrainers.find((trainer) => trainer.id === selectedTrainerId) || null
-  const isPricedCourse = course.price != null
 
   const openCourseRegistration = () => {
     onOpenBooking({
@@ -101,11 +100,7 @@ export function CourseRegistrationAction({
         className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#7B1E7A] px-3 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#631662] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7B1E7A]"
       >
         <Sparkles className="h-3.5 w-3.5 text-[#F6DDF8]" />
-        <span>
-          {locale === 'ar'
-            ? isPricedCourse ? 'ابدئي التسجيل' : 'استفسري عن التسجيل'
-            : isPricedCourse ? 'Start Registration' : 'Ask about enrollment'}
-        </span>
+        <span>{locale === 'ar' ? 'استفسري عن التسجيل' : 'Ask about enrollment'}</span>
       </button>
     </div>
   )

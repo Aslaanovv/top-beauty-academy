@@ -106,7 +106,7 @@ export function AccreditationsPage({ locale, onOpenBooking }: AccreditationsPage
                   {[
                     { ar: 'شهادة معتمدة رسمياً من المؤسسة العامة للتدريب التقني والمهني', en: 'Official TVTC certificate recognized across Saudi Arabia' },
                     { ar: '٤ شهادات دولية إضافية لكل مشتركة في باقات البرنامج', en: '4 international certificates issued per package subscriber' },
-                    { ar: '٧٩٢ متدربة حاصلة على شهادات ودورات الأكاديمية', en: '792 certified graduates across our beauty cohorts' },
+                    { ar: `${BRAND_CONTACT.certifiedGraduatesCount} متدربة حاصلة على شهادات ودورات الأكاديمية`, en: `${BRAND_CONTACT.certifiedGraduatesCount} certified graduates across our beauty cohorts` },
                     { ar: 'شراكة مسارات دبلوم ٢٠٢٧ مع برامج وزارة الثقافة وTVTC', en: '2027 diplomas in collaboration with Ministry of Culture & TVTC' },
                   ].map((item, i) => (
                     <div key={i} className="flex items-center gap-2 text-xs sm:text-sm font-medium text-[#3B2546]">

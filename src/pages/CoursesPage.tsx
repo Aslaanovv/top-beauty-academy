@@ -345,7 +345,7 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
                       : 'border border-[#D6C2E0] bg-white text-[#3B2546] hover:border-[#7B1E7A] hover:bg-[#7B1E7A] hover:text-white'
                   )}
                 >
-                  {locale === 'ar' ? `احجزي مقعدك في ${pkg.name.ar}` : `Enroll in ${pkg.name.en}`}
+                  {locale === 'ar' ? `استفسري عن مقعدك في ${pkg.name.ar}` : `Ask about your seat in ${pkg.name.en}`}
                 </button>
               </div>
             ))}
@@ -608,7 +608,7 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
                 className="inline-flex items-center gap-2 rounded-xl bg-[#7B1E7A] px-6 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-[#631662] cursor-pointer"
               >
                 <Sparkles className="h-4 w-4" />
-                <span>{locale === 'ar' ? 'سجّلي في الدورة الحين' : 'Enroll Now'}</span>
+                <span>{locale === 'ar' ? 'استفسري عن التسجيل' : 'Ask About Enrollment'}</span>
               </button>
             </div>
           </div>

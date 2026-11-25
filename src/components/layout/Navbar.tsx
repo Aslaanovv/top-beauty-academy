@@ -13,7 +13,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-react'
-import { BRAND_CONTACT, HOME_COPY, NAV_ITEMS } from '../../data/academyData'
+import { BRAND_CONTACT, CONSULTATION_PREFILL, HOME_COPY, NAV_ITEMS } from '../../data/academyData'
 import { AppLink, useRouter } from '../../lib/router'
 import { cn } from '../../lib/utils'
 import type { BookingPrefill, Locale } from '../../types'
@@ -56,8 +56,8 @@ export function Navbar({ locale, onToggleLocale, onOpenBooking }: NavbarProps) {
             </span>
             <span className="hidden sm:inline font-medium text-[#3B2546]">
               {locale === 'ar'
-                ? 'أكاديمية معتمدة من المؤسسة العامة للتدريب التقني والمهني (TVTC) · +٧٩٢ خريجة معتمدة'
-                : 'TVTC Accredited Beauty Academy in Riyadh · 792+ Certified Graduates'}
+                ? `أكاديمية معتمدة من المؤسسة العامة للتدريب التقني والمهني (TVTC) · +${BRAND_CONTACT.certifiedGraduatesCount} خريجة معتمدة`
+                : `TVTC Accredited Beauty Academy in Riyadh · ${BRAND_CONTACT.certifiedGraduatesCount}+ Certified Graduates`}
             </span>
           </div>
 
@@ -144,10 +144,7 @@ export function Navbar({ locale, onToggleLocale, onOpenBooking }: NavbarProps) {
               onClick={() =>
                 onOpenBooking({
                   type: 'course',
-                  service:
-                    locale === 'ar'
-                      ? 'حجز استشارة أكاديمية لاختيار المسار والباقة'
-                      : 'Book Academic Consultation',
+                  service: CONSULTATION_PREFILL[locale],
                 })
               }
               className="inline-flex items-center gap-1.5 rounded-xl bg-[#7B1E7A] px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs font-bold text-white shadow-[0_6px_18px_rgba(123,30,122,0.22)] hover:bg-[#631662] transition-all cursor-pointer"
@@ -259,10 +256,7 @@ export function Navbar({ locale, onToggleLocale, onOpenBooking }: NavbarProps) {
                     window.setTimeout(() => {
                       onOpenBooking({
                         type: 'course',
-                        service:
-                          locale === 'ar'
-                            ? 'حجز استشارة أكاديمية لاختيار المسار والباقة'
-                            : 'Book Academic Consultation',
+                        service: CONSULTATION_PREFILL[locale],
                       })
                     }, 60)
                   }}

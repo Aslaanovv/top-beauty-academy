@@ -120,7 +120,7 @@ export function PortfolioPage({ locale, onOpenBooking }: PortfolioPageProps) {
                     className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#7B1E7A] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#631662] cursor-pointer"
                   >
                     <Sparkles className="h-3.5 w-3.5 text-[#F6DDF8]" />
-                    <span>{locale === 'ar' ? 'احجزي النسخة القادمة' : 'Join Next Edition'}</span>
+                    <span>{locale === 'ar' ? 'استفسري عن النسخة القادمة' : 'Ask about the next edition'}</span>
                   </button>
                 </div>
               </article>

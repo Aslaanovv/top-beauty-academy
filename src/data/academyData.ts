@@ -33,6 +33,12 @@ export const BRAND_CONTACT = {
   },
 }
 
+/** Shared prefill for every "academic consultation" CTA across the site. */
+export const CONSULTATION_PREFILL = {
+  ar: 'حجز استشارة أكاديمية لاختيار المسار والباقة',
+  en: 'Book Academic Consultation',
+} as const
+
 export const NAV_ITEMS: Array<{
   path: PagePath
   label: BilingualText
@@ -470,11 +476,6 @@ export const TRAINING_CITIES: Array<{ id: TrainingCityId; label: BilingualText }
   // { id: 'khobar', label: { ar: 'الخبر', en: 'Al Khobar' } },
   // { id: 'jeddah', label: { ar: 'جدة', en: 'Jeddah' } },
 ]
-
-export const TRAINING_COHORT_WINDOW: BilingualText = {
-  ar: 'الرياض · ثلاثة أيام تدريبية في ديسمبر ٢٠٢٦؛ يُعلن عن الموعد الدقيق عند تأكيد الجدول.',
-  en: 'Riyadh · three training days in December 2026; exact dates will be shared once the schedule is confirmed.',
-}
 
 // Ticket URLs remain empty until the team supplies the official checkout links.
 export const CITY_TICKET_CHECKOUT_URLS: Partial<Record<TrainingCityId, string>> = {}
@@ -1005,8 +1006,8 @@ export const BLOG_POSTS: BlogPostItem[] = [
       en: 'A Trainee’s Story: How She Started From Zero and Built a Name People Trust',
     },
     excerpt: {
-      ar: 'من متدربة تحمل شغفاً كبيراً بلا خبرة سابقة، إلى واحدة من بين 792 خريجة معتمدة بنين أسماءهن بثقة في السوق السعودي.',
-      en: 'How an aspiring beginner joined 792+ certified Top Beauty graduates to build a sought-after reputation in Saudi Arabia.',
+      ar: `من متدربة تحمل شغفاً كبيراً بلا خبرة سابقة، إلى واحدة من بين ${BRAND_CONTACT.certifiedGraduatesCount} خريجة معتمدة بنين أسماءهن بثقة في السوق السعودي.`,
+      en: `How an aspiring beginner joined ${BRAND_CONTACT.certifiedGraduatesCount}+ certified Top Beauty graduates to build a sought-after reputation in Saudi Arabia.`,
     },
     readTime: { ar: '٤ دقائق قراءة', en: '4 min read' },
     date: { ar: '٢٠٢٦', en: '2026' },
@@ -1150,13 +1151,13 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
       en: 'A flagship series of accredited Riyadh training cohorts uniting hundreds of trainees with global specialists.',
     },
     details: {
-      ar: 'تُعد دورات الرياض القلب النابض لأكاديمية توب بيوتي، حيث ساهمت في تخريج أكثر من 792 متدربة حاصلة على شهادات الأكاديمية المعتمدة.',
-      en: 'Riyadh cohorts form the beating heart of Top Beauty Academy, contributing to over 792 certified graduates.',
+      ar: `تُعد دورات الرياض القلب النابض لأكاديمية توب بيوتي، حيث ساهمت في تخريج أكثر من ${BRAND_CONTACT.certifiedGraduatesCount} متدربة حاصلة على شهادات الأكاديمية المعتمدة.`,
+      en: `Riyadh cohorts form the beating heart of Top Beauty Academy, contributing to over ${BRAND_CONTACT.certifiedGraduatesCount} certified graduates.`,
     },
     metrics: [
       { label: { ar: 'المقر', en: 'Hub' }, value: 'Riyadh' },
       { label: { ar: 'الاعتماد', en: 'Accredited' }, value: 'TVTC' },
-      { label: { ar: 'الخريجات', en: 'Graduates' }, value: '792+' },
+      { label: { ar: 'الخريجات', en: 'Graduates' }, value: `${BRAND_CONTACT.certifiedGraduatesCount}+` },
     ],
     highlights: [
       { ar: 'تطبيق عملي مباشر بإشراف نخبة من المدربين والمدربات والخبراء والخبيرات الدوليين', en: 'Supervised studio practice led by international mentors' },
@@ -1404,8 +1405,8 @@ export const ACCREDITATION_FAQS = [
       en: 'How many trainees have graduated from Top Beauty Academy?',
     },
     a: {
-      ar: 'تفتخر أكاديمية توب بيوتي بتخريج 792 متدربة حاصلة على شهادات ودورات الأكاديمية المعتمدة، يمارسن شغفهن اليوم بثقة واحترافية.',
-      en: 'Top Beauty Academy proudly celebrates 792 certified graduates who have completed our accredited training programs.',
+      ar: `تفتخر أكاديمية توب بيوتي بتخريج ${BRAND_CONTACT.certifiedGraduatesCount} متدربة حاصلة على شهادات ودورات الأكاديمية المعتمدة، يمارسن شغفهن اليوم بثقة واحترافية.`,
+      en: `Top Beauty Academy proudly celebrates ${BRAND_CONTACT.certifiedGraduatesCount} certified graduates who have completed our accredited training programs.`,
     },
   },
   {

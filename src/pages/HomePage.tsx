@@ -19,6 +19,7 @@ import {
   BLOG_POSTS,
   BRAND_CONTACT,
   CHAMPIONSHIP_2026,
+  CONSULTATION_PREFILL,
   COURSES_COPY,
   HOME_COPY,
   OFFICIAL_PARTNERS,
@@ -92,10 +93,7 @@ export function HomePage({ locale, onOpenBooking }: HomePageProps) {
                   onClick={() =>
                     onOpenBooking({
                       type: 'course',
-                      service:
-                        locale === 'ar'
-                          ? 'حجز استشارة أكاديمية لاختيار المسار والباقة'
-                          : 'Book Academic Consultation',
+                      service: CONSULTATION_PREFILL[locale],
                     })
                   }
                   className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#DFCEE8] bg-white px-7 py-4 text-sm font-bold text-[#3B2546] hover:border-[#7B1E7A] hover:bg-[#FAF4FC] transition-all cursor-pointer"
@@ -452,7 +450,7 @@ export function HomePage({ locale, onOpenBooking }: HomePageProps) {
                       : 'border border-[#D7C4E1] bg-[#FAF6FC] text-[#3B2546] hover:border-[#7B1E7A] hover:bg-[#7B1E7A] hover:text-white'
                   )}
                 >
-                  {locale === 'ar' ? `اشتركي في ${pkg.name.ar}` : `Select ${pkg.name.en}`}
+                  {locale === 'ar' ? `استفسري عن ${pkg.name.ar}` : `Ask about ${pkg.name.en}`}
                 </button>
               </div>
             ))}
@@ -490,8 +488,8 @@ export function HomePage({ locale, onOpenBooking }: HomePageProps) {
 
                 <div className="rounded-xl bg-[#FAF4FC] border border-[#EADCF0] p-3 text-[11px] text-[#5B4566] leading-relaxed">
                   {locale === 'ar'
-                    ? '✦ خصم ٣٥٪ للمؤهلات من رسوم البطولة (٥,٠٠٠ ر.س قبل الخصم)، وخصم ١٥٪ لغير المؤهلات من المشتركات، ومتاح لغير المشتركات بالدورات برسوم ٧,٥٠٠ ر.س.'
-                    : '✦ 35% off championship fee (5,000 SAR base) for qualifiers, 15% off for non-qualifying trainees, and 7,500 SAR entry for external competitors.'}
+                    ? `✦ خصم ${CHAMPIONSHIP_2026.qualifiedDiscountPercent}٪ للمؤهلات من رسوم البطولة (${formatSAR(CHAMPIONSHIP_2026.baseSubscriberFee, 'ar')} قبل الخصم)، وخصم ${CHAMPIONSHIP_2026.nonQualifiedDiscountPercent}٪ لغير المؤهلات من المشتركات، ومتاح لغير المشتركات بالدورات برسوم ${formatSAR(CHAMPIONSHIP_2026.externalNonSubscriberFee, 'ar')}.`
+                    : `✦ ${CHAMPIONSHIP_2026.qualifiedDiscountPercent}% off championship fee (${formatSAR(CHAMPIONSHIP_2026.baseSubscriberFee, 'en')} base) for qualifiers, ${CHAMPIONSHIP_2026.nonQualifiedDiscountPercent}% off for non-qualifying trainees, and ${formatSAR(CHAMPIONSHIP_2026.externalNonSubscriberFee, 'en')} entry for external competitors.`}
                 </div>
               </div>
 

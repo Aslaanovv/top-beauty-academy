@@ -9,7 +9,7 @@ import {
   Phone,
   Sparkles,
 } from 'lucide-react'
-import { BRAND_CONTACT, HOME_COPY, NAV_ITEMS, SERVICE_PILLARS } from '../../data/academyData'
+import { BRAND_CONTACT, CONSULTATION_PREFILL, HOME_COPY, NAV_ITEMS, SERVICE_PILLARS } from '../../data/academyData'
 import { AppLink } from '../../lib/router'
 import type { BookingPrefill, Locale } from '../../types'
 import { BrandLogo } from '../ui/BrandLogo'
@@ -182,10 +182,7 @@ export function Footer({ locale, onOpenBooking }: FooterProps) {
               onClick={() =>
                 onOpenBooking({
                   type: 'course',
-                  service:
-                    locale === 'ar'
-                      ? 'حجز استشارة أكاديمية لاختيار المسار والباقة'
-                      : 'Book Academic Consultation',
+                  service: CONSULTATION_PREFILL[locale],
                 })
               }
               className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#7B1E7A] px-4 py-3 text-xs font-bold text-white hover:bg-[#631662] transition-all shadow-sm cursor-pointer"

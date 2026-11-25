@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import { AcademyModalShell } from '../components/ui/AcademyModalShell'
 import { CourseRegistrationAction } from '../components/ui/CourseRegistrationAction'
+import { DecemberProgramSection } from '../components/ui/DecemberProgramSection'
 import { EditorialHeading } from '../components/ui/EditorialHeading'
 import { PageHero } from '../components/ui/PageHero'
 import {
@@ -69,6 +70,12 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
             : 'Four learning paths: makeup, hair styling, skincare and non-surgical aesthetics, and spa, pedicure, and manicure.'
         }
         breadcrumbLabel={locale === 'ar' ? 'الدورات والباقات' : 'Courses & Packages'}
+      />
+
+      <DecemberProgramSection
+        locale={locale}
+        onOpenBooking={onOpenBooking}
+        initialFilter={activeTrack}
       />
 
       {/* 1. SUBSCRIPTION PACKAGES & TOP NIQATI LOYALTY (محتو اضافي.pdf PAGE 1 & 2) */}
@@ -215,6 +222,12 @@ export function CoursesPage({ locale, onOpenBooking }: CoursesPageProps) {
               )
             })}
           </div>
+
+          <p className="mb-6 rounded-xl border border-[#E8DDED] bg-white px-4 py-3 text-xs leading-relaxed text-[#6B5A75]">
+            {locale === 'ar'
+              ? 'مسارات الفهرس العام أدناه منفصلة عن عروض برنامج ديسمبر المؤرخة؛ الأسعار المعروضة في الفهرس لا تمثل رسوم تلك العروض.'
+              : 'The general course paths below are separate from the dated December offerings; catalog prices do not apply to those events.'}
+          </p>
 
           {/* Swipeable Filter Pills */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-8">

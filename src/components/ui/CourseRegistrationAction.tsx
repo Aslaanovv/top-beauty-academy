@@ -36,12 +36,12 @@ export function CourseRegistrationAction({
         </span>
         <div>
           <p className="text-xs font-bold text-[#3B2546]">
-            {locale === 'ar' ? 'تفاصيل المدرب أو المدربة' : 'Course instructor'}
+            {locale === 'ar' ? 'مسار الفهرس العام' : 'General course catalog'}
           </p>
           <p className="mt-0.5 text-[10px] leading-relaxed text-[#74627D]">
             {locale === 'ar'
-              ? 'سيُضاف اسم المدرب أو المدربة بعد تأكيد توزيع الدورات.'
-              : 'The instructor will be listed once course assignments are confirmed.'}
+              ? 'هذا المسار ليس عرضاً مؤرخاً في برنامج ديسمبر. راجعي جدول ديسمبر أعلاه لاختيار المدرب أو المدربة المؤكدة لكل عرض.'
+              : 'This general path is not a dated December offering. See the December schedule above for confirmed trainer choices.'}
           </p>
         </div>
       </div>

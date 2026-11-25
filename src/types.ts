@@ -30,7 +30,6 @@ export interface BookingPrefill {
   service?: string
   track?: string
   price?: number
-  specialist?: string
   programId?: string
   courseId?: string
   cityId?: TrainingCityId
@@ -38,7 +37,7 @@ export interface BookingPrefill {
 
 export type CourseTrackId = 'makeup' | 'hair' | 'skincare' | 'spa'
 
-export type TrainingCityId = 'riyadh' | 'al-ahsa' | 'khobar' | 'jeddah'
+export type TrainingCityId = 'riyadh'
 
 export interface ServicePillar {
   id: CourseTrackId
@@ -100,6 +99,7 @@ export interface TrainerItem {
   featuredLead?: boolean
   name: BilingualText
   role: BilingualText
+  /** Directory filter for the trainer's stated specialty, not a course assignment. */
   trackId: CourseTrackId
   trackLabel: BilingualText
   specialtiesLine: BilingualText

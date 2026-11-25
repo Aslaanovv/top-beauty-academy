@@ -152,12 +152,17 @@ export function RegistrationModal({
   const selectedCourse = ACADEMY_COURSES.find((course) => course.id === programId)
   const selectedCity = TRAINING_CITIES.find((city) => city.id === cityId)
   const ticketUrl = selectedCity ? getTicketCheckoutUrl(programId, selectedCity.id) : ''
+  const isUnpricedCourse = Boolean(selectedCourse && selectedCourse.price == null)
 
   const discountWhatsappUrl = selectedCity
     ? `${BRAND_CONTACT.whatsappUrl}?text=${encodeURIComponent(
-        locale === 'ar'
-          ? `مرحباً، أود طلب كود الخصم لحجز ${selectedProgram?.label.ar || ''} في مدينة ${selectedCity.label.ar}.`
-          : `Hello, I would like to request the discount code for ${selectedProgram?.label.en || ''} in ${selectedCity.label.en}.`
+        isUnpricedCourse
+          ? locale === 'ar'
+            ? `مرحباً، أود الاستفسار عن جدول وتفاصيل التسجيل في ${selectedProgram?.label.ar || ''} في مدينة ${selectedCity.label.ar}.`
+            : `Hello, I would like to ask about the schedule and enrollment details for ${selectedProgram?.label.en || ''} in ${selectedCity.label.en}.`
+          : locale === 'ar'
+            ? `مرحباً، أود طلب كود الخصم لحجز ${selectedProgram?.label.ar || ''} في مدينة ${selectedCity.label.ar}.`
+            : `Hello, I would like to request the discount code for ${selectedProgram?.label.en || ''} in ${selectedCity.label.en}.`
       )}`
     : BRAND_CONTACT.whatsappUrl
 
@@ -217,8 +222,8 @@ export function RegistrationModal({
   const modalTitle =
     step === 'review'
       ? locale === 'ar'
-        ? 'راجعي تفاصيل الحجز'
-        : 'Review Your Booking'
+        ? 'راجعي تفاصيل التسجيل'
+        : 'Review Registration Details'
       : step === 'inquiry-ready'
         ? locale === 'ar'
           ? 'استفسارك جاهز للإرسال'
@@ -241,17 +246,25 @@ export function RegistrationModal({
 
   const modalDescription =
     step === 'review'
-      ? locale === 'ar'
-        ? 'تأكدي من الدورة والمدينة. بعد ذلك انتقلي إلى منصة التذاكر الخارجية لإتمام الحجز والدفع.'
-        : 'Confirm the course and city, then continue to the external ticket platform to complete registration and payment.'
+      ? isUnpricedCourse
+        ? locale === 'ar'
+          ? 'لا يوجد سعر أو جدول منشور لهذا المسار حالياً. افتحي رسالة واتساب الجاهزة للاستفسار عن التفاصيل المتاحة.'
+          : 'This course has no published price or schedule yet. Open the prepared WhatsApp message to ask about available details.'
+        : ticketUrl
+          ? locale === 'ar'
+            ? 'تأكدي من الدورة والمدينة، ثم تابعي إلى منصة التذاكر الخارجية لإتمام التسجيل والدفع.'
+            : 'Confirm the course and city, then continue to the external ticket platform to complete registration and payment.'
+          : locale === 'ar'
+            ? 'تأكدي من الدورة والمدينة، ثم افتحي رسالة واتساب الجاهزة لطلب كود الخصم أو تفاصيل التسجيل. لا يتم الحجز أو الدفع تلقائياً.'
+            : 'Confirm the course and city, then open the prepared WhatsApp message for discount or enrollment details. Booking and payment are not completed automatically.'
       : step === 'inquiry-ready'
         ? locale === 'ar'
           ? 'سجّلنا طلبك لدى فريق توب بيوتي للمتابعة، وجهّزنا رسالة واتساب لتراجعيها وترسليها بنفسك.'
           : 'Your request has been logged for the Top Beauty team, and a WhatsApp draft is ready for you to review and send yourself.'
         : inquiryType === 'course'
           ? locale === 'ar'
-            ? 'اختاري أحد المسارات الأربعة والمدينة المناسبة، ثم راجعي التفاصيل قبل الانتقال للتذاكر.'
-            : 'Select one of the four learning paths and a city, then review before opening ticket checkout.'
+            ? 'اختاري أحد المسارات الأربعة وحددي مدينة الرياض، ثم راجعي التفاصيل لمعرفة خطوات التسجيل المتاحة.'
+            : 'Choose one of the four learning paths and select Riyadh, then review the available registration steps.'
           : locale === 'ar'
             ? 'أكملي بيانات الاستفسار، ثم راجعي الرسالة الجاهزة لإرسالها إلى فريق توب بيوتي على واتساب.'
             : 'Share your inquiry details, then open a prepared WhatsApp message to send to the Top Beauty team.'
@@ -325,12 +338,18 @@ export function RegistrationModal({
               <Ticket className="mt-0.5 h-5 w-5 shrink-0 text-[#9A784C]" />
               <div className="space-y-1">
                 <h3 className="text-sm font-bold text-[#493A2B]">
-                  {locale === 'ar' ? 'قبل إتمام الدفع' : 'Before You Pay'}
+                  {isUnpricedCourse
+                    ? locale === 'ar' ? 'اسألي عن تفاصيل التسجيل' : 'Ask About Enrollment'
+                    : locale === 'ar' ? 'قبل إتمام الدفع' : 'Before You Pay'}
                 </h3>
                 <p className="text-xs leading-relaxed text-[#665645]">
-                  {locale === 'ar'
-                    ? 'اطلبي كود الخصم على واتساب أولاً. السعر المعروض هو السعر الحالي على الموقع، وتظهر تفاصيل التذكرة والمبلغ النهائي بعد الخصم في منصة التذاكر.'
-                    : 'Request your discount code on WhatsApp first. The price shown is the current website price; final ticket details and any discount are confirmed on the ticket platform.'}
+                  {isUnpricedCourse
+                    ? locale === 'ar'
+                      ? 'لا يوجد سعر أو جدول منشور لهذا المسار حالياً. أرسلي استفساراً عبر واتساب لمعرفة التفاصيل عند توفرها.'
+                      : 'This course has no published price or schedule yet. Send an inquiry on WhatsApp for details when they are available.'
+                    : locale === 'ar'
+                      ? 'اطلبي كود الخصم على واتساب أولاً. السعر المعروض هو السعر الحالي على الموقع؛ وتُستكمل تفاصيل التذكرة والمبلغ النهائي عند تفعيل رابط التسجيل الرسمي.'
+                      : 'Request your discount code on WhatsApp first. The displayed amount is the current website price; final ticket details and any discounted amount are confirmed once the official registration link is available.'}
                 </p>
               </div>
             </div>
@@ -341,9 +360,13 @@ export function RegistrationModal({
               role="status"
               className="rounded-xl border border-[#E7DAEC] bg-[#FAF6FC] px-4 py-3 text-xs leading-relaxed text-[#5E4E68]"
             >
-              {locale === 'ar'
-                ? `رابط التذاكر الرسمي لـ${selectedCity.label.ar} لم يُضف بعد. عند استلام الروابط سنربط كل دورة بالمدينة المناسبة.`
-                : `The official ticket link for ${selectedCity.label.en} has not been added yet. Each course will be connected to its matching city link once supplied.`}
+              {isUnpricedCourse
+                ? locale === 'ar'
+                  ? 'لم يُضف سعر أو رابط تسجيل لهذا المسار بعد؛ استخدمي زر الاستفسار لطلب آخر التفاصيل المتاحة.'
+                  : 'No price or registration link has been added for this course yet. Use the inquiry button for the latest details.'
+                : locale === 'ar'
+                  ? `رابط التذاكر الرسمي لـ${selectedCity.label.ar} لم يُضف بعد. سيُربط عند استلام الرابط المعتمد.`
+                  : `The official ticket link for ${selectedCity.label.en} has not been added yet. It will be connected once supplied.`}
             </div>
           )}
 
@@ -365,7 +388,11 @@ export function RegistrationModal({
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#D6E9DE] bg-[#F7FCF9] px-5 py-3 text-xs font-bold text-[#286546] transition-colors hover:bg-[#EAF7EF]"
               >
                 <MessageCircle className="h-4 w-4" />
-                <span>{locale === 'ar' ? 'اطلبي كود الخصم على واتساب' : 'Request Discount Code on WhatsApp'}</span>
+                <span>
+                  {isUnpricedCourse
+                    ? locale === 'ar' ? 'اسألي عن تفاصيل الدورة على واتساب' : 'Ask About Course Details on WhatsApp'
+                    : locale === 'ar' ? 'اطلبي كود الخصم على واتساب' : 'Request Discount Code on WhatsApp'}
+                </span>
               </a>
               {ticketUrl ? (
                 <a
@@ -525,8 +552,8 @@ export function RegistrationModal({
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#7B1E7A]" />
               <span>
                 {locale === 'ar'
-                  ? 'المحطة الحالية: الرياض. بيانات التسجيل والدفع تُستكمل داخل منصة التذاكر الخارجية.'
-                  : 'Current stop: Riyadh. Registration details and payment are completed on the external ticket platform.'}
+                  ? 'المدينة المتاحة حالياً: الرياض فقط. رابط التذاكر غير مضاف بعد؛ تُستكمل تفاصيل التسجيل والدفع عند تأكيده.'
+                  : 'The current cohort is in Riyadh only. The ticket link has not been added; registration and payment details will be completed once confirmed.'}
               </span>
             </div>
           </div>

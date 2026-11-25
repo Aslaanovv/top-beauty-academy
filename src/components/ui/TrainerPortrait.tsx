@@ -7,11 +7,7 @@ interface TrainerPortraitProps {
   className: string
 }
 
-export function TrainerPortrait({
-  trainer,
-  locale,
-  className,
-}: TrainerPortraitProps) {
+export function TrainerPortrait({ trainer, locale, className }: TrainerPortraitProps) {
   if (trainer.image) {
     return (
       <img
@@ -30,8 +26,8 @@ export function TrainerPortrait({
       role="img"
       aria-label={
         locale === 'ar'
-          ? `الصورة الرسمية لـ ${trainer.name[locale]} ستضاف قريباً`
-          : `Official portrait of ${trainer.name[locale]} coming soon`
+          ? `الصورة الرسمية لـ ${trainer.name[locale]} غير معتمدة للنشر حالياً`
+          : `Official portrait of ${trainer.name[locale]} is not cleared for publication`
       }
       className={cn(
         'flex flex-col items-center justify-center gap-3 bg-[radial-gradient(circle_at_top,#fff_0%,#f6edf8_52%,#eadced_100%)] text-center',
@@ -42,7 +38,7 @@ export function TrainerPortrait({
         {trainer.name[locale].trim().slice(0, 1)}
       </span>
       <span className="max-w-[12rem] rounded-full border border-[#E6DAE9] bg-white/90 px-3 py-1 text-[10px] font-bold text-[#6B5A75]">
-        {locale === 'ar' ? 'الصورة الرسمية قريباً' : 'Official portrait coming soon'}
+        {locale === 'ar' ? 'الصورة الرسمية غير معتمدة للنشر حالياً' : 'Official portrait awaiting approval'}
       </span>
     </div>
   )

@@ -46,8 +46,8 @@ export function Footer({ locale, onOpenBooking }: FooterProps) {
             </div>
             <p className="text-xs sm:text-sm leading-relaxed text-[#5E4E68] max-w-sm">
               {locale === 'ar'
-                ? 'أكاديمية معتمدة من المؤسسة العامة للتدريب التقني والمهني في قلب الرياض، تجمع تحت سقف واحد التدريب العملي المتقن، والخبراء الدوليين، والمحافل المهنية في عوالم الجمال.'
-                : 'A TVTC-accredited beauty academy in the heart of Riyadh—bringing together hands-on mastery, international experts, and signature beauty gatherings.'}
+                ? 'أكاديمية معتمدة من المؤسسة العامة للتدريب التقني والمهني في قلب الرياض، تجمع تحت سقف واحد التدريب العملي المتقن، وخبرات المدربين والمدربات الدوليين، والمحافل المهنية في عوالم الجمال.'
+                : 'A TVTC-accredited beauty academy in the heart of Riyadh—bringing together hands-on mastery, international trainers and experts, and signature beauty gatherings.'}
             </p>
 
             <div className="flex flex-wrap items-center gap-2.5 pt-1">
@@ -64,7 +64,7 @@ export function Footer({ locale, onOpenBooking }: FooterProps) {
 
           {/* Column 2: Site Pages */}
           <div className="lg:col-span-3 space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#221229]">
+            <h3 className="border-b border-[#E5DCEB] pb-2.5 text-sm font-bold text-[#221229] sm:text-base">
               {locale === 'ar' ? 'صفحات الأكاديمية' : 'Navigation'}
             </h3>
             <div className="grid grid-cols-2 gap-x-4 gap-y-2.5 text-xs sm:text-sm">
@@ -82,7 +82,7 @@ export function Footer({ locale, onOpenBooking }: FooterProps) {
 
           {/* Column 3: Learning Paths */}
           <div className="lg:col-span-2 space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#221229]">
+            <h3 className="border-b border-[#E5DCEB] pb-2.5 text-sm font-bold text-[#221229] sm:text-base">
               {locale === 'ar' ? 'مساراتك التدريبية' : 'Learning Paths'}
             </h3>
             <ul className="space-y-2.5 text-xs sm:text-sm">
@@ -102,7 +102,7 @@ export function Footer({ locale, onOpenBooking }: FooterProps) {
 
           {/* Column 4: Official Contact Details */}
           <div className="lg:col-span-3 space-y-3.5">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#221229]">
+            <h3 className="border-b border-[#E5DCEB] pb-2.5 text-sm font-bold text-[#221229] sm:text-base">
               {locale === 'ar' ? 'التواصل المباشر' : 'Official Contact'}
             </h3>
 

@@ -35,9 +35,9 @@ export function AccreditationsPage({ locale, onOpenBooking }: AccreditationsPage
     },
     {
       step: '02',
-      title: { ar: 'التدريب العملي مع الخبراء', en: 'Hands-On Mentorship' },
+      title: { ar: 'التدريب العملي مع الخبراء والخبيرات', en: 'Hands-On Mentorship' },
       desc: {
-        ar: 'تدريب تطبيقي مباشر داخل القاعة بإشراف المدربات والخبراء الدوليين خطوة بخطوة.',
+        ar: 'تدريب تطبيقي مباشر داخل القاعة بإشراف فريق من المدربين والمدربات الدوليين خطوة بخطوة.',
         en: 'Step-by-step supervised studio sessions led by international mentors.',
       },
     },

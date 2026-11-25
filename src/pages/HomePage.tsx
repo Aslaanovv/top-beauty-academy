@@ -350,8 +350,80 @@ export function HomePage({ locale, onOpenBooking }: HomePageProps) {
         </div>
       </section>
 
-      {/* 4. SUBSCRIPTION PACKAGES + TOP NIQATI + CHAMPIONSHIP 2026 (محتو اضافي.pdf) */}
+      {/* 4. CURRENT COURSES & REGISTRATION */}
       <section className="bg-white py-16 sm:py-22 border-b border-[#EFE8F3]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10 sm:mb-12">
+            <div className="max-w-3xl">
+              <div className="text-xs font-bold text-[#8B2386] mb-3">
+                {locale === 'ar' ? 'الدورات التدريبية الحالية' : 'Current Courses'}
+              </div>
+              <EditorialHeading
+                locale={locale}
+                as="h2"
+                before={locale === 'ar' ? 'اختاري دورتك في ' : 'Explore our '}
+                accent={locale === 'ar' ? 'مجالات الجمال،' : 'beauty courses,'}
+                className="text-2xl sm:text-[34px]"
+              />
+            </div>
+            <AppLink
+              to="/trainers"
+              className="group inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#7B1E7A] hover:text-[#5B145A]"
+            >
+              <span>{locale === 'ar' ? 'استعراض فريق المدربين والمدربات والخبراء والخبيرات' : 'Meet All Trainers & Experts'}</span>
+              <ArrowDir className={cn('h-4 w-4 transition-transform', arrowHoverClass)} />
+            </AppLink>
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+            {ACADEMY_COURSES.map((course) => (
+              <article
+                key={course.id}
+                className="flex flex-col overflow-hidden rounded-3xl border border-[#EAE0EF] bg-white shadow-2xs transition-all hover:-translate-y-0.5 hover:shadow-lg"
+              >
+                <div className="relative aspect-[16/10] overflow-hidden bg-[#F5EEF8]">
+                  <img
+                    src={course.image}
+                    alt={course.title[locale]}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover"
+                  />
+                  <span className="absolute top-3 start-3 inline-flex h-8 min-w-8 items-center justify-center rounded-lg bg-white/95 px-2 font-mono-num text-xs font-bold text-[#221229] shadow-sm">
+                    {course.badgeNumber}
+                  </span>
+                </div>
+
+                <div className="flex flex-1 flex-col gap-3 p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-bold text-[#7B1E7A]">
+                    <span>{SERVICE_PILLARS.find((pillar) => pillar.id === course.trackId)?.title[locale]}</span>
+                    <span className="font-mono-num">{course.duration[locale]}</span>
+                    <span>{course.location[locale]}</span>
+                    {course.price != null && (
+                      <span className="font-mono-num">{formatSAR(course.price, locale)}</span>
+                    )}
+                  </div>
+                  <h3 className="text-base font-bold leading-relaxed text-[#221229]">
+                    {course.title[locale]}
+                  </h3>
+                  <p className="text-xs leading-relaxed text-[#5E4E68]">
+                    {course.subtitle[locale]}
+                  </p>
+                  <CourseRegistrationAction
+                    course={course}
+                    locale={locale}
+                    onOpenBooking={onOpenBooking}
+                    className="mt-auto"
+                  />
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. SUBSCRIPTION PACKAGES + TOP NIQATI + CHAMPIONSHIP 2026 (محتو اضافي.pdf) */}
+      <section className="bg-[#FAF7FC] py-16 sm:py-22 border-b border-[#EFE8F3]">
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
             <div className="inline-flex items-center gap-2 rounded-full border border-[#E6DAE9] bg-[#FCF9FD] px-3.5 py-1 text-xs font-bold text-[#7B1E7A] mb-3">
@@ -501,78 +573,6 @@ export function HomePage({ locale, onOpenBooking }: HomePageProps) {
                 <ArrowDir className="h-4 w-4" />
               </AppLink>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. CURRENT COURSES & REGISTRATION */}
-      <section className="bg-[#FAF7FC] py-16 sm:py-22 border-b border-[#EFE8F3]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10 sm:mb-12">
-            <div className="max-w-3xl">
-              <div className="text-xs font-bold text-[#8B2386] mb-3">
-                {locale === 'ar' ? 'الدورات التدريبية الحالية' : 'Current Courses'}
-              </div>
-              <EditorialHeading
-                locale={locale}
-                as="h2"
-                before={locale === 'ar' ? 'اختاري دورتك في ' : 'Explore our '}
-                accent={locale === 'ar' ? 'مجالات الجمال،' : 'beauty courses,'}
-                className="text-2xl sm:text-[34px]"
-              />
-            </div>
-            <AppLink
-              to="/trainers"
-              className="group inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#7B1E7A] hover:text-[#5B145A]"
-            >
-              <span>{locale === 'ar' ? 'استعراض فريق المدربين والمدربات والخبراء والخبيرات' : 'Meet All Trainers & Experts'}</span>
-              <ArrowDir className={cn('h-4 w-4 transition-transform', arrowHoverClass)} />
-            </AppLink>
-          </div>
-
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
-            {ACADEMY_COURSES.map((course) => (
-              <article
-                key={course.id}
-                className="flex flex-col overflow-hidden rounded-3xl border border-[#EAE0EF] bg-white shadow-2xs transition-all hover:-translate-y-0.5 hover:shadow-lg"
-              >
-                <div className="relative aspect-[16/10] overflow-hidden bg-[#F5EEF8]">
-                  <img
-                    src={course.image}
-                    alt={course.title[locale]}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover"
-                  />
-                  <span className="absolute top-3 start-3 inline-flex h-8 min-w-8 items-center justify-center rounded-lg bg-white/95 px-2 font-mono-num text-xs font-bold text-[#221229] shadow-sm">
-                    {course.badgeNumber}
-                  </span>
-                </div>
-
-                <div className="flex flex-1 flex-col gap-3 p-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-bold text-[#7B1E7A]">
-                    <span>{SERVICE_PILLARS.find((pillar) => pillar.id === course.trackId)?.title[locale]}</span>
-                    <span className="font-mono-num">{course.duration[locale]}</span>
-                    <span>{course.location[locale]}</span>
-                    {course.price != null && (
-                      <span className="font-mono-num">{formatSAR(course.price, locale)}</span>
-                    )}
-                  </div>
-                  <h3 className="text-base font-bold leading-relaxed text-[#221229]">
-                    {course.title[locale]}
-                  </h3>
-                  <p className="text-xs leading-relaxed text-[#5E4E68]">
-                    {course.subtitle[locale]}
-                  </p>
-                  <CourseRegistrationAction
-                    course={course}
-                    locale={locale}
-                    onOpenBooking={onOpenBooking}
-                    className="mt-auto"
-                  />
-                </div>
-              </article>
-            ))}
           </div>
         </div>
       </section>

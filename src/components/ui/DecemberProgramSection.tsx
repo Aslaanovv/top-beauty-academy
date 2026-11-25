@@ -7,6 +7,7 @@ import {
   SERVICE_PILLARS,
 } from '../../data/academyData'
 import { cn } from '../../lib/utils'
+import { TrainerPhoto } from './TrainerPhoto'
 import type { BilingualText, BookingPrefill, CourseTrackId, Locale, ProgramTimelineItem, TrainingOffering } from '../../types'
 
 interface DecemberProgramSectionProps {
@@ -203,44 +204,58 @@ export function DecemberProgramSection({
                     </div>
                   </dl>
 
-                  <div className="mt-4 flex-1 rounded-2xl border border-[#EAE0EF] bg-[#FCF9FD] p-4">
-                    <div className="flex items-start gap-3">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#7B1E7A] shadow-2xs">
-                        <UserRound className="h-5 w-5" />
-                      </span>
-                      <div className="min-w-0">
-                        <div className="text-[10px] font-semibold text-[#806F89]">
-                          {trainer ? DECEMBER_PROGRAM_COPY.trainerLabel[locale] : DECEMBER_PROGRAM_COPY.presenterLabel[locale]}
-                        </div>
-                        <h4 className="mt-0.5 text-sm font-bold text-[#30213A]">
-                          {instructorLabel}
-                        </h4>
-                        {trainer && (
-                          <>
-                            <p className="mt-1 text-[11px] leading-relaxed text-[#6A5873]">
-                              {trainer.role[locale]}
-                            </p>
-                            <p className="mt-1 text-[11px] font-semibold text-[#8A6841]">
-                              {trainer.experience[locale]}
-                            </p>
-                          </>
-                        )}
-                      </div>
-                    </div>
-                    {trainer && (
+                  <div className="mt-4 flex-1 overflow-hidden rounded-2xl border border-[#EAE0EF] bg-[#FCF9FD]">
+                    {trainer ? (
                       <>
-                        <p className="mt-3 text-[10px] font-semibold text-[#806F89]">
+                        <TrainerPhoto
+                          trainer={trainer}
+                          locale={locale}
+                          className="aspect-[16/10] w-full object-cover"
+                        />
+                        <div className="p-4">
+                          <div className="text-[10px] font-semibold text-[#806F89]">
+                            {DECEMBER_PROGRAM_COPY.trainerLabel[locale]}
+                          </div>
+                          <h4 className="mt-0.5 text-sm font-bold text-[#30213A]">
+                            {instructorLabel}
+                          </h4>
+                          <p className="mt-1 text-[11px] leading-relaxed text-[#6A5873]">
+                            {trainer.role[locale]}
+                          </p>
+                          <p className="mt-1 text-[11px] font-semibold text-[#8A6841]">
+                            {trainer.experience[locale]}
+                          </p>
+                        </div>
+                      </>
+                    ) : (
+                      <div className="flex items-start gap-3 p-4">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-[#7B1E7A] shadow-2xs">
+                          <UserRound className="h-5 w-5" />
+                        </span>
+                        <div className="min-w-0">
+                          <div className="text-[10px] font-semibold text-[#806F89]">
+                            {DECEMBER_PROGRAM_COPY.presenterLabel[locale]}
+                          </div>
+                          <h4 className="mt-0.5 text-sm font-bold text-[#30213A]">
+                            {instructorLabel}
+                          </h4>
+                        </div>
+                      </div>
+                    )}
+                    {trainer && (
+                      <div className="border-t border-[#EAE0EF] px-4 py-3">
+                        <p className="text-[10px] font-semibold text-[#806F89]">
                           {DECEMBER_PROGRAM_COPY.trainerDetailsLabel[locale]}
                         </p>
                         <p className="mt-1 text-xs leading-relaxed text-[#5E4E68]">
                           {trainer.teaserBio[locale]}
                         </p>
-                      </>
-                    )}
-                    {trainer?.credentialsSummary && (
-                      <p className="mt-2 border-t border-[#EAE0EF] pt-2 text-[10px] leading-relaxed text-[#73627C]">
-                        {trainer.credentialsSummary[locale]}
-                      </p>
+                        {trainer.credentialsSummary && (
+                          <p className="mt-2 border-t border-[#EAE0EF] pt-2 text-[10px] leading-relaxed text-[#73627C]">
+                            {trainer.credentialsSummary[locale]}
+                          </p>
+                        )}
+                      </div>
                     )}
                   </div>
 

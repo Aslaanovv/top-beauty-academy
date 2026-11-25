@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Sparkles, UserRound } from 'lucide-react'
 import { cn } from '../../lib/utils'
 import { ACADEMY_TRAINERS } from '../../data/academyData'
+import { TrainerPhoto } from './TrainerPhoto'
 import type { BookingPrefill, CourseItem, Locale } from '../../types'
 
 interface CourseRegistrationActionProps {
@@ -53,7 +54,12 @@ export function CourseRegistrationAction({
             </div>
           </div>
 
-          <div className="mt-2.5 flex flex-wrap gap-1.5">
+          <div
+            className={cn(
+              'mt-2.5 grid gap-2',
+              courseTrainers.length > 1 ? 'grid-cols-2' : 'grid-cols-1'
+            )}
+          >
             {courseTrainers.map((trainer) => {
               const isSelected = trainer.id === selectedTrainerId
               return (
@@ -62,15 +68,27 @@ export function CourseRegistrationAction({
                   type="button"
                   onClick={() => setSelectedTrainerId(isSelected ? null : trainer.id)}
                   aria-pressed={isSelected}
-                  title={trainer.specialtiesLine[locale]}
                   className={cn(
-                    'cursor-pointer rounded-full border px-3 py-1.5 text-[10px] font-bold transition-colors',
+                    'group overflow-hidden rounded-2xl border bg-white text-start transition-all cursor-pointer',
                     isSelected
-                      ? 'border-[#7B1E7A] bg-[#7B1E7A] text-white'
-                      : 'border-[#E2D3E9] bg-white text-[#5E4E68] hover:border-[#7B1E7A] hover:text-[#7B1E7A]'
+                      ? 'border-[#7B1E7A] ring-2 ring-[#7B1E7A] shadow-[0_8px_24px_rgba(123,30,122,0.15)]'
+                      : 'border-[#E2D3E9] hover:border-[#7B1E7A]'
                   )}
                 >
-                  {trainer.name[locale]}
+                  <TrainerPhoto
+                    trainer={trainer}
+                    locale={locale}
+                    className={cn(
+                      'w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]',
+                      courseTrainers.length > 1 ? 'aspect-[4/5]' : 'aspect-[16/10]'
+                    )}
+                  />
+                  <div className="p-2.5">
+                    <p className="text-[11px] font-bold text-[#3B2546]">{trainer.name[locale]}</p>
+                    <p className="mt-0.5 line-clamp-1 text-[10px] font-semibold text-[#8A6841]">
+                      {trainer.experience[locale]}
+                    </p>
+                  </div>
                 </button>
               )
             })}

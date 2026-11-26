@@ -780,6 +780,8 @@ export const ACADEMY_TRAINERS: TrainerItem[] = [
   },
   {
     id: 'rira-beauty',
+    image: '/images/trainers/trainer-rira.jpg',
+    imagePosition: '65% 22%',
     name: { ar: 'ريرا', en: 'Rira' },
     role: {
       ar: 'خبيرة ومدربة محترفة في فنون المكياج وتطبيقات المحترفين',
@@ -806,7 +808,7 @@ export const ACADEMY_TRAINERS: TrainerItem[] = [
   {
     id: 'amani-hair-stylist',
     image: '/images/trainers/trainer-amani.jpg',
-    imagePosition: '50% 20%',
+    imagePosition: '50% 22%',
     workSamples: [
       '/images/trainers/amani-work-1.jpg',
       '/images/trainers/amani-work-2.jpg',

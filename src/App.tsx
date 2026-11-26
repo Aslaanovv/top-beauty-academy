@@ -1,4 +1,5 @@
 import { Suspense, lazy, useEffect, useState } from 'react'
+import { motion } from 'framer-motion'
 import { Toaster, toast } from 'sonner'
 import { Footer } from './components/layout/Footer'
 import { Navbar } from './components/layout/Navbar'
@@ -138,7 +139,14 @@ function AcademyShell() {
       <main className="flex-1 bg-white">
         <Suspense fallback={<PageFallback />}>
           <MountedRouteScrollGuard routeKey={routeKey} />
-          {renderPage()}
+          <motion.div
+            key={routeKey}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, ease: 'easeOut' }}
+          >
+            {renderPage()}
+          </motion.div>
         </Suspense>
       </main>
 

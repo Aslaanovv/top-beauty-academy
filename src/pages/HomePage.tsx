@@ -10,9 +10,11 @@ import {
   Users,
 } from 'lucide-react'
 import { BrandLogo } from '../components/ui/BrandLogo'
+import { CountUp } from '../components/ui/CountUp'
 import { CourseRegistrationAction } from '../components/ui/CourseRegistrationAction'
 import { EditorialHeading } from '../components/ui/EditorialHeading'
 import { DecemberProgramSection } from '../components/ui/DecemberProgramSection'
+import { Reveal } from '../components/ui/Reveal'
 import {
   ABOUT_CONTENT,
   ACADEMY_COURSES,
@@ -49,7 +51,7 @@ export function HomePage({ locale, onOpenBooking }: HomePageProps) {
         <div className="pointer-events-none absolute -top-28 start-10 h-96 w-96 rounded-full bg-[#8B2386]/[0.05] blur-[120px]" />
         <div className="pointer-events-none absolute bottom-0 end-0 h-96 w-96 rounded-full bg-[#D4B487]/[0.08] blur-[120px]" />
 
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-8 py-14 sm:py-22 lg:py-26">
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-8 pt-8 sm:pt-12 lg:pt-14 pb-14 sm:pb-22 lg:pb-26">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-14 items-center">
             <motion.div
               initial={{ opacity: 0, y: 14 }}
@@ -106,24 +108,26 @@ export function HomePage({ locale, onOpenBooking }: HomePageProps) {
               {/* Authentic Academy Metrics (from محتو اضافي.pdf) */}
               <div className="grid grid-cols-3 gap-4 sm:gap-6 border-t border-[#EAE0EF] pt-7 sm:pt-8">
                 <div>
-                  <div className="font-mono-num text-xl sm:text-3xl font-bold text-[#7B1E7A]">
-                    {BRAND_CONTACT.certifiedGraduatesCount}+
+                  <div className="text-xl sm:text-3xl font-bold text-[#7B1E7A]">
+                    <CountUp value={BRAND_CONTACT.certifiedGraduatesCount} suffix="+" />
                   </div>
                   <div className="mt-1.5 text-xs leading-relaxed text-[#6B5A75]">
                     {locale === 'ar' ? 'متدربة حاصلة على شهاداتنا' : 'Certified Graduates'}
                   </div>
                 </div>
                 <div className="border-s border-[#EAE0EF] ps-4 sm:ps-6">
-                  <div className="font-mono-num text-xl sm:text-3xl font-bold text-[#221229]">
-                    4 + TVTC
+                  <div className="text-xl sm:text-3xl font-bold text-[#221229]">
+                    <CountUp value={4} />
+                    <span> + TVTC</span>
                   </div>
                   <div className="mt-1.5 text-xs leading-relaxed text-[#6B5A75]">
                     {locale === 'ar' ? '٤ شهادات دولية + اعتماد TVTC' : '4 Global Certs + TVTC'}
                   </div>
                 </div>
                 <div className="border-s border-[#EAE0EF] ps-4 sm:ps-6">
-                  <div className="font-mono-num text-xl sm:text-3xl font-bold text-[#9A784C]">
-                    500 {locale === 'ar' ? 'ر.س' : 'SAR'}
+                  <div className="text-xl sm:text-3xl font-bold text-[#9A784C]">
+                    <CountUp value={500} />
+                    <span> {locale === 'ar' ? 'ر.س' : 'SAR'}</span>
                   </div>
                   <div className="mt-1.5 text-xs leading-relaxed text-[#6B5A75]">
                     {locale === 'ar' ? '٥ نقاط ترحيبية في «توب نقاطي»' : '5 Top Niqati Welcome Points'}
@@ -200,8 +204,9 @@ export function HomePage({ locale, onOpenBooking }: HomePageProps) {
       <section className="bg-white py-16 sm:py-22 border-b border-[#EFE8F3]">
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
-            <div className="lg:col-span-6 space-y-5">
-              <div className="inline-flex items-center gap-2 text-xs font-bold text-[#8B2386]">
+            <Reveal className="lg:col-span-6 space-y-5">
+              <div className="inline-flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-bold text-[#8B2386]">
+                <BrandLogo variant="light" size="sm" />
                 <span className="h-1.5 w-1.5 rounded-full bg-[#8B2386]" />
                 <span>{ABOUT_CONTENT.sectionTag[locale]}</span>
               </div>
@@ -219,6 +224,30 @@ export function HomePage({ locale, onOpenBooking }: HomePageProps) {
                 {ABOUT_CONTENT.summary[locale]}
               </p>
 
+              <div className="flex flex-wrap gap-2 pt-1">
+                {[
+                  {
+                    ar: 'معتمدة من TVTC',
+                    en: 'TVTC Accredited',
+                  },
+                  {
+                    ar: 'في قلب الرياض',
+                    en: 'In the heart of Riyadh',
+                  },
+                  {
+                    ar: '+792 خريجة معتمدة',
+                    en: '792+ certified graduates',
+                  },
+                ].map((chip) => (
+                  <span
+                    key={chip.en}
+                    className="rounded-full border border-[#E5D8EC] bg-[#FCF9FD] px-3.5 py-1.5 text-[11px] font-bold text-[#7B1E7A]"
+                  >
+                    {chip[locale]}
+                  </span>
+                ))}
+              </div>
+
               <div className="pt-1">
                 <AppLink
                   to="/about"
@@ -228,13 +257,40 @@ export function HomePage({ locale, onOpenBooking }: HomePageProps) {
                   <ArrowDir className={cn('h-4 w-4 transition-transform', arrowHoverClass)} />
                 </AppLink>
               </div>
-            </div>
+            </Reveal>
 
-            <div className="lg:col-span-6 space-y-3.5">
+            <Reveal delay={0.1} className="lg:col-span-6 space-y-3.5">
+              <div className="relative overflow-hidden rounded-3xl border border-[#E6DAE9] bg-white p-2.5 shadow-[0_18px_50px_rgba(34,18,41,0.07)]">
+                <div className="overflow-hidden rounded-2xl">
+                  <img
+                    src="/images/academy-hero-stage.jpg"
+                    alt={locale === 'ar'
+                      ? 'أكاديمية توب بيوتي — منصة تدريب توب بيوتي في الرياض'
+                      : 'Top Beauty Academy — the Top Beauty training stage in Riyadh'}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[16/9] w-full object-cover"
+                  />
+                </div>
+                <div className="mt-2.5 flex items-center justify-between gap-3 rounded-2xl bg-[#FCF9FD] border border-[#F0E7F4] px-4 py-3">
+                  <div className="text-xs font-bold text-[#221229]">
+                    {locale === 'ar' ? 'أكاديمية توب بيوتي — الرياض' : 'Top Beauty Academy — Riyadh'}
+                  </div>
+                  <div className="text-[10px] font-semibold text-[#9A784C]">
+                    {locale === 'ar' ? 'أُتقني فن الجمال بروح المحترفات' : 'Master beauty with a professional spirit'}
+                  </div>
+                </div>
+              </div>
+
               {ABOUT_CONTENT.points.map((pt, idx) => (
                 <div
                   key={idx}
-                  className="flex items-start gap-3.5 rounded-2xl border border-[#ECE2F0] bg-[#FCF9FD] p-5 shadow-2xs"
+                  className={cn(
+                    'flex items-start gap-3.5 rounded-2xl border p-5 shadow-2xs',
+                    idx === 0
+                      ? 'border-[#D9BEDF] bg-gradient-to-b from-[#FCF5FD] to-white'
+                      : 'border-[#ECE2F0] bg-[#FCF9FD]'
+                  )}
                 >
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#F6ECF9] font-mono-num text-xs font-bold text-[#7B1E7A]">
                     0{idx + 1}
@@ -244,7 +300,7 @@ export function HomePage({ locale, onOpenBooking }: HomePageProps) {
                   </p>
                 </div>
               ))}
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -275,7 +331,8 @@ export function HomePage({ locale, onOpenBooking }: HomePageProps) {
             </AppLink>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          <Reveal>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             {SERVICE_PILLARS.map((pillar) => (
               <AppLink
                 key={pillar.id}
@@ -347,7 +404,8 @@ export function HomePage({ locale, onOpenBooking }: HomePageProps) {
                 </div>
               </div>
             </AppLink>
-          </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -381,6 +439,7 @@ export function HomePage({ locale, onOpenBooking }: HomePageProps) {
             </AppLink>
           </div>
 
+          <Reveal>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {ACADEMY_COURSES.map((course) => (
               <article
@@ -425,6 +484,7 @@ export function HomePage({ locale, onOpenBooking }: HomePageProps) {
               </article>
             ))}
           </div>
+          </Reveal>
         </div>
       </section>
 

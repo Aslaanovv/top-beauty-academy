@@ -32,9 +32,9 @@ export function PageHero({
       <div className="pointer-events-none absolute -top-28 start-1/4 h-80 w-80 rounded-full bg-[#8B2386]/[0.05] blur-[110px]" />
       <div className="pointer-events-none absolute -bottom-24 end-10 h-72 w-72 rounded-full bg-[#B8925A]/[0.06] blur-[100px]" />
 
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-8 py-14 sm:py-20">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-8 pt-9 sm:pt-12 pb-12 sm:pb-20">
         {/* Breadcrumb */}
-        <div className="flex items-center gap-1.5 text-xs text-[#7D6B87] mb-6">
+        <div className="flex items-center gap-1.5 text-xs text-[#7D6B87] mb-5">
           <AppLink to="/" className="hover:text-[#7B1E7A] transition-colors">
             {locale === 'ar' ? 'الرئيسية' : 'Home'}
           </AppLink>

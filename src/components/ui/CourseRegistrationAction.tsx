@@ -78,10 +78,7 @@ export function CourseRegistrationAction({
                   <TrainerPhoto
                     trainer={trainer}
                     locale={locale}
-                    className={cn(
-                      'w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]',
-                      courseTrainers.length > 1 ? 'aspect-[4/5]' : 'aspect-[16/10]'
-                    )}
+                    className="aspect-[4/5] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                   <div className="p-2.5">
                     <p className="text-[11px] font-bold text-[#3B2546]">{trainer.name[locale]}</p>

@@ -642,6 +642,8 @@ export const ACADEMY_TRAINERS: TrainerItem[] = [
   {
     id: 'mansoura-ben-soltana',
     featuredLead: true,
+    image: '/images/trainers/trainer-mansoura.jpg',
+    imagePosition: '50% 22%',
     name: { ar: 'أ. منصورة بن سلطانة', en: 'Mansoura Ben Soltana' },
     role: {
       ar: 'خبيرة ومدربة دولية في العناية بالبشرة والتجميل غير الجراحي (خبرة تتجاوز 25 عاماً)',
@@ -803,6 +805,13 @@ export const ACADEMY_TRAINERS: TrainerItem[] = [
   },
   {
     id: 'amani-hair-stylist',
+    image: '/images/trainers/trainer-amani.jpg',
+    imagePosition: '50% 20%',
+    workSamples: [
+      '/images/trainers/amani-work-1.jpg',
+      '/images/trainers/amani-work-2.jpg',
+      '/images/trainers/amani-work-3.jpg',
+    ],
     name: { ar: 'أماني خالد', en: 'Amani Khaled' },
     role: {
       ar: 'مدربة دولية وخبيرة في تصفيف الشعر بخبرة تتجاوز ١٥ عاماً',
@@ -828,7 +837,9 @@ export const ACADEMY_TRAINERS: TrainerItem[] = [
   },
   {
     id: 'hatamov-tuksir',
-    name: { ar: 'هاتاموف توكسير', en: 'Hatamov Tuksir' },
+    image: '/images/trainers/trainer-hatamov.jpg',
+    imagePosition: '50% 18%',
+    name: { ar: 'توكسير حاتموف', en: 'Toxir Hatamov' },
     role: {
       ar: 'خبير ومدرب دولي في تصفيف الشعر الاحترافي',
       en: 'International Hair Stylist & Professional Trainer',
@@ -849,6 +860,95 @@ export const ACADEMY_TRAINERS: TrainerItem[] = [
     highlights: [
       { ar: 'أساليب عصرية في تصفيف الشعر.', en: 'Contemporary hair-styling techniques.' },
       { ar: 'تصميم التسريحات الاحترافية بلمسات إبداعية.', en: 'Creative mastery in professional styling.' },
+      { ar: 'المركز الأول في بطولة خوارزم لفنون تصفيف الشعر.', en: 'First place, Khorezm hairdressing art championship.' },
+    ],
+    certificates: [
+      {
+        title: { ar: 'دبلوم رئيس حلاقي محترف — جمهورية أوزبكستان (180 ساعة)', en: 'Master Hairdresser Diploma — Republic of Uzbekistan (180 Hours)' },
+        issuer: { ar: 'مركز تدريب ZEBO SANAM · أورنتش', en: 'ZEBO SANAM Training Center · Urgench' },
+        year: '2022',
+        image: '/images/trainers/hatamov/cert-uzbekistan-diploma.jpg',
+      },
+      {
+        title: { ar: 'المركز الأول — بطولة خوارزم لفناح تصفيف الشعر', en: '1st Place — Khorezm Hairdressing Art Championship' },
+        issuer: { ar: 'اتحاد شباب أوزبكستان · جمعية الحلاقين', en: 'Youth Union of Uzbekistan · Hairdressers Association' },
+        year: '',
+        image: '/images/trainers/hatamov/cert-khorezm-1st.jpg',
+      },
+      {
+        title: { ar: 'دبلوم مشاركة — مهرجان رقصة السحر الدولي (عرض الجمال والأزياء)', en: 'Magic of Dance International Festival — Beauty & Fashion Show Diploma' },
+        issuer: { ar: 'جمعية الحلاقين بأوزبكستان · خيفا', en: 'Uzbekistan Hairdressers Association · Khiva' },
+        year: '2019',
+        image: '/images/trainers/hatamov/cert-magic-of-dance.jpg',
+      },
+      {
+        title: { ar: 'شهادة اجتياز الاختبارات الاحترافية — أكاديمية Atayev Oybek للجمال', en: 'Professional Exams Certificate — Atayev Oybek Beauty Academy' },
+        issuer: { ar: 'Atayev Oybek Hair & Beauty', en: 'Atayev Oybek Hair & Beauty' },
+        year: '',
+        image: '/images/trainers/hatamov/cert-atayev-exams.jpg',
+      },
+      {
+        title: { ar: 'دبلوم إكمال الدورة المتقدمة "التدريب الفردي"', en: 'Advanced "Individual Training" Course Diploma' },
+        issuer: { ar: 'Atayev Oybek Beauty Academy', en: 'Atayev Oybek Beauty Academy' },
+        year: '2021',
+        image: '/images/trainers/hatamov/cert-atayev-individual.jpg',
+      },
+    ],
+  },
+  {
+    id: 'georgiy-kot',
+    image: '/images/trainers/trainer-georgiy.jpg',
+    imagePosition: '50% 25%',
+    name: { ar: 'جورجي كوت', en: 'Georgiy Kot' },
+    role: {
+      ar: 'حلاق وفنان تجميل دولي روسي',
+      en: 'International Russian Hair Stylist & Beauty Artist',
+    },
+    trackId: 'hair',
+    trackLabel: { ar: 'تصفيف الشعر', en: 'Hair Styling' },
+    specialtiesLine: { ar: 'المنحوتات الفنية وتسريحات العرائس الاستثنائية', en: 'Hair Sculpture Art & Extraordinary Bridal Creations' },
+    origin: { ar: 'خبير دولي ضمن فريق البرنامج', en: 'International expert in the program' },
+    experience: { ar: 'أسطورة تصفيف الشعر', en: '“Legend of Hair Styling”' },
+    teaserBio: {
+      ar: 'يُلقّب بـ «أسطورة تصفيف الشعر»، يشهد لهُ قدرته الإبداعية الفائقة على تحويل خصلات الشعر الطبيعية إلى منحوتات وتسريحات عرائس استثنائية.',
+      en: 'Known as the “Legend of Hair Styling,” celebrated for transforming natural hair into intricate artistic sculptures and extraordinary bridal creations.',
+    },
+    bio: {
+      ar: 'حلاق وفنان تجميل دولي من روسيا، يُلقّب بـ «أسطورة تصفيف الشعر» لقدرته الإبداعية الفائقة على تحويل خصلات الشعر الطبيعية إلى منحوتات فنية وتسريحات عرائس استثنائية. يشارك خبرته العالمية ضمن فريق توب بيوتي.',
+      en: 'An international hair stylist and beauty artist from Russia, known as the “Legend of Hair Styling” for his exceptional creative ability to transform natural hair into intricate artistic sculptures and extraordinary bridal creations. He shares his global expertise with the Top Beauty team.',
+    },
+    highlights: [
+      { ar: 'لقب «أسطورة تصفيف الشعر».', en: 'Titled “Legend of Hair Styling.”' },
+      { ar: 'منحوتات فنية من الشعر الطبيعي.', en: 'Artistic sculptures from natural hair.' },
+      { ar: 'تسريحات عرائس استثنائية.', en: 'Extraordinary bridal creations.' },
+    ],
+  },
+  {
+    id: 'farrukh-shamuratov',
+    image: '/images/trainers/trainer-farrukh.jpg',
+    imagePosition: '50% 25%',
+    name: { ar: 'فاروق شاموراتوف', en: 'Farrukh Shamuratov' },
+    role: {
+      ar: 'حلاق شعر ومدرب عالمي محترف',
+      en: 'International Master Hair Stylist & Educator',
+    },
+    trackId: 'hair',
+    trackLabel: { ar: 'تصفيف الشعر', en: 'Hair Styling' },
+    specialtiesLine: { ar: 'هندسة الشعر والتسريحات ثلاثية الأبعاد', en: 'Hair Architecture & 3D Styling Techniques' },
+    origin: { ar: 'خبير دولي ضمن فريق البرنامج', en: 'International expert in the program' },
+    experience: { ar: 'رئيس جمعية الحلاقين بأوزبكستان', en: 'Head of the Uzbekistan Hairdressers Association' },
+    teaserBio: {
+      ar: 'يُعد من أبرز الأسماء العالمية في فنون تسريحات الشعر العصرية والعرائس، ويشتهر بإبداعه أسلوب «هندسة الشعر» والتسريحات ثلاثية الأبعاد (3D).',
+      en: 'A leading global figure in modern hair styling and bridal artistry, renowned for his innovative “hair architecture” approach and 3D styling techniques.',
+    },
+    bio: {
+      ar: 'فاروق شاموراتوف مدرب وحلاق شعر عالمي محترف، ويُعد من أبرز الأسماء العالمية في فنون تسريحات الشعر العصرية والعرائس. اشتُهر بإبداعه أسلوب «هندسة الشعر» والتسريحات ثلاثية الأبعاد (3D)، ورأس جمعية الحلاقين في أوزبكستان، وشارك خبرته في تحكيم البطولات الدولية وتدريب الأجيال الجديدة من الحلاقين المحترفين.',
+      en: 'Farrukh Shamuratov is an international master hair stylist and educator, a leading global figure in modern and bridal hair artistry. He pioneered the “hair architecture” approach and 3D styling techniques, heads the Uzbekistan Hairdressers Association, and has shared his expertise judging international championships and training the next generation of professional stylists.',
+    },
+    highlights: [
+      { ar: 'مبتكر أسلوب «هندسة الشعر».', en: 'Pioneer of the “hair architecture” approach.' },
+      { ar: 'تسريحات ثلاثية الأبعاد (3D).', en: '3D styling techniques.' },
+      { ar: 'رئيس جمعية الحلاقين بأوزبكستان ومدرب دولي.', en: 'Head of the Uzbekistan Hairdressers Association and international educator.' },
     ],
   },
 ]
@@ -960,6 +1060,44 @@ export const DECEMBER_PROGRAM_OFFERINGS: TrainingOffering[] = [
       ar: 'تدريب لثلاثة أيام يجمع التقنيات النظرية والتطبيقية في تصفيف الشعر.',
       en: 'Three days of training combining theoretical and practical hair-styling techniques.',
     },
+    modulesObjective: {
+      ar: 'تزويد المتدربات بالمهارات الاحترافية لتنفيذ التسريحات الأكثر طلباً في السوق وفق المعايير الاحترافية.',
+      en: 'To equip trainees with the professional skills to create the styles most in demand in the market, to industry standards.',
+    },
+    modules: [
+      {
+        ar: 'تحضير الشعر (الطبيعي والإكستنشن): تقييم حالة الشعر، التنظيف والتحضير، اختيار المنتجات المناسبة، وتجنب الأخطاء الشائعة.',
+        en: 'Hair Preparation (Natural and Extensions): assessing hair condition, cleansing and prepping, choosing the right products, and avoiding common mistakes.',
+      },
+      {
+        ar: 'السيشوار والكثافة: الفرش وتقسيم الشعر، تقنيات التجفيف، رفع الجذور، ومعالجة المشكلات.',
+        en: 'Blow-Drying and Volume: brushes and sectioning, drying techniques, root lift, and troubleshooting.',
+      },
+      {
+        ar: 'تسريحات الرفع: البنية والتثبيت والحشو، مع تطبيق عملي لتسريحتين.',
+        en: 'Updos: structure, securing and padding, with two hands-on styles.',
+      },
+      {
+        ar: 'التسريحات النازلة: الانسياب والتوازن، الموجات، واللمسة النهائية، مع تطبيق عملي لتسريحتين.',
+        en: 'Down Styles: flow and balance, waves, and finishing, with two hands-on styles.',
+      },
+      {
+        ar: 'موجات السوق الأكثر طلباً: أنواع الموجات، اختيار الأدوات، والتحكم في نمط الموجة، مع تطبيق عملي لتسريحتين.',
+        en: 'Market-Favorite Waves: wave types, tool selection, and control of wave pattern, with two hands-on styles.',
+      },
+      {
+        ar: 'الستايل الريترو: المفهوم، التقنية خطوة بخطوة، والتثبيت.',
+        en: 'Retro Style: concept, step-by-step technique, and setting.',
+      },
+      {
+        ar: 'الأدوات والمنتجات: الاستخدام الآمن للمعدات واختيار الأداة والمنتج المناسب لكل تقنية.',
+        en: 'Tools and Products: safe use of equipment and choosing the right tool and product for each technique.',
+      },
+      {
+        ar: 'أساسيات الممارسة الاحترافية: التقسيم، إخفاء الحشو، النظافة، ومعايير الجودة.',
+        en: 'Professional Practice Essentials: sectioning, concealing padding, hygiene, and quality standards.',
+      },
+    ],
   },
   {
     id: 'december-training-makeup-rira',

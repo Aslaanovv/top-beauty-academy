@@ -399,6 +399,29 @@ export function RegistrationModal({
                 <p className="text-xs leading-relaxed text-[#5E4E68]">
                   {selectedOffering.description[locale]}
                 </p>
+                {selectedOffering.modules && selectedOffering.modules.length > 0 && (
+                  <div className="rounded-xl border border-[#EAE0EF] bg-[#FCF9FD] p-3.5">
+                    {selectedOffering.modulesObjective && (
+                      <p className="text-[11px] font-semibold leading-relaxed text-[#5E4E68]">
+                        {locale === 'ar' ? 'الهدف: ' : 'Objective: '}
+                        {selectedOffering.modulesObjective[locale]}
+                      </p>
+                    )}
+                    <p className="mt-2 text-[10px] font-bold text-[#7B1E7A]">
+                      {locale === 'ar' ? 'محاور الدورة:' : 'Course modules:'}
+                    </p>
+                    <ol className="mt-1.5 space-y-1.5">
+                      {selectedOffering.modules.map((mod, idx) => (
+                        <li key={idx} className="flex items-start gap-2 text-[11px] leading-relaxed text-[#4A3954]">
+                          <span className="font-mono-num shrink-0 font-bold text-[#9A784C]">
+                            {String(idx + 1).padStart(2, '0')}.
+                          </span>
+                          <span>{mod[locale]}</span>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                )}
               </div>
             )}
 

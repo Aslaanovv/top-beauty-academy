@@ -100,6 +100,9 @@ export interface TrainingOffering {
   duration: BilingualText
   location: BilingualText
   description: BilingualText
+  /** Trainer-specific curriculum shown in the booking modal (offering course tab). */
+  modulesObjective?: BilingualText
+  modules?: BilingualText[]
   /** Omit until an offering-specific fee is approved. */
   price?: number | null
 }
@@ -138,6 +141,8 @@ export interface TrainerItem {
   teaserBio: BilingualText
   bio: BilingualText
   credentialsSummary?: BilingualText
+  /** Work-sample gallery shown with the trainer's offerings */
+  workSamples?: string[]
   highlights: BilingualText[]
   clinicalSpecialties?: BilingualText[]
   certificates?: TrainerCertificate[]

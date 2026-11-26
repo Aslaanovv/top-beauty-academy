@@ -210,7 +210,7 @@ export function DecemberProgramSection({
                         <TrainerPhoto
                           trainer={trainer}
                           locale={locale}
-                          className="aspect-[16/10] w-full object-cover"
+                          className="aspect-[4/5] w-full object-cover"
                         />
                         <div className="p-4">
                           <div className="text-[10px] font-semibold text-[#806F89]">
@@ -255,6 +255,25 @@ export function DecemberProgramSection({
                             {trainer.credentialsSummary[locale]}
                           </p>
                         )}
+                      </div>
+                    )}
+                    {trainer?.workSamples && trainer.workSamples.length > 0 && (
+                      <div className="border-t border-[#EAE0EF] px-4 py-3">
+                        <p className="text-[10px] font-semibold text-[#806F89]">
+                          {locale === 'ar' ? 'أعمال المدربة' : 'Trainer’s work'}
+                        </p>
+                        <div className="mt-2 grid grid-cols-3 gap-1.5">
+                          {trainer.workSamples.map((sample) => (
+                            <img
+                              key={sample}
+                              src={sample}
+                              alt={locale === 'ar' ? 'نموذج عمل من أعمال المدربة' : 'Trainer work sample'}
+                              loading="lazy"
+                              decoding="async"
+                              className="aspect-square w-full rounded-lg border border-[#EFE6F4] object-cover"
+                            />
+                          ))}
+                        </div>
                       </div>
                     )}
                   </div>
